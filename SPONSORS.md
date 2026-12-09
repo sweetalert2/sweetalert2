@@ -42,6 +42,7 @@ If you'd like to make a one-time payment for one or more years, that's also poss
 <table>
 <tr>
 <td align="center"><a href="SPONSORS.md#sponsors"><img src="https://sweetalert2.github.io/images/plus.png" width="80"><br>Become a NSFW sponsor</a></td>
+<td align="center"><a href="https://www.joylovedolls.com/"><img src="https://sweetalert2.github.io/images/sponsors/joylovedolls.png" width="80"><br>Joy Love Dolls</a></td>
 <td align="center"><a href="https://www.xndoll.com/"><img src="https://sweetalert2.github.io/images/sponsors/xndoll.png" width="80"><br>XNDOLL</a></td>
 <td align="center"><a href="https://www.pidoll.com/"><img src="https://sweetalert2.github.io/images/sponsors/pidoll.png" width="80"><br>PIDOLL</a></td>
 <td align="center"><a href="https://www.palstoy.com/"><img src="https://sweetalert2.github.io/images/sponsors/palstoy.png" width="80"><br>PalsToy</a></td>

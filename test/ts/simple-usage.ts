@@ -5,3 +5,10 @@ Swal.fire().then(({ dismiss }) => {
 })
 
 Swal.showLoading(Swal.getConfirmButton())
+
+Swal.update({
+  color: 'red',
+  draggable: true,
+  iconHtml: 'custom icon',
+  returnFocus: false,
+})

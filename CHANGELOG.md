@@ -1,3 +1,10 @@
+## [11.26.27](https://github.com/sweetalert2/sweetalert2/compare/v11.26.26...v11.26.27) (2026-12-13)
+
+
+### Bug Fixes
+
+* **types:** align Swal.update options with the runtime allowlist ([#2956](https://github.com/sweetalert2/sweetalert2/issues/2956)) ([f38064c](https://github.com/sweetalert2/sweetalert2/commit/f38064cd719c8f29897f41cfbb2af8cb165c37a2))
+
 ## [11.26.26](https://github.com/sweetalert2/sweetalert2/compare/v11.26.25...v11.26.26) (2026-11-24)
 
 

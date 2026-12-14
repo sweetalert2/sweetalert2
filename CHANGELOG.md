@@ -1,3 +1,10 @@
+## [11.26.28](https://github.com/sweetalert2/sweetalert2/compare/v11.26.27...v11.26.28) (2026-12-14)
+
+
+### Bug Fixes
+
+* do not skip the global event handler that follows a .once() handler ([#2957](https://github.com/sweetalert2/sweetalert2/issues/2957)) ([7afaab1](https://github.com/sweetalert2/sweetalert2/commit/7afaab18b144c85f3d150d2c763ccf7654330636))
+
 ## [11.26.27](https://github.com/sweetalert2/sweetalert2/compare/v11.26.26...v11.26.27) (2026-12-13)
 
 

@@ -2088,6 +2088,22 @@ describe('global events and listeners', () => {
     Swal.clickConfirm()
   })
 
+  it('should call the next handler when a .once() handler removes itself', (done) => {
+    const spyOnce = cy.spy()
+    const spyOn = cy.spy()
+
+    Swal.once('willOpen', spyOnce)
+    Swal.on('willOpen', spyOn)
+
+    SwalWithoutAnimation.fire({
+      didOpen: () => {
+        expect(spyOnce.calledOnce).to.equal(true)
+        expect(spyOn.calledOnce).to.equal(true)
+        done()
+      },
+    })
+  })
+
   it('should unset all handlers for all events .off()', (done) => {
     const spyWillOpen = cy.spy()
     const spyDidOpen = cy.spy()

@@ -51,7 +51,10 @@ export default class EventEmitter {
    * @param {...any} args
    */
   emit(eventName, ...args) {
-    this._getHandlersByEventName(eventName).forEach(
+    // Iterate over a copy: a handler added with .once() removes itself while it runs,
+    // which would make forEach skip the handler right after it in the live array
+    const handlers = this._getHandlersByEventName(eventName).slice()
+    handlers.forEach(
       /**
        * @param {EventHandler} eventHandler
        */

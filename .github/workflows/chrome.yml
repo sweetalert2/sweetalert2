@@ -2,9 +2,12 @@ name: Test Chrome
 
 on:
   push:
+  pull_request:
 
 jobs:
   Chrome:
+    # same-repo branches are already covered by the push run
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

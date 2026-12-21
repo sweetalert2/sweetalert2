@@ -23,6 +23,7 @@ If you'd like to make a one-time payment for one or more years, that's also poss
 <table>
 <tr>
 <td align="center"><a href="SPONSORS.md#sponsors"><img src="https://sweetalert2.github.io/images/plus.png" width="80"><br>Become a sponsor</a></td>
+<td align="center"><a href="https://swissclone.com/"><img src="https://sweetalert2.github.io/images/sponsors/swissclone.png" width="80"><br>Swiss Clone Watches</a></td>
 <td align="center"><a href="https://freispace.com/"><img src="https://sweetalert2.github.io/images/sponsors/freispace.svg" width="80"><br>freispace – post-production scheduling software</a></td>
 <td align="center"><a href="https://www.blueplenum.com/"><img src="https://sweetalert2.github.io/images/sponsors/blueplenum.jpg" width="80"><br>BluePlenum</a></td>
 <td align="center"><a href="https://www.inksonic.com/"><img src="https://sweetalert2.github.io/images/sponsors/inksonic.png" width="80"><br>InkSonic</a></td>

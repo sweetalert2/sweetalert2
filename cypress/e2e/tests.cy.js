@@ -2153,6 +2153,21 @@ describe('global events and listeners', () => {
     })
   })
 
+  it('should unset a handler added with both .once() and .on() .off(eventName, eventHandler)', (done) => {
+    const spy = cy.spy()
+
+    Swal.once('willOpen', spy)
+    Swal.on('willOpen', spy)
+    Swal.off('willOpen', spy)
+
+    SwalWithoutAnimation.fire({
+      didOpen: () => {
+        expect(spy.called).to.equal(false)
+        done()
+      },
+    })
+  })
+
   it('should unset a specific handler for a specifi event .off(eventName, eventHandler)', (done) => {
     const spyWillOpen1 = cy.spy()
     const spyWillOpen2 = cy.spy()

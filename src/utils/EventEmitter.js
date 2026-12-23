@@ -43,6 +43,8 @@ export default class EventEmitter {
       // @ts-ignore
       eventHandler.apply(this, args)
     }
+    // Keep the original handler, so that .removeListener() can find it by the handler passed to .once()
+    onceFn.originalHandler = eventHandler
     this.on(eventName, onceFn)
   }
 
@@ -75,7 +77,11 @@ export default class EventEmitter {
    */
   removeListener(eventName, eventHandler) {
     const currentHandlers = this._getHandlersByEventName(eventName)
-    const index = currentHandlers.indexOf(eventHandler)
+    const index = currentHandlers.findIndex(
+      (handler) =>
+        handler === eventHandler ||
+        /** @type {EventHandler & { originalHandler?: EventHandler }} */ (handler).originalHandler === eventHandler
+    )
     if (index > -1) {
       currentHandlers.splice(index, 1)
     }

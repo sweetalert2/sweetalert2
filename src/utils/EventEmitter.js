@@ -76,15 +76,12 @@ export default class EventEmitter {
    * @param {EventHandler} eventHandler
    */
   removeListener(eventName, eventHandler) {
-    const currentHandlers = this._getHandlersByEventName(eventName)
-    const index = currentHandlers.findIndex(
+    // Remove every match: the same handler can be added with both .once() and .on()
+    this.events[eventName] = this._getHandlersByEventName(eventName).filter(
       (handler) =>
-        handler === eventHandler ||
-        /** @type {EventHandler & { originalHandler?: EventHandler }} */ (handler).originalHandler === eventHandler
+        handler !== eventHandler &&
+        /** @type {EventHandler & { originalHandler?: EventHandler }} */ (handler).originalHandler !== eventHandler
     )
-    if (index > -1) {
-      currentHandlers.splice(index, 1)
-    }
   }
 
   /**

@@ -1,12 +1,14 @@
+import privateProps from './privateProps.js'
 import { DismissReason } from './utils/DismissReason.js'
 import { callIfFunction } from './utils/utils.js'
 
 /**
+ * @param {SweetAlert} instance
  * @param {SweetAlertOptions} innerParams
  * @param {DomCache} domCache
  * @param {(dismiss: DismissReason) => void} dismissWith
  */
-export const handlePopupClick = (innerParams, domCache, dismissWith) => {
+export const handlePopupClick = (instance, innerParams, domCache, dismissWith) => {
   if (innerParams.toast) {
     handleToastClick(innerParams, domCache, dismissWith)
   } else {
@@ -17,7 +19,7 @@ export const handlePopupClick = (innerParams, domCache, dismissWith) => {
     // Ignore click events that had mousedown on the container but mouseup on the popup
     handleContainerMousedown(domCache)
 
-    handleModalClick(innerParams, domCache, dismissWith)
+    handleModalClick(instance, domCache, dismissWith)
   }
 }
 
@@ -87,17 +89,18 @@ const handleContainerMousedown = (domCache) => {
 }
 
 /**
- * @param {SweetAlertOptions} innerParams
+ * @param {SweetAlert} instance
  * @param {DomCache} domCache
  * @param {(dismiss: DismissReason) => void} dismissWith
  */
-const handleModalClick = (innerParams, domCache, dismissWith) => {
+const handleModalClick = (instance, domCache, dismissWith) => {
   domCache.container.onclick = (e) => {
     if (ignoreOutsideClick) {
       ignoreOutsideClick = false
       return
     }
-    if (e.target === domCache.container && callIfFunction(innerParams.allowOutsideClick)) {
+    const innerParams = privateProps.innerParams.get(instance)
+    if (e.target === domCache.container && innerParams && callIfFunction(innerParams.allowOutsideClick)) {
       dismissWith(DismissReason.backdrop)
     }
   }

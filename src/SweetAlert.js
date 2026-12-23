@@ -153,9 +153,9 @@ const swalPromise = (instance, domCache, innerParams) => {
       dismissWith(DismissReason.close)
     }
 
-    handlePopupClick(innerParams, domCache, dismissWith)
+    handlePopupClick(instance, innerParams, domCache, dismissWith)
 
-    addKeydownHandler(globalState, innerParams, dismissWith)
+    addKeydownHandler(instance, globalState, innerParams, dismissWith)
 
     handleInputOptionsAndValue(instance, innerParams)
 

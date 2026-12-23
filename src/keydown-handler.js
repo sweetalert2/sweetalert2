@@ -1,3 +1,4 @@
+import privateProps from './privateProps.js'
 import { clickConfirm } from './staticMethods/dom.js'
 import { DismissReason } from './utils/DismissReason.js'
 import * as dom from './utils/dom/index.js'
@@ -19,15 +20,17 @@ export const removeKeydownHandler = (globalState) => {
 }
 
 /**
+ * @param {SweetAlert} instance
  * @param {GlobalState} globalState
  * @param {SweetAlertOptions} innerParams
  * @param {(dismiss: DismissReason) => void} dismissWith
  */
-export const addKeydownHandler = (globalState, innerParams, dismissWith) => {
+export const addKeydownHandler = (instance, globalState, innerParams, dismissWith) => {
   removeKeydownHandler(globalState)
   if (!innerParams.toast) {
+    // Swal.update() replaces innerParams, so get the current ones on every keydown
     /** @type {(this: HTMLElement, event: KeyboardEvent) => void} */
-    const handler = (e) => keydownHandler(innerParams, e, dismissWith)
+    const handler = (e) => keydownHandler(privateProps.innerParams.get(instance), e, dismissWith)
     globalState.keydownHandler = handler
     const target = innerParams.keydownListenerCapture ? window : dom.getPopup()
     if (target) {

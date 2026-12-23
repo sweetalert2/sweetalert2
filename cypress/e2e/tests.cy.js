@@ -2335,6 +2335,26 @@ describe('update()', () => {
     expect(swal.params.icon).to.equal('warning')
   })
 
+  it('update allowOutsideClick', () => {
+    SwalWithoutAnimation.fire()
+    Swal.update({ allowOutsideClick: false })
+    Swal.getContainer().click()
+    expect(Swal.isVisible()).to.equal(true)
+    Swal.update({ allowOutsideClick: true })
+    Swal.getContainer().click()
+    expect(Swal.isVisible()).to.equal(false)
+  })
+
+  it('update allowEscapeKey', () => {
+    SwalWithoutAnimation.fire()
+    Swal.update({ allowEscapeKey: false })
+    triggerKeydownEvent(Swal.getPopup(), 'Escape')
+    expect(Swal.isVisible()).to.equal(true)
+    Swal.update({ allowEscapeKey: true })
+    triggerKeydownEvent(Swal.getPopup(), 'Escape')
+    expect(Swal.isVisible()).to.equal(false)
+  })
+
   it('should not affect input', () => {
     Swal.fire({
       input: 'select',

@@ -1,3 +1,12 @@
+## [11.26.29](https://github.com/sweetalert2/sweetalert2/compare/v11.26.28...v11.26.29) (2026-12-23)
+
+
+### Bug Fixes
+
+* let Swal.off() remove a handler added with Swal.once() ([#2961](https://github.com/sweetalert2/sweetalert2/issues/2961)) ([48b3ad6](https://github.com/sweetalert2/sweetalert2/commit/48b3ad65ad67937db3f6babffa22cb4f3f66811d))
+* let Swal.off() remove all registrations of a handler ([#2962](https://github.com/sweetalert2/sweetalert2/issues/2962)) ([86b0e14](https://github.com/sweetalert2/sweetalert2/commit/86b0e14eecd288fb0902e77d6c2fdc1b4c9249e2))
+* respect allowOutsideClick and allowEscapeKey set by Swal.update() ([#2960](https://github.com/sweetalert2/sweetalert2/issues/2960)) ([fbab039](https://github.com/sweetalert2/sweetalert2/commit/fbab0391693ed2ba35a12c6c664476d000e0655d))
+
 ## [11.26.28](https://github.com/sweetalert2/sweetalert2/compare/v11.26.27...v11.26.28) (2026-12-14)
 
 

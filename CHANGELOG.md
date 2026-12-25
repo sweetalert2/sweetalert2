@@ -1,3 +1,10 @@
+## [11.26.32](https://github.com/sweetalert2/sweetalert2/compare/v11.26.31...v11.26.32) (2026-12-25)
+
+
+### Bug Fixes
+
+* keep the page interactive behind a tall popup with backdrop: false in iOS ([#2969](https://github.com/sweetalert2/sweetalert2/issues/2969)) ([043b6f6](https://github.com/sweetalert2/sweetalert2/commit/043b6f6fa9ba7d9e75f947eb79f9a551b7106bae))
+
 ## [11.26.31](https://github.com/sweetalert2/sweetalert2/compare/v11.26.30...v11.26.31) (2026-12-25)
 
 

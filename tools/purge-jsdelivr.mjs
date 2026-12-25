@@ -18,19 +18,32 @@ for (let attempt = 1; ; attempt++) {
   await Bun.sleep(10_000)
 }
 
-console.log('Purge jsdelivr cache...')
-
 const distFiles = fs.readdirSync('dist')
+let outdatedPaths = ['', '@11', '@latest'].flatMap((version) => [
+  `sweetalert2${version}`,
+  ...distFiles.map((distFile) => `sweetalert2${version}/dist/${distFile}`),
+])
 
-for (const version of ['', '@11', '@latest']) {
-  console.log(` - sweetalert2${version}`)
-  await fetch(`https://purge.jsdelivr.net/npm/sweetalert2${version}`)
-
-  // dist
-  for (const distFile of distFiles) {
-    console.log(`   - dist/${distFile}`)
-    await fetch(`https://purge.jsdelivr.net/npm/sweetalert2${version}/dist/${distFile}`)
+// right after a release jsdelivr can still get the old version from npm and cache it, so check the result and retry
+for (let attempt = 1; outdatedPaths.length; attempt++) {
+  if (attempt > 5) {
+    throw new Error(`jsdelivr still doesn't serve ${releasedVersion} for:\n${outdatedPaths.join('\n')}`)
   }
+
+  console.log(`Purge jsdelivr cache, attempt ${attempt}...`)
+  for (const path of outdatedPaths) {
+    console.log(` - ${path}`)
+    await fetch(`https://purge.jsdelivr.net/npm/${path}`).catch(() => null)
+  }
+
+  await Bun.sleep(20_000)
+  const servedVersions = await Promise.all(
+    outdatedPaths.map(async (path) => {
+      const response = await fetch(`https://cdn.jsdelivr.net/npm/${path}`, { method: 'HEAD' }).catch(() => null)
+      return response?.headers.get('x-jsd-version')
+    })
+  )
+  outdatedPaths = outdatedPaths.filter((_, i) => servedVersions[i] !== releasedVersion)
 }
 
 console.log('OK!')

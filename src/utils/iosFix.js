@@ -4,8 +4,8 @@ import * as dom from './dom/index.js'
 // @ts-ignore
 export const isSafariOrIOS = typeof window !== 'undefined' && Boolean(window.GestureEvent) // true for Safari desktop + all iOS browsers https://stackoverflow.com/a/70585394
 
-// @ts-ignore
-export const isIOS = isSafariOrIOS && /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream
+// iPadOS Safari has the macOS user agent by default, but unlike Macs iPads have a touch screen
+export const isIOS = isSafariOrIOS && (/iPad|iPhone|iPod/.test(navigator.userAgent) || navigator.maxTouchPoints > 1)
 
 /**
  * Fix iOS scrolling
@@ -103,6 +103,22 @@ const isStylus = (event) => {
  */
 const isZoom = (event) => {
   return event.touches && event.touches.length > 1
+}
+
+/**
+ * iOS can't scroll the container when it has pointer-events: none (backdrop: false), so scroll the popup itself.
+ * This way the page behind the popup stays interactive.
+ * https://github.com/sweetalert2/sweetalert2/issues/2923
+ *
+ * @param {HTMLElement} container
+ * @param {HTMLElement} popup
+ */
+export const makePopupScrollable = (container, popup) => {
+  container.style.gridTemplateRows = 'repeat(3, minmax(0, auto))' // allow the popup to be shorter than its content
+  container.ontouchmove = null // lockBodyScroll() would prevent scrolling the popup
+  popup.style.maxHeight = '100%'
+  popup.style.overflowY = 'auto'
+  popup.style.overscrollBehavior = 'contain'
 }
 
 export const undoIOSfix = () => {

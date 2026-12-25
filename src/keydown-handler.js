@@ -48,9 +48,10 @@ export const addKeydownHandler = (instance, globalState, innerParams, dismissWit
 /**
  * @param {number} index
  * @param {number} increment
+ * @param {FocusOptions} [focusOptions]
  * @returns {boolean} shouldPreventDefault
  */
-export const setFocus = (index, increment) => {
+export const setFocus = (index, increment, focusOptions) => {
   const focusableElements = dom.getFocusableElements()
   // search for visible elements and select the next possible match
   if (focusableElements.length) {
@@ -70,7 +71,7 @@ export const setFocus = (index, increment) => {
       index = focusableElements.length - 1
     }
 
-    focusableElements[index].focus()
+    focusableElements[index].focus(focusOptions)
 
     // don't prevent default for iframes (Firefox fix)
     // https://github.com/sweetalert2/sweetalert2/issues/2931

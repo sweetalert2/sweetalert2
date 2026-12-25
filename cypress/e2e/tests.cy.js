@@ -15,6 +15,7 @@ import {
   triggerKeydownEvent,
 } from '../utils'
 import { isVisible } from '../../src/utils/dom'
+import { makePopupScrollable } from '../../src/utils/iosFix'
 import { defaultParams, updatableParams } from '../../src/utils/params'
 import defaultInputValidators from '../../src/utils/defaultInputValidators'
 import privateMethods from '../../src/privateMethods'
@@ -4067,6 +4068,25 @@ describe('Mixins', () => {
 })
 
 describe('Vertical scrollbar', () => {
+  it('makePopupScrollable() should scroll the tall popup instead of the container', (done) => {
+    SwalWithoutAnimation.fire({
+      backdrop: false,
+      html: '<div style="height: 5000px">tall</div>',
+      didOpen: (popup) => {
+        const container = Swal.getContainer()
+        makePopupScrollable(container, popup)
+        setTimeout(() => {
+          expect(popup.scrollTop).to.equal(0)
+          expect(popup.scrollHeight).to.be.greaterThan(5000)
+          expect(popup.offsetHeight).to.be.lessThan(container.clientHeight)
+          expect(container.scrollHeight).to.equal(container.clientHeight)
+          expect(window.getComputedStyle(container).pointerEvents).to.equal('none')
+          done()
+        }, TIMEOUT)
+      },
+    })
+  })
+
   it('should be visible on container and it should be scrolled to top', (done) => {
     SwalWithoutAnimation.fire({
       imageUrl: 'https://placeholder.pics/svg/300x1500',

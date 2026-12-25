@@ -917,7 +917,7 @@ declare module 'sweetalert2' {
     confirmButtonText?: string | undefined
 
     /**
-     * Use this to change the text on the "Confirm" button.
+     * Use this to change the text on the "Deny" button.
      *
      * [Security] SweetAlert2 does NOT sanitize this parameter. It is the developer's responsibility
      * to escape any user input when using the `denyButtonText` option, so XSS attacks would be prevented.

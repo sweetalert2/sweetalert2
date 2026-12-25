@@ -210,6 +210,9 @@ declare module 'sweetalert2' {
     /**
      * Shows a validation message.
      *
+     * [Security] The message is rendered as HTML and is NOT sanitized.
+     * Escape any user input to prevent XSS attacks.
+     *
      * @param validationMessage The validation message.
      */
     function showValidationMessage(validationMessage: string): void
@@ -398,6 +401,9 @@ declare module 'sweetalert2' {
          * })
          * ```
          *
+         * [Security] The returned message is rendered as HTML and is NOT sanitized.
+         * Escape any user input to prevent XSS attacks.
+         *
          * @default undefined
          */
         inputValidator?: (value: string) => SyncOrAsync<string | null | false | void>
@@ -414,6 +420,9 @@ declare module 'sweetalert2' {
          *   inputValidator: result => !result && 'You need to select something!'
          * })
          * ```
+         *
+         * [Security] The returned message is rendered as HTML and is NOT sanitized.
+         * Escape any user input to prevent XSS attacks.
          *
          * @default undefined
          */
@@ -539,6 +548,10 @@ declare module 'sweetalert2' {
      * The title of the popup, as HTML.
      * It can either be added to the object under the key `title` or passed as the first parameter of `Swal.fire()`.
      *
+     * [Security] SweetAlert2 does NOT sanitize this parameter. It is the developer's responsibility
+     * to escape any user input when using the `title` option, so XSS attacks would be prevented.
+     * Use `titleText` for plain text.
+     *
      * @default ''
      */
     title?: string | HTMLElement | JQuery | undefined
@@ -597,12 +610,18 @@ declare module 'sweetalert2' {
      * })
      * ```
      *
+     * [Security] SweetAlert2 does NOT sanitize this parameter. It is the developer's responsibility
+     * to escape any user input when using the `iconHtml` option, so XSS attacks would be prevented.
+     *
      * @default undefined
      */
     iconHtml?: string | undefined
 
     /**
      * The footer of the popup, as HTML.
+     *
+     * [Security] SweetAlert2 does NOT sanitize this parameter. It is the developer's responsibility
+     * to escape any user input when using the `footer` option, so XSS attacks would be prevented.
      *
      * @default ''
      */
@@ -649,6 +668,9 @@ declare module 'sweetalert2' {
      *   template: '#my-template'
      * })
      * ```
+     *
+     * [Security] SweetAlert2 does NOT sanitize the template: its content is rendered as HTML, and
+     * `<swal-function-param>` values are executed as JavaScript. Never put unescaped user input in it.
      *
      * @default undefined
      */
@@ -887,6 +909,9 @@ declare module 'sweetalert2' {
     /**
      * Use this to change the text on the "Confirm" button.
      *
+     * [Security] SweetAlert2 does NOT sanitize this parameter. It is the developer's responsibility
+     * to escape any user input when using the `confirmButtonText` option, so XSS attacks would be prevented.
+     *
      * @default 'OK'
      */
     confirmButtonText?: string | undefined
@@ -894,12 +919,18 @@ declare module 'sweetalert2' {
     /**
      * Use this to change the text on the "Confirm" button.
      *
+     * [Security] SweetAlert2 does NOT sanitize this parameter. It is the developer's responsibility
+     * to escape any user input when using the `denyButtonText` option, so XSS attacks would be prevented.
+     *
      * @default 'No'
      */
     denyButtonText?: string | undefined
 
     /**
      * Use this to change the text on the "Cancel" button.
+     *
+     * [Security] SweetAlert2 does NOT sanitize this parameter. It is the developer's responsibility
+     * to escape any user input when using the `cancelButtonText` option, so XSS attacks would be prevented.
      *
      * @default 'Cancel'
      */
@@ -1001,6 +1032,9 @@ declare module 'sweetalert2' {
     /**
      * Use this to change the HTML content of the close button.
      *
+     * [Security] SweetAlert2 does NOT sanitize this parameter. It is the developer's responsibility
+     * to escape any user input when using the `closeButtonHtml` option, so XSS attacks would be prevented.
+     *
      * @default '&times;'
      */
     closeButtonHtml?: string | undefined
@@ -1014,6 +1048,9 @@ declare module 'sweetalert2' {
 
     /**
      * Use this to change the HTML content of the loader.
+     *
+     * [Security] SweetAlert2 does NOT sanitize this parameter. It is the developer's responsibility
+     * to escape any user input when using the `loaderHtml` option, so XSS attacks would be prevented.
      *
      * @default ''
      */
@@ -1103,12 +1140,18 @@ declare module 'sweetalert2' {
     /**
      * Input field label.
      *
+     * [Security] When `input` is `'checkbox'` and `inputPlaceholder` is not set, this parameter is rendered as HTML
+     * and is NOT sanitized. Escape any user input to prevent XSS attacks.
+     *
      * @default ''
      */
     inputLabel?: string | undefined
 
     /**
      * Input field placeholder.
+     *
+     * [Security] When `input` is `'checkbox'`, this parameter is rendered as HTML and is NOT sanitized.
+     * Escape any user input to prevent XSS attacks.
      *
      * @default ''
      */
@@ -1124,6 +1167,9 @@ declare module 'sweetalert2' {
     /**
      * If the `input` parameter is set to `'select'` or `'radio'`, you can provide options.
      * Object keys will represent options values, object values will represent options text values.
+     *
+     * [Security] When `input` is `'radio'`, option labels are rendered as HTML and are NOT sanitized.
+     * Escape any user input to prevent XSS attacks.
      *
      * @default {}
      */
@@ -1182,12 +1228,18 @@ declare module 'sweetalert2' {
      * })
      * ```
      *
+     * [Security] SweetAlert2 does NOT sanitize this parameter. It is the developer's responsibility
+     * to escape any user input when using the `validationMessage` option, so XSS attacks would be prevented.
+     *
      * @default undefined
      */
     validationMessage?: string | undefined
 
     /**
      * Progress steps, useful for popup queues.
+     *
+     * [Security] SweetAlert2 does NOT sanitize this parameter. It is the developer's responsibility
+     * to escape any user input when using the `progressSteps` option, so XSS attacks would be prevented.
      *
      * @default []
      */

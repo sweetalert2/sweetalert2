@@ -137,7 +137,7 @@ function populateSelectOptions(popup, inputOptions, params) {
   const renderOption = (parent, optionLabel, optionValue) => {
     const option = document.createElement('option')
     option.value = optionValue
-    dom.setInnerHtml(option, optionLabel)
+    option.textContent = dom.htmlToText(optionLabel)
     option.selected = isSelected(optionValue, params.inputValue)
     parent.appendChild(option)
   }

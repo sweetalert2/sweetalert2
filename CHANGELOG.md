@@ -1,3 +1,10 @@
+## [11.26.30](https://github.com/sweetalert2/sweetalert2/compare/v11.26.29...v11.26.30) (2026-12-25)
+
+
+### Bug Fixes
+
+* render select inputOptions and inputPlaceholder as text to prevent XSS ([#2963](https://github.com/sweetalert2/sweetalert2/issues/2963)) ([00db02d](https://github.com/sweetalert2/sweetalert2/commit/00db02d7fd1f693d9dd93f127d46110dfc1f82af))
+
 ## [11.26.29](https://github.com/sweetalert2/sweetalert2/compare/v11.26.28...v11.26.29) (2026-12-23)
 
 

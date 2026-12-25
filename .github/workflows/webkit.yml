@@ -9,6 +9,8 @@ jobs:
   WebKit:
     runs-on: macos-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
 
     steps:
       - uses: actions/checkout@v5

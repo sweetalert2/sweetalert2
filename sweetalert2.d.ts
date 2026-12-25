@@ -812,6 +812,17 @@ declare module 'sweetalert2' {
      * })
      * ```
      *
+     * Tailwind CSS v4 puts its classes in CSS layers, which can't override styles outside of layers.
+     * To make its classes work here, import the styles of SweetAlert2 in a layer, and the JS without the styles:
+     * ```
+     * // CSS
+     * @import 'tailwindcss';
+     * @import 'sweetalert2/dist/sweetalert2.css' layer(components);
+     *
+     * // JS
+     * import Swal from 'sweetalert2/dist/sweetalert2.js'
+     * ```
+     *
      * @default {}
      */
     customClass?: SweetAlertCustomClass | undefined

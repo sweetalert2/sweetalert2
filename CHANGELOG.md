@@ -1,3 +1,10 @@
+## [11.26.31](https://github.com/sweetalert2/sweetalert2/compare/v11.26.30...v11.26.31) (2026-12-25)
+
+
+### Bug Fixes
+
+* do not add a new color scheme listener for each popup with an icon ([#2965](https://github.com/sweetalert2/sweetalert2/issues/2965)) ([90f65c5](https://github.com/sweetalert2/sweetalert2/commit/90f65c5e9a2ea4b03de52d59fdd09e5cafb50bd9))
+
 ## [11.26.30](https://github.com/sweetalert2/sweetalert2/compare/v11.26.29...v11.26.30) (2026-12-25)
 
 

@@ -3,6 +3,8 @@ import { iconTypes, swalClasses } from '../../classes.js'
 import * as dom from '../../dom/index.js'
 import { error } from '../../utils.js'
 
+let colorSchemeListenerAdded = false
+
 /**
  * @param {SweetAlert} instance
  * @param {SweetAlertOptions} params
@@ -45,8 +47,11 @@ export const renderIcon = (instance, params) => {
   dom.addClass(icon, params.showClass && params.showClass.icon)
 
   // Re-adjust the success icon on system theme change
-  const colorSchemeQueryList = window.matchMedia('(prefers-color-scheme: dark)')
-  colorSchemeQueryList.addEventListener('change', adjustSuccessIconBackgroundColor)
+  if (!colorSchemeListenerAdded) {
+    const colorSchemeQueryList = window.matchMedia('(prefers-color-scheme: dark)')
+    colorSchemeQueryList.addEventListener('change', adjustSuccessIconBackgroundColor)
+    colorSchemeListenerAdded = true
+  }
 }
 
 /**

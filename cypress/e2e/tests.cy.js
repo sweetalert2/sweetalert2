@@ -618,6 +618,14 @@ describe('icon', () => {
     expect(isHidden(Swal.getFooter())).to.equal(true)
   })
 
+  it('should not add a color scheme listener for each popup', () => {
+    SwalWithoutAnimation.fire({ icon: 'success' })
+    const spy = cy.spy(window, 'matchMedia')
+    SwalWithoutAnimation.fire({ icon: 'success' })
+    SwalWithoutAnimation.fire({ icon: 'error' })
+    expect(spy.callCount).to.equal(0)
+  })
+
   it('Success icon with custom HTML (iconHtml)', () => {
     Swal.fire({
       icon: 'success',

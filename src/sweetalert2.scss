@@ -1300,7 +1300,7 @@ div:where(.swal2-icon) {
 }
 
 // TOAST
-.swal2-toast {
+div:where(.swal2-container) div:where(.swal2-toast) {
   box-sizing: border-box;
   grid-column: 1/4 !important;
   grid-row: 1/4 !important;
@@ -1327,13 +1327,13 @@ div:where(.swal2-icon) {
     justify-content: center;
   }
 
-  input:where(.swal2-input) {
+  .swal2-input {
     height: $swal2-toast-input-height;
     margin: $swal2-toast-input-margin;
     font-size: $swal2-toast-input-font-size;
   }
 
-  .swal2-validation-message {
+  div:where(.swal2-validation-message) {
     font-size: $swal2-toast-validation-font-size;
   }
 
@@ -1365,7 +1365,7 @@ div:where(.swal2-icon) {
     }
   }
 
-  .swal2-loader {
+  div:where(.swal2-loader) {
     grid-column: 1;
     grid-row: 1/99;
     align-self: center;
@@ -1374,7 +1374,7 @@ div:where(.swal2-icon) {
     margin: 0.25em;
   }
 
-  .swal2-icon {
+  div:where(.swal2-icon) {
     grid-column: 1;
     grid-row: 1/99;
     align-self: center;

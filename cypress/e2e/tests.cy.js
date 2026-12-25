@@ -3194,6 +3194,11 @@ describe('Outside click', () => {
 })
 
 describe('RTL', () => {
+  afterEach(() => {
+    document.body.removeAttribute('dir')
+    document.body.style.direction = ''
+  })
+
   it('container should have .swal2-rtl in case of <body dir="rtl">', () => {
     document.body.setAttribute('dir', 'rtl')
     SwalWithoutAnimation.fire('hi')
@@ -4202,6 +4207,36 @@ describe('Vertical scrollbar', () => {
 })
 
 describe('Styling', () => {
+  it('overriding toast styles with customClass', () => {
+    const style = document.createElement('style')
+    style.textContent = '.my-toast { padding: 1px } .my-toast-part { margin: 2px }'
+    document.head.prepend(style)
+    SwalWithoutAnimation.fire({
+      toast: true,
+      icon: 'info',
+      title: 'title',
+      html: 'html',
+      footer: 'footer',
+      showCloseButton: true,
+      customClass: {
+        popup: 'my-toast',
+        icon: 'my-toast-part',
+        title: 'my-toast-part',
+        htmlContainer: 'my-toast-part',
+        footer: 'my-toast-part',
+        actions: 'my-toast-part',
+        confirmButton: 'my-toast-part',
+        closeButton: 'my-toast-part',
+      },
+    })
+    expect(window.getComputedStyle(Swal.getPopup()).padding).to.equal('1px')
+    document.querySelectorAll('.my-toast-part').forEach((el) => {
+      expect(window.getComputedStyle(el).margin, el.className).to.equal('2px')
+    })
+    expect(document.querySelectorAll('.my-toast-part').length).to.equal(7)
+    style.remove()
+  })
+
   it('overriding styles with customClass', (done) => {
     const style = document.createElement('style')
     style.textContent = `

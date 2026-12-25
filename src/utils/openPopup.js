@@ -2,7 +2,7 @@ import globalState from '../globalState.js'
 import { setAriaHidden } from './aria.js'
 import { swalClasses } from './classes.js'
 import * as dom from './dom/index.js'
-import { iOSfix, isIOS } from './iosFix.js'
+import { iOSfix, isIOS, makePopupScrollable } from './iosFix.js'
 import { replaceScrollbarWithPadding } from './scrollbar.js'
 
 export const SHOW_CLASS_TIMEOUT = 10
@@ -45,8 +45,7 @@ export const openPopup = (params) => {
 
   // https://github.com/sweetalert2/sweetalert2/issues/2923
   if (isIOS && params.backdrop === false && popup.scrollHeight > container.clientHeight) {
-    // remove pointer-events: none from container, it breaks scrolling tall popups in iOS
-    container.style.pointerEvents = 'auto'
+    makePopupScrollable(container, popup)
   }
 
   if (!dom.isToast() && !globalState.previousActiveElement) {

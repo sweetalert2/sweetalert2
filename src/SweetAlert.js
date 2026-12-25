@@ -239,6 +239,10 @@ const setupTimer = (globalState, innerParams, dismissWith) => {
   }
 }
 
+// Tall popups should open at the top, not scrolled to the focused button.
+// Resetting scrollTop after focus() is not reliable, WebKit scrolls to the focused element asynchronously.
+const initialFocusOptions = { preventScroll: true }
+
 /**
  * Initialize focus in the popup:
  *
@@ -271,7 +275,7 @@ const initFocus = (domCache, innerParams) => {
     return
   }
 
-  setFocus(-1, 1)
+  setFocus(-1, 1, initialFocusOptions)
 }
 
 /**
@@ -296,17 +300,17 @@ const focusAutofocus = (domCache) => {
  */
 const focusButton = (domCache, innerParams) => {
   if (innerParams.focusDeny && dom.isVisible(domCache.denyButton)) {
-    domCache.denyButton.focus()
+    domCache.denyButton.focus(initialFocusOptions)
     return true
   }
 
   if (innerParams.focusCancel && dom.isVisible(domCache.cancelButton)) {
-    domCache.cancelButton.focus()
+    domCache.cancelButton.focus(initialFocusOptions)
     return true
   }
 
   if (innerParams.focusConfirm && dom.isVisible(domCache.confirmButton)) {
-    domCache.confirmButton.focus()
+    domCache.confirmButton.focus(initialFocusOptions)
     return true
   }
 

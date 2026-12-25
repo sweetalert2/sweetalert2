@@ -5,7 +5,7 @@ module.exports = {
   prepare: [
     {
       path: '@semantic-release/exec',
-      cmd: 'VERSION=${nextRelease.version} ./node_modules/.bin/zx tools/build-dist.mjs',
+      cmd: 'VERSION=${nextRelease.version} bun tools/build-dist.mjs',
     },
     '@semantic-release/changelog',
     '@semantic-release/npm',
@@ -42,7 +42,7 @@ module.exports = {
     '@semantic-release/github',
     {
       path: '@semantic-release/exec',
-      cmd: './node_modules/.bin/zx tools/purge-jsdelivr.mjs',
+      cmd: 'bun tools/purge-jsdelivr.mjs',
     },
   ],
 }

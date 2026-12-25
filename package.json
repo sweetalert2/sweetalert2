@@ -26,8 +26,7 @@
     "sass": "^1.83.0",
     "stylelint": "^17.0.0",
     "typescript": "4.8.4",
-    "vite": "^8.0.0",
-    "zx": "^8.0.0"
+    "vite": "^8.0.0"
   },
   "devDependenciesComments": {
     "typescript": "Do not upgrade TS, tests will verify that types work with the very first version of TS >= 4.8.4"
@@ -61,7 +60,7 @@
   "scripts": {
     "dev": "vite test/sandbox --open",
     "lint": "stylelint src/*.scss themes/*.css && oxlint && oxfmt --check",
-    "build": "zx tools/build.mjs",
+    "build": "bun tools/build.mjs",
     "test": "cypress run --headless",
     "check-types": "bun check --lib dom,es2018 -p jsconfig.json",
     "cypress:open": "cypress open",

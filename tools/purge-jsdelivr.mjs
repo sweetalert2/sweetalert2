@@ -1,31 +1,36 @@
-#!/usr/bin/env zx
-import { $, echo, fs, retry } from 'zx'
+#!/usr/bin/env bun
+import fs from 'node:fs'
 
 const { version: releasedVersion } = JSON.parse(fs.readFileSync('package.json', 'utf8'))
 
 // npm needs a few minutes to process a new version, purging before that makes jsdelivr cache the old version again
-echo(`Waiting for ${releasedVersion} on npm...`)
-await retry(30, '10s', async () => {
-  const response = await fetch('https://registry.npmjs.org/sweetalert2/latest')
-  const { version } = await response.json()
-  if (version !== releasedVersion) {
+console.log(`Waiting for ${releasedVersion} on npm...`)
+for (let attempt = 1; ; attempt++) {
+  // a failed request counts as "not there yet"
+  const response = await fetch('https://registry.npmjs.org/sweetalert2/latest').catch(() => null)
+  const version = response?.ok ? (await response.json()).version : 'nothing'
+  if (version === releasedVersion) {
+    break
+  }
+  if (attempt === 30) {
     throw new Error(`npm still serves ${version} instead of ${releasedVersion}, jsdelivr cache is not purged`)
   }
-})
+  await Bun.sleep(10_000)
+}
 
-echo('Purge jsdelivr cache...')
+console.log('Purge jsdelivr cache...')
 
 const distFiles = fs.readdirSync('dist')
 
 for (const version of ['', '@11', '@latest']) {
-  echo(` - sweetalert2${version}`)
-  await $`curl --silent https://purge.jsdelivr.net/npm/sweetalert2${version}`
+  console.log(` - sweetalert2${version}`)
+  await fetch(`https://purge.jsdelivr.net/npm/sweetalert2${version}`)
 
   // dist
   for (const distFile of distFiles) {
-    echo(`   - dist/${distFile}`)
-    await $`curl --silent https://purge.jsdelivr.net/npm/sweetalert2${version}/dist/${distFile}`
+    console.log(`   - dist/${distFile}`)
+    await fetch(`https://purge.jsdelivr.net/npm/sweetalert2${version}/dist/${distFile}`)
   }
 }
 
-echo('OK!')
+console.log('OK!')

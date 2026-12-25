@@ -3468,6 +3468,18 @@ describe('Inputs', () => {
     expect(output.textContent).to.equal('9')
   })
 
+  it('input type "select" should render inputPlaceholder and inputOptions as text (XSS)', () => {
+    const payload = (name) => `<img src="data:," onerror="alert(1)">${name} &amp; co`
+    SwalWithoutAnimation.fire({
+      input: 'select',
+      inputPlaceholder: payload('placeholder'),
+      inputOptions: { a: payload('option'), group: { b: payload('nested') } },
+    })
+    const options = Array.from($('.swal2-select').querySelectorAll('option'))
+    expect(options.map((option) => option.text)).to.deep.equal(['placeholder & co', 'option & co', 'nested & co'])
+    expect($('.swal2-select').querySelector('img')).to.equal(null)
+  })
+
   it('input type "select", inputOptions Map', () => {
     const inputOptions = new Map()
     inputOptions.set(2, 'Richard Stallman')

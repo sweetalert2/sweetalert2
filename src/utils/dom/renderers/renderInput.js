@@ -254,7 +254,7 @@ renderInputType.select = (select, params) => {
   selectElement.textContent = ''
   if (params.inputPlaceholder) {
     const placeholder = document.createElement('option')
-    dom.setInnerHtml(placeholder, params.inputPlaceholder)
+    placeholder.textContent = dom.htmlToText(params.inputPlaceholder)
     placeholder.value = ''
     placeholder.disabled = true
     placeholder.selected = true

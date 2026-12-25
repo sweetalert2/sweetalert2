@@ -34,6 +34,15 @@ export const setInnerHtml = (elem, html) => {
 }
 
 /**
+ * Convert HTML to plain text, the HTML never reaches the live document so it can't execute scripts
+ *
+ * @param {string} html
+ * @returns {string}
+ */
+export const htmlToText = (html) =>
+  (html && new DOMParser().parseFromString(html, 'text/html').documentElement.textContent) || ''
+
+/**
  * @param {HTMLElement} elem
  * @param {string} className
  * @returns {boolean}

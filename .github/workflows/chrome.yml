@@ -54,6 +54,7 @@ jobs:
   Release:
     needs: Chrome
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    environment: release # limited to the main branch, required by the npm trusted publisher
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

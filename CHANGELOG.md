@@ -1,3 +1,10 @@
+## [11.26.33](https://github.com/sweetalert2/sweetalert2/compare/v11.26.32...v11.26.33) (2026-12-25)
+
+
+### Bug Fixes
+
+* let customClass override the default styles of toasts ([#2972](https://github.com/sweetalert2/sweetalert2/issues/2972)) ([a0fd0ec](https://github.com/sweetalert2/sweetalert2/commit/a0fd0ecba81c76673b32367b2a65fbe114c19bd5))
+
 ## [11.26.32](https://github.com/sweetalert2/sweetalert2/compare/v11.26.31...v11.26.32) (2026-12-25)
 
 

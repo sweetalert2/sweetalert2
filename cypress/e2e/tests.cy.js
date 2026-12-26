@@ -926,6 +926,49 @@ describe('position', () => {
   })
 })
 
+describe('inputValidator', () => {
+  it('should not run preConfirm if the popup is closing when the validator resolves', (done) => {
+    let resolveValidator
+    const preConfirm = cy.spy()
+    Swal.fire({
+      input: 'text',
+      inputValidator: () => new Promise((resolve) => (resolveValidator = resolve)),
+      preConfirm,
+    })
+    Swal.clickConfirm()
+
+    setTimeout(() => {
+      Swal.close()
+      resolveValidator()
+      setTimeout(() => {
+        expect(preConfirm.called).to.be.false
+        done()
+      }, TIMEOUT)
+    }, TIMEOUT)
+  })
+
+  it('should ignore the validator result after the popup was closed', (done) => {
+    let resolveValidator
+    const preConfirm = cy.spy()
+    SwalWithoutAnimation.fire({
+      input: 'text',
+      inputValidator: () => new Promise((resolve) => (resolveValidator = resolve)),
+      preConfirm,
+      didDestroy: () => {
+        setTimeout(() => {
+          resolveValidator()
+          setTimeout(() => {
+            expect(preConfirm.called).to.be.false
+            done()
+          }, TIMEOUT)
+        })
+      },
+    })
+    Swal.clickConfirm()
+    setTimeout(() => Swal.close())
+  })
+})
+
 describe('preConfirm', () => {
   it('preConfirm return false', () => {
     SwalWithoutAnimation.fire({

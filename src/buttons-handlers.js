@@ -2,7 +2,7 @@ import { handleAwaitingPromise } from './instanceMethods/close.js'
 import privateProps from './privateProps.js'
 import { showLoading } from './staticMethods/showLoading.js'
 import { DismissReason } from './utils/DismissReason.js'
-import { isVisible } from './utils/dom/domUtils.js'
+import { hasClass, isVisible } from './utils/dom/domUtils.js'
 import { getDenyButton, getValidationMessage } from './utils/dom/getters.js'
 import { getInputValue } from './utils/dom/inputUtils.js'
 import { asPromise, capitalizeFirstLetter, error } from './utils/utils.js'
@@ -78,6 +78,11 @@ const handleInputValidator = (instance, inputValue, type) => {
     asPromise(innerParams.inputValidator(inputValue, innerParams.validationMessage))
   )
   validationPromise.then((validationMessage) => {
+    // the popup can be dismissed while the validator is still running
+    const popup = privateProps.domCache.get(instance)?.popup
+    if (!popup?.isConnected || hasClass(popup, innerParams.hideClass.popup)) {
+      return
+    }
     instance.enableButtons()
     instance.enableInput()
     if (validationMessage) {

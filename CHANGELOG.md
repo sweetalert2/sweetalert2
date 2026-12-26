@@ -1,3 +1,11 @@
+## [11.26.35](https://github.com/sweetalert2/sweetalert2/compare/v11.26.34...v11.26.35) (2026-12-26)
+
+
+### Bug Fixes
+
+* let await and then() catch the errors of preConfirm and preDeny ([#2977](https://github.com/sweetalert2/sweetalert2/issues/2977)) ([4210e46](https://github.com/sweetalert2/sweetalert2/commit/4210e467d8d0d1e44dd29d1a67faf1426a759c4b))
+* reject the promise if inputValidator fails ([#2976](https://github.com/sweetalert2/sweetalert2/issues/2976)) ([f8fc57a](https://github.com/sweetalert2/sweetalert2/commit/f8fc57a1465533b8eedd48b3fca54d8c9b163b2e))
+
 ## [11.26.34](https://github.com/sweetalert2/sweetalert2/compare/v11.26.33...v11.26.34) (2026-12-26)
 
 

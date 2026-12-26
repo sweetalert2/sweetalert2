@@ -4504,6 +4504,16 @@ describe('Toast', () => {
     })
   })
 
+  it('toast click respects the buttons set by Swal.update()', () => {
+    ToastWithoutAnimation.fire({ showConfirmButton: false })
+    Toast.update({ showConfirmButton: true })
+    Toast.getPopup().click()
+    expect(Toast.isVisible()).to.equal(true)
+    Toast.update({ showConfirmButton: false })
+    Toast.getPopup().click()
+    expect(Toast.isVisible()).to.equal(false)
+  })
+
   it('Body classes are removed after closing toats', (done) => {
     Toast.fire({
       didOpen: () => {

@@ -967,6 +967,38 @@ describe('inputValidator', () => {
     Swal.clickConfirm()
     setTimeout(() => Swal.close())
   })
+
+  it('inputValidator promise is rejected', (done) => {
+    let thenTriggered = false
+    SwalWithoutAnimation.fire({
+      input: 'text',
+      inputValidator: () => Promise.reject(new Error('validator failed')),
+    })
+      .then(() => {
+        thenTriggered = true
+      })
+      .catch((error) => {
+        expect(thenTriggered).to.equal(false)
+        expect(error.message).to.equal('validator failed')
+        done()
+      })
+    Swal.clickConfirm()
+  })
+
+  it('inputValidator throws an error', (done) => {
+    SwalWithoutAnimation.fire({
+      input: 'text',
+      inputValidator: () => {
+        throw new Error('validator failed')
+      },
+    })
+      .then(() => {})
+      .catch((error) => {
+        expect(error.message).to.equal('validator failed')
+        done()
+      })
+    Swal.clickConfirm()
+  })
 })
 
 describe('preConfirm', () => {

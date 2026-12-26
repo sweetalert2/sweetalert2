@@ -1079,6 +1079,32 @@ describe('preConfirm', () => {
     expect(Swal.isVisible()).to.equal(true)
   })
 
+  it('preConfirm promise is rejected, with await', async () => {
+    let caughtError
+    setTimeout(() => Swal.clickConfirm())
+    try {
+      await SwalWithoutAnimation.fire({
+        preConfirm: () => Promise.reject(new Error('message1')),
+      })
+    } catch (error) {
+      caughtError = error
+    }
+    expect(caughtError.message).to.equal('message1')
+  })
+
+  it('preConfirm promise is rejected, with the second argument of then()', (done) => {
+    SwalWithoutAnimation.fire({
+      preConfirm: () => Promise.reject(new Error('message1')),
+    }).then(
+      () => {},
+      (error) => {
+        expect(error.message).to.equal('message1')
+        done()
+      }
+    )
+    Swal.clickConfirm()
+  })
+
   it('preConfirm promise is rejected with a swal chain inside preConfirm', (done) => {
     let thenTriggered = false
     const errorMsg = 'message1'

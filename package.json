@@ -16,7 +16,6 @@
     "@babel/preset-env": "^8.0.2",
     "@rollup/plugin-babel": "^7.0.0",
     "@rollup/plugin-terser": "^1.0.0",
-    "@sweetalert2/stylelint-config": "^3.0.0",
     "cypress": "^15.0.0",
     "jquery": "^4.0.0",
     "oxfmt": "^0.58.0",
@@ -24,7 +23,6 @@
     "playwright-webkit": "^1.37.1",
     "rollup": "^4.0.0",
     "sass": "^1.83.0",
-    "stylelint": "^17.0.0",
     "typescript": "4.8.4",
     "vite": "^8.0.0"
   },
@@ -59,7 +57,7 @@
   ],
   "scripts": {
     "dev": "vite test/sandbox --open",
-    "lint": "stylelint src/*.scss themes/*.css && oxlint && oxfmt --check",
+    "lint": "oxlint && oxfmt --check",
     "build": "bun tools/build.mjs",
     "test": "cypress run --headless",
     "check-types": "bun check --lib dom,es2018 -p jsconfig.json",

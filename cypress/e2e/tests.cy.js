@@ -3269,6 +3269,23 @@ describe('RTL', () => {
     SwalWithoutAnimation.fire({ target: targetDiv })
     expect(Swal.getContainer().classList.contains('swal2-rtl')).to.equal(true)
   })
+
+  it('should drag popup in the right direction when switching between RTL and LTR', () => {
+    const getDraggedDistance = () => {
+      SwalWithoutAnimation.fire({ title: 'Drag me!', draggable: true })
+      const popup = Swal.getPopup()
+      const { left, top } = popup.getBoundingClientRect()
+      dispatchMouseEvent(popup, 'mousedown', { clientX: left, clientY: top })
+      dispatchMouseEvent(document.body, 'mousemove', { clientX: left + 10, clientY: top })
+      dispatchMouseEvent(popup, 'mouseup')
+      return popup.getBoundingClientRect().left - left
+    }
+
+    document.body.setAttribute('dir', 'rtl')
+    expect(getDraggedDistance()).to.equal(10)
+    document.body.setAttribute('dir', 'ltr')
+    expect(getDraggedDistance()).to.equal(10)
+  })
 })
 
 describe('Inputs', () => {

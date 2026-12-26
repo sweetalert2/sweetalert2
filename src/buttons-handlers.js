@@ -77,22 +77,24 @@ const handleInputValidator = (instance, inputValue, type) => {
   const validationPromise = Promise.resolve().then(() =>
     asPromise(innerParams.inputValidator(inputValue, innerParams.validationMessage))
   )
-  validationPromise.then((validationMessage) => {
-    // the popup can be dismissed while the validator is still running
-    const popup = privateProps.domCache.get(instance)?.popup
-    if (!popup?.isConnected || hasClass(popup, innerParams.hideClass.popup)) {
-      return
-    }
-    instance.enableButtons()
-    instance.enableInput()
-    if (validationMessage) {
-      instance.showValidationMessage(validationMessage)
-    } else if (type === 'deny') {
-      deny(instance, inputValue)
-    } else {
-      confirm(instance, inputValue)
-    }
-  })
+  validationPromise
+    .then((validationMessage) => {
+      // the popup can be dismissed while the validator is still running
+      const popup = privateProps.domCache.get(instance)?.popup
+      if (!popup?.isConnected || hasClass(popup, innerParams.hideClass.popup)) {
+        return
+      }
+      instance.enableButtons()
+      instance.enableInput()
+      if (validationMessage) {
+        instance.showValidationMessage(validationMessage)
+      } else if (type === 'deny') {
+        deny(instance, inputValue)
+      } else {
+        confirm(instance, inputValue)
+      }
+    })
+    .catch((error) => rejectWith(instance, error))
 }
 
 /**

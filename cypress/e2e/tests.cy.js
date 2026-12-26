@@ -941,7 +941,7 @@ describe('inputValidator', () => {
       Swal.close()
       resolveValidator()
       setTimeout(() => {
-        expect(preConfirm.called).to.be.false
+        expect(preConfirm.called).to.equal(false)
         done()
       }, TIMEOUT)
     }, TIMEOUT)
@@ -958,7 +958,7 @@ describe('inputValidator', () => {
         setTimeout(() => {
           resolveValidator()
           setTimeout(() => {
-            expect(preConfirm.called).to.be.false
+            expect(preConfirm.called).to.equal(false)
             done()
           }, TIMEOUT)
         })

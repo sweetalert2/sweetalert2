@@ -31,8 +31,11 @@ export const renderInput = (instance, params) => {
       return
     }
 
-    // set attributes
-    setAttributes(inputClass, params.inputAttributes)
+    // set attributes, only once: `inputAttributes` can't be updated, and removing them from the shown input breaks it
+    // (e.g. a range without `max` resets its value, a radio without `name` leaves its group)
+    if (rerender) {
+      setAttributes(inputClass, params.inputAttributes)
+    }
 
     // set class
     inputContainer.className = swalClasses[inputClass]

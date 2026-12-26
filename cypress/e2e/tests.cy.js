@@ -2453,6 +2453,39 @@ describe('update()', () => {
     expect(Swal.getInput().value).to.equal('dos')
   })
 
+  it('should keep the input placeholder', () => {
+    SwalWithoutAnimation.fire({ input: 'text', inputPlaceholder: 'Your name' })
+    Swal.update({ html: 'hi' })
+    expect(Swal.getInput().placeholder).to.equal('Your name')
+  })
+
+  it('should keep the value of the range input', () => {
+    SwalWithoutAnimation.fire({ input: 'range', inputAttributes: { min: 0, max: 1000 }, inputValue: 500 })
+    Swal.getInput().value = 700
+    Swal.update({ html: 'hi' })
+    expect(Swal.getInput().value).to.equal('700')
+  })
+
+  it('should keep the radio inputs in one group', () => {
+    SwalWithoutAnimation.fire({ input: 'radio', inputOptions: { uno: 'uno', dos: 'dos' } })
+    const radios = Swal.getPopup().querySelectorAll('.swal2-radio input')
+    radios[0].checked = true
+    Swal.update({ html: 'hi' })
+    radios[1].checked = true
+    expect(radios[0].checked).to.equal(false)
+    expect(Swal.getInput().value).to.equal('dos')
+  })
+
+  it('should not leave the input marked as invalid when hiding the validation message', () => {
+    SwalWithoutAnimation.fire({ input: 'text' })
+    Swal.showValidationMessage('validation message')
+    Swal.update({ html: 'hi' })
+    expect(isHidden(Swal.getValidationMessage())).to.equal(true)
+    expect(Swal.getInput().getAttribute('aria-invalid')).to.equal(null)
+    expect(Swal.getInput().getAttribute('aria-describedby')).to.equal(null)
+    expect(Swal.getInput().classList.contains('swal2-inputerror')).to.equal(false)
+  })
+
   it('should not affect showClass', (done) => {
     Swal.fire({
       icon: 'success',

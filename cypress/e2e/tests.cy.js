@@ -3487,6 +3487,24 @@ describe('Inputs', () => {
     })
   })
 
+  it('should throw console error and hide the loader when inputOptions as a Promise rejects', (done) => {
+    const spy = cy.spy(console, 'error')
+    SwalWithoutAnimation.fire({
+      input: 'select',
+      inputOptions: Promise.reject(new Error('options promise rejected')),
+      didOpen: () => {
+        setTimeout(() => {
+          expect(
+            spy.calledWith('SweetAlert2: Error in inputOptions promise: Error: options promise rejected')
+          ).to.equal(true)
+          expect(Swal.isLoading()).to.equal(false)
+          expect(isVisible(Swal.getConfirmButton())).to.equal(true)
+          done()
+        }, TIMEOUT)
+      },
+    })
+  })
+
   it('input text w/ inputPlaceholder as configuration', () => {
     Swal.fire({
       input: 'text',

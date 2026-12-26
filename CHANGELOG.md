@@ -1,3 +1,10 @@
+## [11.26.34](https://github.com/sweetalert2/sweetalert2/compare/v11.26.33...v11.26.34) (2026-12-26)
+
+
+### Bug Fixes
+
+* ignore the inputValidator result if the popup was closed ([#2974](https://github.com/sweetalert2/sweetalert2/issues/2974)) ([7956e34](https://github.com/sweetalert2/sweetalert2/commit/7956e3449cbee1fa879dffd453cf0eef77a0b97d))
+
 ## [11.26.33](https://github.com/sweetalert2/sweetalert2/compare/v11.26.32...v11.26.33) (2026-12-25)
 
 

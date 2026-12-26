@@ -29,6 +29,10 @@ export function update(params) {
   if (container) {
     container.dataset['swal2Theme'] = updatedParams.theme
   }
+  // render() hides the validation message, the input shouldn't stay marked as invalid
+  if (dom.isVisible(dom.getValidationMessage())) {
+    this.resetValidationMessage()
+  }
   dom.render(this, updatedParams)
 
   privateProps.innerParams.set(this, updatedParams)

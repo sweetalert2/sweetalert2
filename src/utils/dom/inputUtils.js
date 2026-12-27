@@ -82,10 +82,15 @@ const handleInputOptions = (instance, params) => {
   }
   if (hasToPromiseFn(params.inputOptions) || isPromise(params.inputOptions)) {
     showLoading(dom.getConfirmButton())
-    asPromise(params.inputOptions).then((inputOptions) => {
-      instance.hideLoading()
-      processInputOptions(inputOptions)
-    })
+    asPromise(params.inputOptions)
+      .then((inputOptions) => {
+        instance.hideLoading()
+        processInputOptions(inputOptions)
+      })
+      .catch((err) => {
+        error(`Error in inputOptions promise: ${err}`)
+        instance.hideLoading()
+      })
   } else if (typeof params.inputOptions === 'object') {
     processInputOptions(params.inputOptions)
   } else {

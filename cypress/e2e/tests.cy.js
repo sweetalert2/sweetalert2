@@ -3562,6 +3562,39 @@ describe('Inputs', () => {
     })
   })
 
+  it('should throw console error and hide the loader when inputOptions as a Promise rejects', (done) => {
+    const spy = cy.spy(console, 'error')
+    SwalWithoutAnimation.fire({
+      input: 'select',
+      inputOptions: Promise.reject(new Error('options promise rejected')),
+      didOpen: () => {
+        setTimeout(() => {
+          expect(
+            spy.calledWith('SweetAlert2: Error in inputOptions promise: Error: options promise rejected')
+          ).to.equal(true)
+          expect(Swal.isLoading()).to.equal(false)
+          expect(isVisible(Swal.getConfirmButton())).to.equal(true)
+          done()
+        }, TIMEOUT)
+      },
+    })
+  })
+
+  it('should support inputOptions with toPromise() that returns a thenable without catch()', (done) => {
+    const thenable = { then: (onFulfilled) => onFulfilled({ one: 'One', two: 'Two' }) }
+    SwalWithoutAnimation.fire({
+      input: 'select',
+      inputOptions: { toPromise: () => thenable },
+      didOpen: () => {
+        setTimeout(() => {
+          expect(Swal.getInput().querySelectorAll('option').length).to.equal(2)
+          expect(Swal.isLoading()).to.equal(false)
+          done()
+        }, TIMEOUT)
+      },
+    })
+  })
+
   it('input text w/ inputPlaceholder as configuration', () => {
     Swal.fire({
       input: 'text',

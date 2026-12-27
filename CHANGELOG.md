@@ -1,3 +1,10 @@
+## [11.26.36](https://github.com/sweetalert2/sweetalert2/compare/v11.26.35...v11.26.36) (2026-12-27)
+
+
+### Bug Fixes
+
+* drag in the right direction after a popup in RTL mode ([#2983](https://github.com/sweetalert2/sweetalert2/issues/2983)) ([4555e46](https://github.com/sweetalert2/sweetalert2/commit/4555e4688a6d8a8c34c183a0de077193cdd13659))
+
 ## [11.26.35](https://github.com/sweetalert2/sweetalert2/compare/v11.26.34...v11.26.35) (2026-12-26)
 
 

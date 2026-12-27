@@ -35,7 +35,13 @@ const handleToastClick = (instance, domCache, dismissWith) => {
     'click',
     () => {
       const innerParams = privateProps.innerParams.get(instance)
-      closeOnClick = Boolean(innerParams && !isAnyButtonShown(innerParams) && !innerParams.timer && !innerParams.input)
+      closeOnClick = Boolean(
+        innerParams &&
+        !instance.isAwaitingPromise &&
+        !isAnyButtonShown(innerParams) &&
+        !innerParams.timer &&
+        !innerParams.input
+      )
     },
     true
   )

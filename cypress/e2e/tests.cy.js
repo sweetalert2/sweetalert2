@@ -4525,6 +4525,22 @@ describe('Toast', () => {
     expect(Toast.isVisible()).to.equal(false)
   })
 
+  it('toast stays open on click while preConfirm is pending and the buttons are hidden', (done) => {
+    ToastWithoutAnimation.fire({
+      preConfirm: () => {
+        Toast.update({ showConfirmButton: false })
+        return new Promise(() => {})
+      },
+    })
+    Toast.clickConfirm()
+    setTimeout(() => {
+      expect(isHidden(Toast.getConfirmButton())).to.equal(true)
+      Toast.getPopup().click()
+      expect(Toast.isVisible()).to.equal(true)
+      done()
+    }, TIMEOUT)
+  })
+
   it('Body classes are removed after closing toats', (done) => {
     Toast.fire({
       didOpen: () => {

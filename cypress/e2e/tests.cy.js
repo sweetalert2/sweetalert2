@@ -941,7 +941,7 @@ describe('inputValidator', () => {
       Swal.close()
       resolveValidator()
       setTimeout(() => {
-        expect(preConfirm.called).to.be.false
+        expect(preConfirm.called).to.equal(false)
         done()
       }, TIMEOUT)
     }, TIMEOUT)
@@ -958,7 +958,7 @@ describe('inputValidator', () => {
         setTimeout(() => {
           resolveValidator()
           setTimeout(() => {
-            expect(preConfirm.called).to.be.false
+            expect(preConfirm.called).to.equal(false)
             done()
           }, TIMEOUT)
         })
@@ -966,6 +966,38 @@ describe('inputValidator', () => {
     })
     Swal.clickConfirm()
     setTimeout(() => Swal.close())
+  })
+
+  it('inputValidator promise is rejected', (done) => {
+    let thenTriggered = false
+    SwalWithoutAnimation.fire({
+      input: 'text',
+      inputValidator: () => Promise.reject(new Error('validator failed')),
+    })
+      .then(() => {
+        thenTriggered = true
+      })
+      .catch((error) => {
+        expect(thenTriggered).to.equal(false)
+        expect(error.message).to.equal('validator failed')
+        done()
+      })
+    Swal.clickConfirm()
+  })
+
+  it('inputValidator throws an error', (done) => {
+    SwalWithoutAnimation.fire({
+      input: 'text',
+      inputValidator: () => {
+        throw new Error('validator failed')
+      },
+    })
+      .then(() => {})
+      .catch((error) => {
+        expect(error.message).to.equal('validator failed')
+        done()
+      })
+    Swal.clickConfirm()
   })
 })
 
@@ -1077,6 +1109,32 @@ describe('preConfirm', () => {
       })
     Swal.clickConfirm()
     expect(Swal.isVisible()).to.equal(true)
+  })
+
+  it('preConfirm promise is rejected, with await', async () => {
+    let caughtError
+    setTimeout(() => Swal.clickConfirm())
+    try {
+      await SwalWithoutAnimation.fire({
+        preConfirm: () => Promise.reject(new Error('message1')),
+      })
+    } catch (error) {
+      caughtError = error
+    }
+    expect(caughtError.message).to.equal('message1')
+  })
+
+  it('preConfirm promise is rejected, with the second argument of then()', (done) => {
+    SwalWithoutAnimation.fire({
+      preConfirm: () => Promise.reject(new Error('message1')),
+    }).then(
+      () => {},
+      (error) => {
+        expect(error.message).to.equal('message1')
+        done()
+      }
+    )
+    Swal.clickConfirm()
   })
 
   it('preConfirm promise is rejected with a swal chain inside preConfirm', (done) => {
@@ -2453,6 +2511,79 @@ describe('update()', () => {
     expect(Swal.getInput().value).to.equal('dos')
   })
 
+  it('should keep the input placeholder', () => {
+    SwalWithoutAnimation.fire({ input: 'text', inputPlaceholder: 'Your name' })
+    Swal.update({ html: 'hi' })
+    expect(Swal.getInput().placeholder).to.equal('Your name')
+  })
+
+  it('should keep the value of the range input', () => {
+    SwalWithoutAnimation.fire({ input: 'range', inputAttributes: { min: 0, max: 1000 }, inputValue: 500 })
+    Swal.getInput().value = 700
+    Swal.update({ html: 'hi' })
+    expect(Swal.getInput().value).to.equal('700')
+  })
+
+  it('should keep the radio inputs in one group', () => {
+    SwalWithoutAnimation.fire({ input: 'radio', inputOptions: { uno: 'uno', dos: 'dos' } })
+    const radios = Swal.getPopup().querySelectorAll('.swal2-radio input')
+    radios[0].checked = true
+    Swal.update({ html: 'hi' })
+    radios[1].checked = true
+    expect(radios[0].checked).to.equal(false)
+    expect(Swal.getInput().value).to.equal('dos')
+  })
+
+  it('should not leave the input marked as invalid when hiding the validation message', () => {
+    SwalWithoutAnimation.fire({ input: 'text' })
+    Swal.showValidationMessage('validation message')
+    Swal.update({ html: 'hi' })
+    expect(isHidden(Swal.getValidationMessage())).to.equal(true)
+    expect(Swal.getInput().getAttribute('aria-invalid')).to.equal(null)
+    expect(Swal.getInput().getAttribute('aria-describedby')).to.equal(null)
+    expect(Swal.getInput().classList.contains('swal2-inputerror')).to.equal(false)
+  })
+
+  it('should restore only aria-describedby from inputAttributes when hiding the validation message', () => {
+    SwalWithoutAnimation.fire({
+      input: 'text',
+      inputAttributes: { 'aria-invalid': 'false', 'aria-describedby': 'hint' },
+    })
+    Swal.showValidationMessage('validation message')
+    expect(Swal.getInput().getAttribute('aria-describedby')).to.equal('swal2-validation-message')
+    Swal.update({ html: 'hi' })
+    expect(Swal.getInput().getAttribute('aria-invalid')).to.equal(null)
+    expect(Swal.getInput().getAttribute('aria-describedby')).to.equal('hint')
+  })
+
+  it('should remove aria-invalid set in inputAttributes when the user changes the value', () => {
+    SwalWithoutAnimation.fire({ input: 'text', inputAttributes: { 'aria-invalid': 'true' } })
+    expect(Swal.getInput().getAttribute('aria-invalid')).to.equal('true')
+    Swal.getInput().value = 'new value'
+    Swal.getInput().dispatchEvent(new Event('input'))
+    expect(Swal.getInput().getAttribute('aria-invalid')).to.equal(null)
+  })
+
+  it('should keep aria-invalid set in inputAttributes when there is no validation message', () => {
+    SwalWithoutAnimation.fire({ input: 'text', inputAttributes: { 'aria-invalid': 'true' } })
+    Swal.update({ title: 'New title' })
+    expect(Swal.getInput().getAttribute('aria-invalid')).to.equal('true')
+  })
+
+  it('should not leave the input marked as invalid when called in willOpen', () => {
+    SwalWithoutAnimation.fire({
+      input: 'text',
+      willOpen: () => {
+        Swal.showValidationMessage('validation message')
+        Swal.update({ html: 'hi' })
+      },
+    })
+    expect(isHidden(Swal.getValidationMessage())).to.equal(true)
+    expect(Swal.getInput().getAttribute('aria-invalid')).to.equal(null)
+    expect(Swal.getInput().getAttribute('aria-describedby')).to.equal(null)
+    expect(Swal.getInput().classList.contains('swal2-inputerror')).to.equal(false)
+  })
+
   it('should not affect showClass', (done) => {
     Swal.fire({
       icon: 'success',
@@ -3269,6 +3400,23 @@ describe('RTL', () => {
     SwalWithoutAnimation.fire({ target: targetDiv })
     expect(Swal.getContainer().classList.contains('swal2-rtl')).to.equal(true)
   })
+
+  it('should drag popup in the right direction when switching between RTL and LTR', () => {
+    const getDraggedDistance = () => {
+      SwalWithoutAnimation.fire({ title: 'Drag me!', draggable: true })
+      const popup = Swal.getPopup()
+      const { left, top } = popup.getBoundingClientRect()
+      dispatchMouseEvent(popup, 'mousedown', { clientX: left, clientY: top })
+      dispatchMouseEvent(document.body, 'mousemove', { clientX: left + 10, clientY: top })
+      dispatchMouseEvent(popup, 'mouseup')
+      return popup.getBoundingClientRect().left - left
+    }
+
+    document.body.setAttribute('dir', 'rtl')
+    expect(getDraggedDistance()).to.equal(10)
+    document.body.setAttribute('dir', 'ltr')
+    expect(getDraggedDistance()).to.equal(10)
+  })
 })
 
 describe('Inputs', () => {
@@ -3481,6 +3629,39 @@ describe('Inputs', () => {
         setTimeout(() => {
           Swal.getInput().value = 'three'
           expect(Swal.getInput().value).to.equal('three')
+          done()
+        }, TIMEOUT)
+      },
+    })
+  })
+
+  it('should throw console error and hide the loader when inputOptions as a Promise rejects', (done) => {
+    const spy = cy.spy(console, 'error')
+    SwalWithoutAnimation.fire({
+      input: 'select',
+      inputOptions: Promise.reject(new Error('options promise rejected')),
+      didOpen: () => {
+        setTimeout(() => {
+          expect(
+            spy.calledWith('SweetAlert2: Error in inputOptions promise: Error: options promise rejected')
+          ).to.equal(true)
+          expect(Swal.isLoading()).to.equal(false)
+          expect(isVisible(Swal.getConfirmButton())).to.equal(true)
+          done()
+        }, TIMEOUT)
+      },
+    })
+  })
+
+  it('should support inputOptions with toPromise() that returns a thenable without catch()', (done) => {
+    const thenable = { then: (onFulfilled) => onFulfilled({ one: 'One', two: 'Two' }) }
+    SwalWithoutAnimation.fire({
+      input: 'select',
+      inputOptions: { toPromise: () => thenable },
+      didOpen: () => {
+        setTimeout(() => {
+          expect(Swal.getInput().querySelectorAll('option').length).to.equal(2)
+          expect(Swal.isLoading()).to.equal(false)
           done()
         }, TIMEOUT)
       },
@@ -4539,6 +4720,30 @@ describe('Toast', () => {
       expect(Toast.isVisible()).to.equal(true)
       done()
     }, TIMEOUT)
+  })
+
+  it('toast stays open on click while preConfirm called by Swal.clickConfirm() is pending', (done) => {
+    ToastWithoutAnimation.fire({
+      showConfirmButton: false,
+      preConfirm: () => new Promise(() => {}),
+    })
+    Toast.clickConfirm()
+    expect(Toast.isVisible()).to.equal(true)
+    setTimeout(() => {
+      Toast.getPopup().click()
+      expect(Toast.isVisible()).to.equal(true)
+      done()
+    }, TIMEOUT)
+  })
+
+  it('toast with topLayer should stay in the top layer when another popover opens', () => {
+    ToastWithoutAnimation.fire({ topLayer: true })
+    const popover = document.createElement('div')
+    popover.setAttribute('popover', '')
+    document.body.appendChild(popover)
+    popover.showPopover()
+    expect(Swal.getContainer().matches(':popover-open')).to.equal(true)
+    popover.remove()
   })
 
   it('Body classes are removed after closing toats', (done) => {

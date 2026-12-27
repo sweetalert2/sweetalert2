@@ -150,9 +150,9 @@ const setupAccessibility = (params) => {
  * @param {HTMLElement} targetElement
  */
 const setupRTL = (targetElement) => {
-  if (window.getComputedStyle(targetElement).direction === 'rtl') {
+  globalState.isRTL = window.getComputedStyle(targetElement).direction === 'rtl'
+  if (globalState.isRTL) {
     addClass(getContainer(), swalClasses.rtl)
-    globalState.isRTL = true
   }
 }
 
@@ -183,7 +183,8 @@ export const init = (params) => {
   targetElement.appendChild(container)
 
   if (params.topLayer) {
-    container.setAttribute('popover', '')
+    // not `auto`: the browser closes those on outside clicks (e.g. outside of a toast) and when another popover opens
+    container.setAttribute('popover', 'manual')
     container.showPopover()
   }
 

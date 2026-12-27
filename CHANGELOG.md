@@ -1,3 +1,33 @@
+## [11.26.38](https://github.com/sweetalert2/sweetalert2/compare/v11.26.37...v11.26.38) (2026-12-27)
+
+
+### Bug Fixes
+
+* keep the input as it is on Swal.update() ([#2975](https://github.com/sweetalert2/sweetalert2/issues/2975)) ([d282c67](https://github.com/sweetalert2/sweetalert2/commit/d282c67f41b5b2b0d388cfdd979bf56453858ab3))
+* keep toasts with topLayer in the top layer ([#2986](https://github.com/sweetalert2/sweetalert2/issues/2986)) ([f8aa286](https://github.com/sweetalert2/sweetalert2/commit/f8aa286c2d8dab05234df459d15a8ad2f0fc39aa))
+
+## [11.26.37](https://github.com/sweetalert2/sweetalert2/compare/v11.26.36...v11.26.37) (2026-12-27)
+
+
+### Bug Fixes
+
+* hide the loader if the inputOptions promise is rejected ([#2982](https://github.com/sweetalert2/sweetalert2/issues/2982)) ([24a96b1](https://github.com/sweetalert2/sweetalert2/commit/24a96b192b0ca5e310a0741d9a43e7cbfb1b4956))
+
+## [11.26.36](https://github.com/sweetalert2/sweetalert2/compare/v11.26.35...v11.26.36) (2026-12-27)
+
+
+### Bug Fixes
+
+* drag in the right direction after a popup in RTL mode ([#2983](https://github.com/sweetalert2/sweetalert2/issues/2983)) ([4555e46](https://github.com/sweetalert2/sweetalert2/commit/4555e4688a6d8a8c34c183a0de077193cdd13659))
+
+## [11.26.35](https://github.com/sweetalert2/sweetalert2/compare/v11.26.34...v11.26.35) (2026-12-26)
+
+
+### Bug Fixes
+
+* let await and then() catch the errors of preConfirm and preDeny ([#2977](https://github.com/sweetalert2/sweetalert2/issues/2977)) ([4210e46](https://github.com/sweetalert2/sweetalert2/commit/4210e467d8d0d1e44dd29d1a67faf1426a759c4b))
+* reject the promise if inputValidator fails ([#2976](https://github.com/sweetalert2/sweetalert2/issues/2976)) ([f8fc57a](https://github.com/sweetalert2/sweetalert2/commit/f8fc57a1465533b8eedd48b3fca54d8c9b163b2e))
+
 ## [11.26.34](https://github.com/sweetalert2/sweetalert2/compare/v11.26.33...v11.26.34) (2026-12-26)
 
 

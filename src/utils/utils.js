@@ -79,7 +79,7 @@ export const hasToPromiseFn = (arg) => arg && typeof arg.toPromise === 'function
  * @param {*} arg
  * @returns {Promise<*>}
  */
-export const asPromise = (arg) => (hasToPromiseFn(arg) ? arg.toPromise() : Promise.resolve(arg))
+export const asPromise = (arg) => Promise.resolve(hasToPromiseFn(arg) ? arg.toPromise() : arg)
 
 /**
  * @param {*} arg

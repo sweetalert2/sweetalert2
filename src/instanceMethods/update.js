@@ -1,3 +1,4 @@
+import { swalClasses } from '../../src/utils/classes.js'
 import * as dom from '../../src/utils/dom/index.js'
 import { isUpdatableParameter, showWarningsForParams } from '../../src/utils/params.js'
 import { warn } from '../../src/utils/utils.js'
@@ -28,6 +29,10 @@ export function update(params) {
 
   if (container) {
     container.dataset['swal2Theme'] = updatedParams.theme
+  }
+  // render() hides the validation message, the input shouldn't stay marked as invalid
+  if (this.getInput()?.classList.contains(swalClasses.inputerror)) {
+    this.resetValidationMessage()
   }
   dom.render(this, updatedParams)
 

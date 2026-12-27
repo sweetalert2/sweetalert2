@@ -104,10 +104,11 @@ export class SweetAlert {
   // `catch` cannot be the name of a module export, so we define our thenable methods here instead
   /**
    * @param {any} onFulfilled
+   * @param {any} [onRejected] - `await` needs it to throw when the promise is rejected
    */
   // oxlint-disable-next-line unicorn/no-thenable
-  then(onFulfilled) {
-    return this.#promise.then(onFulfilled)
+  then(onFulfilled, onRejected) {
+    return this.#promise.then(onFulfilled, onRejected)
   }
 
   /**
@@ -360,6 +361,6 @@ Object.keys(instanceMethods).forEach((key) => {
 
 SweetAlert.DismissReason = DismissReason
 
-SweetAlert.version = '11.26.34'
+SweetAlert.version = '11.26.38'
 
 export default SweetAlert

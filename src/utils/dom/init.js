@@ -150,9 +150,9 @@ const setupAccessibility = (params) => {
  * @param {HTMLElement} targetElement
  */
 const setupRTL = (targetElement) => {
-  if (window.getComputedStyle(targetElement).direction === 'rtl') {
+  globalState.isRTL = window.getComputedStyle(targetElement).direction === 'rtl'
+  if (globalState.isRTL) {
     addClass(getContainer(), swalClasses.rtl)
-    globalState.isRTL = true
   }
 }
 

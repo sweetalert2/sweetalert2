@@ -1,3 +1,11 @@
+## [11.26.38](https://github.com/sweetalert2/sweetalert2/compare/v11.26.37...v11.26.38) (2026-12-27)
+
+
+### Bug Fixes
+
+* keep the input as it is on Swal.update() ([#2975](https://github.com/sweetalert2/sweetalert2/issues/2975)) ([d282c67](https://github.com/sweetalert2/sweetalert2/commit/d282c67f41b5b2b0d388cfdd979bf56453858ab3))
+* keep toasts with topLayer in the top layer ([#2986](https://github.com/sweetalert2/sweetalert2/issues/2986)) ([f8aa286](https://github.com/sweetalert2/sweetalert2/commit/f8aa286c2d8dab05234df459d15a8ad2f0fc39aa))
+
 ## [11.26.37](https://github.com/sweetalert2/sweetalert2/compare/v11.26.36...v11.26.37) (2026-12-27)
 
 

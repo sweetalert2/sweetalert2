@@ -219,5 +219,6 @@ const formatInputOptions = (inputOptions) => {
  * @param {SweetAlertInputValue} inputValue
  * @returns {boolean}
  */
+// `inputValue: 0` is a valid selection, while the default `inputValue: ''` means no selection
 const isSelected = (optionValue, inputValue) =>
-  Boolean(inputValue) && inputValue != null && inputValue.toString() === optionValue.toString()
+  inputValue != null && inputValue !== '' && inputValue.toString() === optionValue.toString()

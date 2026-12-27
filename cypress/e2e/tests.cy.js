@@ -3817,6 +3817,28 @@ describe('Inputs', () => {
     expect($('.swal2-radio label:nth-child(2) input').checked).to.equal(true)
   })
 
+  it('inputValue: 0 should select the option with value 0 in select and radio inputs', () => {
+    const inputOptions = new Map()
+    inputOptions.set(1, 'One')
+    inputOptions.set(0, 'Zero')
+
+    SwalWithoutAnimation.fire({
+      input: 'select',
+      inputOptions,
+      inputValue: 0,
+    })
+    expect($('.swal2-select option:nth-child(1)').selected).to.equal(false)
+    expect($('.swal2-select option:nth-child(2)').selected).to.equal(true)
+
+    SwalWithoutAnimation.fire({
+      input: 'radio',
+      inputOptions,
+      inputValue: 0,
+    })
+    expect($('.swal2-radio label:nth-child(1) input').checked).to.equal(false)
+    expect($('.swal2-radio label:nth-child(2) input').checked).to.equal(true)
+  })
+
   it('input radio', () => {
     Swal.fire({
       input: 'radio',

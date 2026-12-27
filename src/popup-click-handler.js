@@ -10,7 +10,7 @@ import { callIfFunction } from './utils/utils.js'
  */
 export const handlePopupClick = (instance, innerParams, domCache, dismissWith) => {
   if (innerParams.toast) {
-    handleToastClick(innerParams, domCache, dismissWith)
+    handleToastClick(instance, domCache, dismissWith)
   } else {
     // Ignore click events that had mousedown on the popup but mouseup on the container
     // This can happen when the user drags a slider
@@ -24,17 +24,26 @@ export const handlePopupClick = (instance, innerParams, domCache, dismissWith) =
 }
 
 /**
- * @param {SweetAlertOptions} innerParams
+ * @param {SweetAlert} instance
  * @param {DomCache} domCache
  * @param {(dismiss: DismissReason) => void} dismissWith
  */
-const handleToastClick = (innerParams, domCache, dismissWith) => {
+const handleToastClick = (instance, domCache, dismissWith) => {
+  let closeOnClick = false
+  // Decide before the click reaches the content of the toast, its handlers can call Swal.update()
+  domCache.popup.addEventListener(
+    'click',
+    () => {
+      const innerParams = privateProps.innerParams.get(instance)
+      closeOnClick = Boolean(innerParams && !isAnyButtonShown(innerParams) && !innerParams.timer && !innerParams.input)
+    },
+    true
+  )
   // Closing toast by internal click
   domCache.popup.onclick = () => {
-    if (innerParams && (isAnyButtonShown(innerParams) || innerParams.timer || innerParams.input)) {
-      return
+    if (closeOnClick && !instance.isAwaitingPromise) {
+      dismissWith(DismissReason.close)
     }
-    dismissWith(DismissReason.close)
   }
 }
 

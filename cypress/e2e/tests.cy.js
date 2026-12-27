@@ -4685,6 +4685,57 @@ describe('Toast', () => {
     })
   })
 
+  it('toast click respects the buttons set by Swal.update()', () => {
+    ToastWithoutAnimation.fire({ showConfirmButton: false })
+    Toast.update({ showConfirmButton: true })
+    Toast.getPopup().click()
+    expect(Toast.isVisible()).to.equal(true)
+    Toast.update({ showConfirmButton: false })
+    Toast.getPopup().click()
+    expect(Toast.isVisible()).to.equal(false)
+  })
+
+  it('toast stays open when a click on its content hides the buttons', () => {
+    ToastWithoutAnimation.fire({ html: '<button id="custom-button">Save</button>' })
+    const button = Toast.getPopup().querySelector('#custom-button')
+    button.addEventListener('click', () => Toast.update({ showConfirmButton: false }))
+    button.click()
+    expect(isHidden(Toast.getConfirmButton())).to.equal(true)
+    expect(Toast.isVisible()).to.equal(true)
+    Toast.getPopup().click()
+    expect(Toast.isVisible()).to.equal(false)
+  })
+
+  it('toast stays open on click while preConfirm is pending and the buttons are hidden', (done) => {
+    ToastWithoutAnimation.fire({
+      preConfirm: () => {
+        Toast.update({ showConfirmButton: false })
+        return new Promise(() => {})
+      },
+    })
+    Toast.clickConfirm()
+    setTimeout(() => {
+      expect(isHidden(Toast.getConfirmButton())).to.equal(true)
+      Toast.getPopup().click()
+      expect(Toast.isVisible()).to.equal(true)
+      done()
+    }, TIMEOUT)
+  })
+
+  it('toast stays open on click while preConfirm called by Swal.clickConfirm() is pending', (done) => {
+    ToastWithoutAnimation.fire({
+      showConfirmButton: false,
+      preConfirm: () => new Promise(() => {}),
+    })
+    Toast.clickConfirm()
+    expect(Toast.isVisible()).to.equal(true)
+    setTimeout(() => {
+      Toast.getPopup().click()
+      expect(Toast.isVisible()).to.equal(true)
+      done()
+    }, TIMEOUT)
+  })
+
   it('toast with topLayer should stay in the top layer when another popover opens', () => {
     ToastWithoutAnimation.fire({ topLayer: true })
     const popover = document.createElement('div')

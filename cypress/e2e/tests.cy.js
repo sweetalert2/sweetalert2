@@ -2486,7 +2486,7 @@ describe('update()', () => {
     expect(Swal.getInput().classList.contains('swal2-inputerror')).to.equal(false)
   })
 
-  it('should restore aria-invalid and aria-describedby from inputAttributes when hiding the validation message', () => {
+  it('should restore only aria-describedby from inputAttributes when hiding the validation message', () => {
     SwalWithoutAnimation.fire({
       input: 'text',
       inputAttributes: { 'aria-invalid': 'false', 'aria-describedby': 'hint' },
@@ -2494,8 +2494,16 @@ describe('update()', () => {
     Swal.showValidationMessage('validation message')
     expect(Swal.getInput().getAttribute('aria-describedby')).to.equal('swal2-validation-message')
     Swal.update({ html: 'hi' })
-    expect(Swal.getInput().getAttribute('aria-invalid')).to.equal('false')
+    expect(Swal.getInput().getAttribute('aria-invalid')).to.equal(null)
     expect(Swal.getInput().getAttribute('aria-describedby')).to.equal('hint')
+  })
+
+  it('should remove aria-invalid set in inputAttributes when the user changes the value', () => {
+    SwalWithoutAnimation.fire({ input: 'text', inputAttributes: { 'aria-invalid': 'true' } })
+    expect(Swal.getInput().getAttribute('aria-invalid')).to.equal('true')
+    Swal.getInput().value = 'new value'
+    Swal.getInput().dispatchEvent(new Event('input'))
+    expect(Swal.getInput().getAttribute('aria-invalid')).to.equal(null)
   })
 
   it('should not leave the input marked as invalid when called in willOpen', () => {

@@ -3505,6 +3505,21 @@ describe('Inputs', () => {
     })
   })
 
+  it('should support inputOptions with toPromise() that returns a thenable without catch()', (done) => {
+    const thenable = { then: (onFulfilled) => onFulfilled({ one: 'One', two: 'Two' }) }
+    SwalWithoutAnimation.fire({
+      input: 'select',
+      inputOptions: { toPromise: () => thenable },
+      didOpen: () => {
+        setTimeout(() => {
+          expect(Swal.getInput().querySelectorAll('option').length).to.equal(2)
+          expect(Swal.isLoading()).to.equal(false)
+          done()
+        }, TIMEOUT)
+      },
+    })
+  })
+
   it('input text w/ inputPlaceholder as configuration', () => {
     Swal.fire({
       input: 'text',

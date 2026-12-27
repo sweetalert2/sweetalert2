@@ -1,3 +1,10 @@
+## [11.26.40](https://github.com/sweetalert2/sweetalert2/compare/v11.26.39...v11.26.40) (2026-12-27)
+
+
+### Bug Fixes
+
+* select the option with value 0 when inputValue is 0 ([#2988](https://github.com/sweetalert2/sweetalert2/issues/2988)) ([b55922c](https://github.com/sweetalert2/sweetalert2/commit/b55922c4bf190cc44d756c0146ea0e67ace75159))
+
 ## [11.26.39](https://github.com/sweetalert2/sweetalert2/compare/v11.26.38...v11.26.39) (2026-12-27)
 
 

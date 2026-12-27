@@ -4612,6 +4612,16 @@ describe('Toast', () => {
     })
   })
 
+  it('toast with topLayer should stay in the top layer when another popover opens', () => {
+    ToastWithoutAnimation.fire({ topLayer: true })
+    const popover = document.createElement('div')
+    popover.setAttribute('popover', '')
+    document.body.appendChild(popover)
+    popover.showPopover()
+    expect(Swal.getContainer().matches(':popover-open')).to.equal(true)
+    popover.remove()
+  })
+
   it('Body classes are removed after closing toats', (done) => {
     Toast.fire({
       didOpen: () => {

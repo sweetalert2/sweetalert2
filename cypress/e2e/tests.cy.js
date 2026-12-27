@@ -4514,6 +4514,17 @@ describe('Toast', () => {
     expect(Toast.isVisible()).to.equal(false)
   })
 
+  it('toast stays open when a click on its content hides the buttons', () => {
+    ToastWithoutAnimation.fire({ html: '<button id="custom-button">Save</button>' })
+    const button = Toast.getPopup().querySelector('#custom-button')
+    button.addEventListener('click', () => Toast.update({ showConfirmButton: false }))
+    button.click()
+    expect(isHidden(Toast.getConfirmButton())).to.equal(true)
+    expect(Toast.isVisible()).to.equal(true)
+    Toast.getPopup().click()
+    expect(Toast.isVisible()).to.equal(false)
+  })
+
   it('Body classes are removed after closing toats', (done) => {
     Toast.fire({
       didOpen: () => {

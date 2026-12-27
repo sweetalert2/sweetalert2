@@ -29,13 +29,21 @@ export const handlePopupClick = (instance, innerParams, domCache, dismissWith) =
  * @param {(dismiss: DismissReason) => void} dismissWith
  */
 const handleToastClick = (instance, domCache, dismissWith) => {
+  let closeOnClick = false
+  // Decide before the click reaches the content of the toast, its handlers can call Swal.update()
+  domCache.popup.addEventListener(
+    'click',
+    () => {
+      const innerParams = privateProps.innerParams.get(instance)
+      closeOnClick = Boolean(innerParams && !isAnyButtonShown(innerParams) && !innerParams.timer && !innerParams.input)
+    },
+    true
+  )
   // Closing toast by internal click
   domCache.popup.onclick = () => {
-    const innerParams = privateProps.innerParams.get(instance)
-    if (!innerParams || isAnyButtonShown(innerParams) || innerParams.timer || innerParams.input) {
-      return
+    if (closeOnClick) {
+      dismissWith(DismissReason.close)
     }
-    dismissWith(DismissReason.close)
   }
 }
 

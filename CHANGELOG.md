@@ -1,3 +1,10 @@
+## [11.26.39](https://github.com/sweetalert2/sweetalert2/compare/v11.26.38...v11.26.39) (2026-12-27)
+
+
+### Bug Fixes
+
+* respect the buttons set by Swal.update() when clicking on a toast ([#2984](https://github.com/sweetalert2/sweetalert2/issues/2984)) ([36a0d4d](https://github.com/sweetalert2/sweetalert2/commit/36a0d4df0062ffc88f1f68740ec8ed32f674bd0b))
+
 ## [11.26.38](https://github.com/sweetalert2/sweetalert2/compare/v11.26.37...v11.26.38) (2026-12-27)
 
 

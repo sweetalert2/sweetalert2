@@ -40,8 +40,14 @@ export function resetValidationMessage() {
 
   const input = this.getInput()
   if (input) {
-    input.removeAttribute('aria-invalid')
-    input.removeAttribute('aria-describedby')
+    const { inputAttributes } = privateProps.innerParams.get(this)
+    for (const attr of ['aria-invalid', 'aria-describedby']) {
+      if (inputAttributes && attr in inputAttributes) {
+        input.setAttribute(attr, inputAttributes[attr])
+      } else {
+        input.removeAttribute(attr)
+      }
+    }
     dom.removeClass(input, swalClasses.inputerror)
   }
 }

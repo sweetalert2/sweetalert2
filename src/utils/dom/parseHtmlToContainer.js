@@ -7,6 +7,7 @@ import { setInnerHtml } from './domUtils.js'
 export const parseHtmlToContainer = (param, target) => {
   // DOM element
   if (param instanceof HTMLElement) {
+    target.textContent = ''
     target.appendChild(param)
   }
 

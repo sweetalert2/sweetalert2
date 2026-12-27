@@ -1,3 +1,10 @@
+## [11.26.37](https://github.com/sweetalert2/sweetalert2/compare/v11.26.36...v11.26.37) (2026-12-27)
+
+
+### Bug Fixes
+
+* hide the loader if the inputOptions promise is rejected ([#2982](https://github.com/sweetalert2/sweetalert2/issues/2982)) ([24a96b1](https://github.com/sweetalert2/sweetalert2/commit/24a96b192b0ca5e310a0741d9a43e7cbfb1b4956))
+
 ## [11.26.36](https://github.com/sweetalert2/sweetalert2/compare/v11.26.35...v11.26.36) (2026-12-27)
 
 

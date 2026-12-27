@@ -183,7 +183,8 @@ export const init = (params) => {
   targetElement.appendChild(container)
 
   if (params.topLayer) {
-    container.setAttribute('popover', '')
+    // not `auto`: the browser closes those on outside clicks (e.g. outside of a toast) and when another popover opens
+    container.setAttribute('popover', 'manual')
     container.showPopover()
   }
 

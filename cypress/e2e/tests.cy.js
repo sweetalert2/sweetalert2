@@ -2506,6 +2506,12 @@ describe('update()', () => {
     expect(Swal.getInput().getAttribute('aria-invalid')).to.equal(null)
   })
 
+  it('should keep aria-invalid set in inputAttributes when there is no validation message', () => {
+    SwalWithoutAnimation.fire({ input: 'text', inputAttributes: { 'aria-invalid': 'true' } })
+    Swal.update({ title: 'New title' })
+    expect(Swal.getInput().getAttribute('aria-invalid')).to.equal('true')
+  })
+
   it('should not leave the input marked as invalid when called in willOpen', () => {
     SwalWithoutAnimation.fire({
       input: 'text',

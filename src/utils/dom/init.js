@@ -82,6 +82,7 @@ const addInputChangeListeners = () => {
   /** @type {HTMLOutputElement | null} */
   const rangeOutput = popup.querySelector(`.${swalClasses.range} output`)
   const select = getDirectChildByClass(popup, swalClasses.select)
+  const radio = getDirectChildByClass(popup, swalClasses.radio)
   /** @type {HTMLInputElement | null} */
   const checkbox = popup.querySelector(`.${swalClasses.checkbox} input`)
   const textarea = getDirectChildByClass(popup, swalClasses.textarea)
@@ -94,6 +95,10 @@ const addInputChangeListeners = () => {
   }
   if (select) {
     select.onchange = resetValidationMessage
+  }
+  if (radio) {
+    // capture runs this before the listeners of the radios themselves, which may show a new validation message
+    radio.addEventListener('change', resetValidationMessage, true)
   }
   if (checkbox) {
     checkbox.onchange = resetValidationMessage

@@ -38,7 +38,10 @@ export function resetValidationMessage() {
     dom.hide(domCache.validationMessage)
   }
 
-  const input = this.getInput()
+  // another radio can be checked since the validation message was shown
+  /** @type {HTMLElement | null} */
+  const invalidRadio = domCache.popup.querySelector(`.${swalClasses.radio} .${swalClasses.inputerror}`)
+  const input = invalidRadio || this.getInput()
   if (input) {
     input.removeAttribute('aria-invalid')
     const { inputAttributes } = privateProps.innerParams.get(this)

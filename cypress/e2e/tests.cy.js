@@ -4094,6 +4094,48 @@ describe('Validation', () => {
     }, TIMEOUT)
   })
 
+  it('should hide the validation message when another radio is checked', (done) => {
+    SwalWithoutAnimation.fire({
+      input: 'radio',
+      inputOptions: { one: 'one', two: 'two' },
+      inputValidator: (value) => !value && 'choose something',
+    })
+    Swal.clickConfirm()
+    setTimeout(() => {
+      const [firstRadio, secondRadio] = $('.swal2-radio').querySelectorAll('input')
+      expect(isVisible(Swal.getValidationMessage())).to.equal(true)
+      expect(firstRadio.getAttribute('aria-invalid')).to.equal('true')
+
+      secondRadio.click()
+      expect(isHidden(Swal.getValidationMessage())).to.equal(true)
+      expect(firstRadio.getAttribute('aria-invalid')).to.equal(null)
+      expect(firstRadio.getAttribute('aria-describedby')).to.equal(null)
+      expect(firstRadio.classList.contains('swal2-inputerror')).to.equal(false)
+      done()
+    }, TIMEOUT)
+  })
+
+  it('should keep the validation message shown by a change listener of a radio', () => {
+    SwalWithoutAnimation.fire({
+      input: 'radio',
+      inputOptions: { one: 'one', two: 'two' },
+    })
+    const radios = $('.swal2-radio').querySelectorAll('input')
+    radios.forEach((radio) => {
+      radio.addEventListener('change', () => Swal.showValidationMessage(`${radio.value} is taken`))
+    })
+    const [firstRadio, secondRadio] = radios
+    firstRadio.click()
+    expect(isVisible(Swal.getValidationMessage())).to.equal(true)
+    expect(Swal.getValidationMessage().textContent).to.equal('one is taken')
+
+    secondRadio.click()
+    expect(isVisible(Swal.getValidationMessage())).to.equal(true)
+    expect(Swal.getValidationMessage().textContent).to.equal('two is taken')
+    expect(firstRadio.getAttribute('aria-invalid')).to.equal(null)
+    expect(secondRadio.getAttribute('aria-invalid')).to.equal('true')
+  })
+
   it('validation message with object containing toPromise', (done) => {
     SwalWithoutAnimation.fire({
       input: 'text',

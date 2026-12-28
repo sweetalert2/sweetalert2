@@ -1,6 +1,6 @@
 import Swal from '../sweetalert2.js'
-import { swalClasses } from '../utils/classes.js'
 import * as dom from '../utils/dom/index.js'
+import { showLoader } from '../utils/dom/loader.js'
 
 /**
  * Shows loader (spinner), this is useful with AJAX requests.
@@ -17,42 +17,11 @@ const showLoading = (buttonToReplace) => {
   if (!popup) {
     return
   }
-  const loader = dom.getLoader()
-
-  if (dom.isToast()) {
-    dom.hide(dom.getIcon())
-  } else {
-    replaceButton(popup, buttonToReplace)
-  }
-  dom.show(loader)
+  showLoader(popup, buttonToReplace)
 
   popup.setAttribute('data-loading', 'true')
   popup.setAttribute('aria-busy', 'true')
   popup.focus()
-}
-
-/**
- * @param {HTMLElement} popup
- * @param {HTMLButtonElement | null} [buttonToReplace]
- */
-const replaceButton = (popup, buttonToReplace) => {
-  const actions = dom.getActions()
-  const loader = dom.getLoader()
-  if (!actions || !loader) {
-    return
-  }
-
-  if (!buttonToReplace && dom.isVisible(dom.getConfirmButton())) {
-    buttonToReplace = dom.getConfirmButton()
-  }
-
-  dom.show(actions)
-  if (buttonToReplace) {
-    dom.hide(buttonToReplace)
-    loader.setAttribute('data-button-to-replace', buttonToReplace.className)
-    actions.insertBefore(loader, buttonToReplace)
-  }
-  dom.addClass([popup, actions], swalClasses.loading)
 }
 
 export { showLoading, showLoading as enableLoading }

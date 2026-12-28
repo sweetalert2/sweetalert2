@@ -1893,6 +1893,56 @@ describe('showLoading() and hideLoading()', () => {
       },
     })
   })
+
+  it('should keep the loader on Swal.update()', () => {
+    SwalWithoutAnimation.fire({ showDenyButton: true })
+    Swal.showLoading()
+    Swal.update({ title: 'Step 2', reverseButtons: true, customClass: { confirmButton: 'foo' } })
+    expect(isVisible($('.swal2-loader'))).to.equal(true)
+    expect(isHidden(Swal.getConfirmButton())).to.equal(true)
+    expect(isVisible(Swal.getDenyButton())).to.equal(true)
+    expect($('.swal2-loader').nextElementSibling).to.equal(Swal.getConfirmButton())
+    expect(Swal.getPopup().classList.contains('swal2-loading')).to.equal(true)
+
+    Swal.hideLoading()
+    expect(isHidden($('.swal2-loader'))).to.equal(true)
+    expect(isVisible(Swal.getConfirmButton())).to.equal(true)
+  })
+
+  it('should keep the loader instead of the deny button on Swal.update()', () => {
+    SwalWithoutAnimation.fire({ showDenyButton: true })
+    Swal.showLoading(Swal.getDenyButton())
+    Swal.update({ title: 'Step 2' })
+    expect(isVisible(Swal.getConfirmButton())).to.equal(true)
+    expect(isHidden(Swal.getDenyButton())).to.equal(true)
+
+    Swal.update({ showDenyButton: false })
+    expect(isVisible($('.swal2-loader'))).to.equal(true)
+    Swal.hideLoading()
+    expect(isVisible(Swal.getConfirmButton())).to.equal(true)
+    expect(isHidden(Swal.getDenyButton())).to.equal(true)
+  })
+
+  it('should keep the loader on Swal.update() when there are no buttons', () => {
+    SwalWithoutAnimation.fire({ showConfirmButton: false })
+    Swal.showLoading()
+    Swal.update({ title: 'Step 2' })
+    expect(isVisible($('.swal2-loader'))).to.equal(true)
+
+    Swal.hideLoading()
+    expect(isHidden(Swal.getActions())).to.equal(true)
+  })
+
+  it('should keep the loader of a toast on Swal.update()', () => {
+    SwalWithoutAnimation.fire({ toast: true, icon: 'info' })
+    Swal.showLoading()
+    Swal.update({ icon: 'success' })
+    expect(isVisible($('.swal2-loader'))).to.equal(true)
+    expect(isHidden(Swal.getIcon())).to.equal(true)
+
+    Swal.hideLoading()
+    expect(isVisible(Swal.getIcon())).to.equal(true)
+  })
 })
 
 describe('getTimerLeft()', () => {

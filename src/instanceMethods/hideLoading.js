@@ -1,6 +1,7 @@
 import privateProps from '../privateProps.js'
 import { swalClasses } from '../utils/classes.js'
 import * as dom from '../utils/dom/index.js'
+import { getReplacedButton } from '../utils/dom/loader.js'
 
 /**
  * Hides loader and shows back the button which was hidden by .showLoading()
@@ -31,10 +32,9 @@ function hideLoading() {
  * @param {DomCache} domCache
  */
 const showRelatedButton = (domCache) => {
-  const dataButtonToReplace = domCache.loader.getAttribute('data-button-to-replace')
-  const buttonToReplace = dataButtonToReplace ? domCache.popup.getElementsByClassName(dataButtonToReplace) : []
-  if (buttonToReplace.length) {
-    dom.show(/** @type {HTMLElement} */ (buttonToReplace[0]), 'inline-block')
+  const replacedButton = getReplacedButton()
+  if (replacedButton) {
+    dom.show(replacedButton, 'inline-block')
   } else if (dom.allButtonsAreHidden()) {
     dom.hide(domCache.actions)
   }

@@ -1,5 +1,7 @@
 import globalState from '../../../globalState.js'
-import { getPopup } from '../getters.js'
+import { isVisible } from '../domUtils.js'
+import { getLoader, getPopup, isLoading } from '../getters.js'
+import { getReplacedButton, showLoader } from '../loader.js'
 import { renderActions } from './renderActions.js'
 import { renderCloseButton } from './renderCloseButton.js'
 import { renderContainer } from './renderContainer.js'
@@ -16,6 +18,8 @@ import { renderTitle } from './renderTitle.js'
  * @param {SweetAlertOptions} params
  */
 export const render = (instance, params) => {
+  const replacedButton = getReplacedButton()
+
   renderPopup(instance, params)
   renderContainer(instance, params)
 
@@ -30,6 +34,12 @@ export const render = (instance, params) => {
   renderFooter(instance, params)
 
   const popup = getPopup()
+  if (popup && isLoading()) {
+    // Swal.update() has rendered the button that the loader replaces, so hide it again
+    getLoader()?.removeAttribute('data-button-to-replace')
+    showLoader(popup, isVisible(replacedButton) ? replacedButton : null)
+  }
+
   if (typeof params.didRender === 'function' && popup) {
     params.didRender(popup)
   }

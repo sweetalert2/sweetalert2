@@ -1,3 +1,10 @@
+## [11.26.42](https://github.com/sweetalert2/sweetalert2/compare/v11.26.41...v11.26.42) (2026-12-28)
+
+
+### Bug Fixes
+
+* hide the validation message when a radio is checked ([#2990](https://github.com/sweetalert2/sweetalert2/issues/2990)) ([0c7604d](https://github.com/sweetalert2/sweetalert2/commit/0c7604d7ff95bfea8e267e0e39d2d0c3b3e586b4))
+
 ## [11.26.41](https://github.com/sweetalert2/sweetalert2/compare/v11.26.40...v11.26.41) (2026-12-28)
 
 

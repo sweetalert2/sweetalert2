@@ -361,6 +361,6 @@ Object.keys(instanceMethods).forEach((key) => {
 
 SweetAlert.DismissReason = DismissReason
 
-SweetAlert.version = '11.26.41'
+SweetAlert.version = '11.26.42'
 
 export default SweetAlert

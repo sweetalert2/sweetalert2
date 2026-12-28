@@ -90,7 +90,9 @@ export class SweetAlert {
     }
 
     // clear the restore focus timeout, unless it's a toast: it doesn't take the focus
-    if (!innerParams.toast) {
+    if (innerParams.toast) {
+      globalState.replacedByToast = true
+    } else {
       clearTimeout(globalState.restoreFocusTimeout)
     }
 

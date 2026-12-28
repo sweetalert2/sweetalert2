@@ -77,6 +77,33 @@ describe('Accessibility', () => {
     }, RESTORE_FOCUS_TIMEOUT)
   })
 
+  it('should not steal focus when a toast opened right after the modal is already closed', (done) => {
+    const button = document.createElement('button')
+    const input = document.createElement('input')
+    document.body.append(button, input)
+    button.focus()
+
+    SwalWithoutAnimation.fire('modal')
+    Swal.clickConfirm()
+    SwalWithoutAnimation.fire({ title: 'toast', toast: true })
+    Swal.close()
+    input.focus()
+
+    setTimeout(() => {
+      expect(document.activeElement).to.equal(input)
+
+      // the next modal should return the focus to the input, too
+      SwalWithoutAnimation.fire('modal')
+      Swal.clickConfirm()
+      setTimeout(() => {
+        expect(document.activeElement).to.equal(input)
+        button.remove()
+        input.remove()
+        done()
+      }, RESTORE_FOCUS_TIMEOUT)
+    }, RESTORE_FOCUS_TIMEOUT)
+  })
+
   it('should not restore focus when returnFocus set to false', (done) => {
     const button = document.createElement('button')
     button.innerText = 'I am focused'
@@ -1684,6 +1711,21 @@ describe('close()', () => {
     setTimeout(() => {
       expect(Swal.isVisible()).to.equal(true)
       expect(Swal.getTitle().textContent).to.equal('toast')
+      done()
+    }, RESTORE_FOCUS_TIMEOUT + TIMEOUT)
+  })
+
+  it('should not call didClose of the modal when the toast opened right after it is already closed', (done) => {
+    SwalWithoutAnimation.fire({
+      title: 'modal',
+      didClose: () => Swal.fire('next step'),
+    })
+    Swal.clickConfirm()
+    SwalWithoutAnimation.fire({ title: 'toast', toast: true })
+    Swal.close()
+
+    setTimeout(() => {
+      expect(Swal.isVisible()).to.equal(false)
       done()
     }, RESTORE_FOCUS_TIMEOUT + TIMEOUT)
   })

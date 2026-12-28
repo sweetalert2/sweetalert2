@@ -4111,6 +4111,13 @@ describe('Validation', () => {
     })
   })
 
+  it('default URL validator: uppercase scheme and host', (done) => {
+    defaultInputValidators.url('HTTPS://EXAMPLE.COM/Path').then((data) => {
+      expect(data).to.equal(undefined)
+      done()
+    })
+  })
+
   it('default URL validator: invalid url', (done) => {
     defaultInputValidators.url('invalid url').then((data) => {
       expect(data).to.equal('Invalid URL')

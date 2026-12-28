@@ -43,6 +43,40 @@ describe('Accessibility', () => {
     }, RESTORE_FOCUS_TIMEOUT)
   })
 
+  it('should restore focus when a toast is opened right after the modal', (done) => {
+    const button = document.createElement('button')
+    button.innerText = 'I am focused'
+    document.body.appendChild(button)
+    button.focus()
+
+    SwalWithoutAnimation.fire('modal')
+    Swal.clickConfirm()
+    SwalWithoutAnimation.fire({ title: 'toast', toast: true })
+
+    setTimeout(() => {
+      expect(document.activeElement).to.equal(button)
+      document.body.removeChild(button)
+      done()
+    }, RESTORE_FOCUS_TIMEOUT)
+  })
+
+  it('should not steal focus from the input of a toast opened right after the modal', (done) => {
+    const button = document.createElement('button')
+    button.innerText = 'I am focused'
+    document.body.appendChild(button)
+    button.focus()
+
+    SwalWithoutAnimation.fire('modal')
+    Swal.clickConfirm()
+    SwalWithoutAnimation.fire({ input: 'text', toast: true })
+
+    setTimeout(() => {
+      expect(document.activeElement).to.equal(Swal.getInput())
+      document.body.removeChild(button)
+      done()
+    }, RESTORE_FOCUS_TIMEOUT)
+  })
+
   it('should not restore focus when returnFocus set to false', (done) => {
     const button = document.createElement('button')
     button.innerText = 'I am focused'

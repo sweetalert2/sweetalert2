@@ -1,4 +1,5 @@
 import { RESTORE_FOCUS_TIMEOUT } from './constants.js'
+import { getPopup } from './utils/dom/getters.js'
 
 /** @type {GlobalState} */
 const globalState = {}
@@ -29,7 +30,10 @@ export const restoreActiveElement = (returnFocus) => {
     const y = window.scrollY
 
     globalState.restoreFocusTimeout = setTimeout(() => {
-      focusPreviousActiveElement()
+      // a toast might be opened in the meantime, don't steal the focus if it was already moved
+      if (!getPopup() || document.activeElement === document.body) {
+        focusPreviousActiveElement()
+      }
       resolve()
     }, RESTORE_FOCUS_TIMEOUT) // issues/900
 

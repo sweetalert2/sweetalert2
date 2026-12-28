@@ -1672,6 +1672,22 @@ describe('close()', () => {
     Swal.close()
   })
 
+  it('should not close the toast opened right after the modal with didClose of the modal', (done) => {
+    SwalWithoutAnimation.fire({
+      title: 'modal',
+      didClose: () => Swal.close(),
+    })
+    Swal.clickConfirm()
+    SwalWithoutAnimation.fire({ title: 'toast', toast: true })
+
+    // didClose is called after the focus is restored
+    setTimeout(() => {
+      expect(Swal.isVisible()).to.equal(true)
+      expect(Swal.getTitle().textContent).to.equal('toast')
+      done()
+    }, RESTORE_FOCUS_TIMEOUT + TIMEOUT)
+  })
+
   it('should not fail inside didClose', (done) => {
     Swal.fire({
       didClose: () => {

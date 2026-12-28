@@ -97,7 +97,8 @@ const addInputChangeListeners = () => {
     select.onchange = resetValidationMessage
   }
   if (radio) {
-    radio.onchange = resetValidationMessage
+    // capture runs this before the listeners of the radios themselves, which may show a new validation message
+    radio.addEventListener('change', resetValidationMessage, true)
   }
   if (checkbox) {
     checkbox.onchange = resetValidationMessage

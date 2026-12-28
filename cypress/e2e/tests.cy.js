@@ -2419,6 +2419,23 @@ describe('update()', () => {
     })
   })
 
+  it('should replace the title, content and footer with HTMLElements', () => {
+    const createElement = (text) => {
+      const element = document.createElement('b')
+      element.textContent = text
+      return element
+    }
+    SwalWithoutAnimation.fire({ title: 'Old title', html: 'Old content', footer: createElement('Old footer') })
+    Swal.update({
+      title: createElement('New title'),
+      html: createElement('New content'),
+      footer: createElement('New footer'),
+    })
+    expect(Swal.getTitle().innerHTML).to.equal('<b>New title</b>')
+    expect(Swal.getHtmlContainer().innerHTML).to.equal('<b>New content</b>')
+    expect(Swal.getFooter().innerHTML).to.equal('<b>New footer</b>')
+  })
+
   it('update customClass', () => {
     SwalWithoutAnimation.fire({
       icon: 'success',

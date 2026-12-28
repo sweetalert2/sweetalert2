@@ -1,3 +1,12 @@
+## [11.26.41](https://github.com/sweetalert2/sweetalert2/compare/v11.26.40...v11.26.41) (2026-12-28)
+
+
+### Bug Fixes
+
+* accept uppercase scheme and host in the default URL validator ([#2992](https://github.com/sweetalert2/sweetalert2/issues/2992)) ([d316990](https://github.com/sweetalert2/sweetalert2/commit/d3169909318a1736ea1cca081ffea667c6270dcb))
+* keep the string values of grow and backdrop in templates ([#2993](https://github.com/sweetalert2/sweetalert2/issues/2993)) ([21483f3](https://github.com/sweetalert2/sweetalert2/commit/21483f34c782d0b268044e8aa6d6c7f8ba4cdc96))
+* replace the old content when updating it with an HTMLElement ([#2994](https://github.com/sweetalert2/sweetalert2/issues/2994)) ([e03235f](https://github.com/sweetalert2/sweetalert2/commit/e03235f53f75885747d45ed5131d0a70a15fb181))
+
 ## [11.26.40](https://github.com/sweetalert2/sweetalert2/compare/v11.26.39...v11.26.40) (2026-12-27)
 
 

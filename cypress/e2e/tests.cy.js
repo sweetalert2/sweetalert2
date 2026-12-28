@@ -1447,6 +1447,33 @@ describe('template', () => {
     expect(Swal.getTitle().textContent).to.equal('Are you sure?')
   })
 
+  it('swal-param with the string values of grow and backdrop', () => {
+    const template = document.createElement('template')
+    template.innerHTML = `
+      <swal-param name="grow" value="row"></swal-param>
+      <swal-param name="backdrop" value="rgb(1, 2, 3)"></swal-param>
+    `
+    SwalWithoutAnimation.fire({ template })
+    expect(Swal.getContainer().classList.contains('swal2-grow-row')).to.equal(true)
+    expect(Swal.getContainer().style.background).to.equal('rgb(1, 2, 3)')
+  })
+
+  it('swal-param with the boolean values of grow and backdrop', () => {
+    const template = document.createElement('template')
+    template.innerHTML = `
+      <swal-param name="grow" value="false"></swal-param>
+      <swal-param name="backdrop" value="true"></swal-param>
+    `
+    SwalWithoutAnimation.fire({ template })
+    expect(Swal.getContainer().className).not.to.contain('swal2-grow')
+    expect(Swal.getContainer().style.background).to.equal('')
+    expect(document.body.classList.contains('swal2-no-backdrop')).to.equal(false)
+
+    template.innerHTML = '<swal-param name="backdrop" value="false"></swal-param>'
+    SwalWithoutAnimation.fire({ template })
+    expect(document.body.classList.contains('swal2-no-backdrop')).to.equal(true)
+  })
+
   it('swal-function-param', (done) => {
     const _consoleLog = console.log
     const spy = cy.spy(console, 'log')

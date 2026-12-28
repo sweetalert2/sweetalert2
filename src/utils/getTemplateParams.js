@@ -48,7 +48,10 @@ const getSwalParams = (templateContent) => {
     if (!paramName || !value) {
       return
     }
-    if (
+    if (['grow', 'backdrop'].includes(paramName) && !['true', 'false'].includes(value)) {
+      // these params take a boolean or a string
+      result[paramName] = value
+    } else if (
       paramName in defaultParams &&
       typeof defaultParams[/** @type {keyof typeof defaultParams} */ (paramName)] === 'boolean'
     ) {

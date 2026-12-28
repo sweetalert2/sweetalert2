@@ -4050,6 +4050,27 @@ describe('Validation', () => {
     }, TIMEOUT)
   })
 
+  it('should hide the validation message when another radio is checked', (done) => {
+    SwalWithoutAnimation.fire({
+      input: 'radio',
+      inputOptions: { one: 'one', two: 'two' },
+      inputValidator: (value) => !value && 'choose something',
+    })
+    Swal.clickConfirm()
+    setTimeout(() => {
+      const [firstRadio, secondRadio] = $('.swal2-radio').querySelectorAll('input')
+      expect(isVisible(Swal.getValidationMessage())).to.equal(true)
+      expect(firstRadio.getAttribute('aria-invalid')).to.equal('true')
+
+      secondRadio.click()
+      expect(isHidden(Swal.getValidationMessage())).to.equal(true)
+      expect(firstRadio.getAttribute('aria-invalid')).to.equal(null)
+      expect(firstRadio.getAttribute('aria-describedby')).to.equal(null)
+      expect(firstRadio.classList.contains('swal2-inputerror')).to.equal(false)
+      done()
+    }, TIMEOUT)
+  })
+
   it('validation message with object containing toPromise', (done) => {
     SwalWithoutAnimation.fire({
       input: 'text',

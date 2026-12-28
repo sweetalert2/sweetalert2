@@ -89,8 +89,12 @@ export class SweetAlert {
       delete globalState.timeout
     }
 
-    // clear the restore focus timeout
-    clearTimeout(globalState.restoreFocusTimeout)
+    // clear the restore focus timeout, unless it's a toast: it doesn't take the focus
+    if (innerParams.toast) {
+      globalState.replacedByToast = true
+    } else {
+      clearTimeout(globalState.restoreFocusTimeout)
+    }
 
     const domCache = populateDomCache(currentInstance)
 

@@ -28,7 +28,17 @@ export const restoreActiveElement = (returnFocus) => {
     const x = window.scrollX
     const y = window.scrollY
 
+    globalState.replacedByToast = false
     globalState.restoreFocusTimeout = setTimeout(() => {
+      if (globalState.replacedByToast) {
+        // a toast was opened in the meantime: don't steal the focus if it was already moved,
+        // and don't call didClose of the modal, which is already destroyed
+        if (document.activeElement === document.body) {
+          focusPreviousActiveElement()
+        }
+        globalState.previousActiveElement = null
+        return
+      }
       focusPreviousActiveElement()
       resolve()
     }, RESTORE_FOCUS_TIMEOUT) // issues/900

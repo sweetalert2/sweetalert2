@@ -48,8 +48,13 @@ export const openPopup = (params) => {
     makePopupScrollable(container, popup)
   }
 
-  if (!dom.isToast() && !globalState.previousActiveElement) {
-    globalState.previousActiveElement = document.activeElement
+  if (!dom.isToast()) {
+    if (!globalState.previousActiveElement) {
+      const { activeElement } = document
+      globalState.previousActiveElement =
+        (activeElement === document.body && globalState.focusedBeforeToast) || activeElement
+    }
+    delete globalState.focusedBeforeToast
   }
 
   if (typeof params.didOpen === 'function') {

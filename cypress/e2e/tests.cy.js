@@ -104,6 +104,170 @@ describe('Accessibility', () => {
     }, RESTORE_FOCUS_TIMEOUT)
   })
 
+  it('should restore focus after a modal, a toast with an input and another modal', (done) => {
+    const button = document.createElement('button')
+    document.body.appendChild(button)
+    button.focus()
+
+    SwalWithoutAnimation.fire('modal')
+    Swal.clickConfirm()
+    SwalWithoutAnimation.fire({ input: 'text', toast: true })
+
+    setTimeout(() => {
+      expect(document.activeElement).to.equal(Swal.getInput())
+      Swal.clickConfirm()
+      SwalWithoutAnimation.fire('another modal')
+      Swal.clickConfirm()
+      setTimeout(() => {
+        expect(document.activeElement).to.equal(button)
+        button.remove()
+        done()
+      }, RESTORE_FOCUS_TIMEOUT)
+    }, RESTORE_FOCUS_TIMEOUT)
+  })
+
+  it('should restore focus after a modal, a toast with a focused button and another modal', (done) => {
+    const button = document.createElement('button')
+    document.body.appendChild(button)
+    button.focus()
+
+    SwalWithoutAnimation.fire('modal')
+    Swal.clickConfirm()
+    SwalWithoutAnimation.fire({ title: 'toast', confirmButtonText: 'Undo', toast: true })
+
+    setTimeout(() => {
+      expect(document.activeElement).to.equal(button)
+      Swal.getConfirmButton().focus()
+      Swal.clickConfirm()
+      SwalWithoutAnimation.fire('another modal')
+      Swal.clickConfirm()
+      setTimeout(() => {
+        expect(document.activeElement).to.equal(button)
+        button.remove()
+        done()
+      }, RESTORE_FOCUS_TIMEOUT)
+    }, RESTORE_FOCUS_TIMEOUT)
+  })
+
+  it('should restore focus after a modal, two toasts and another modal', (done) => {
+    const button = document.createElement('button')
+    document.body.appendChild(button)
+    button.focus()
+
+    SwalWithoutAnimation.fire('modal')
+    Swal.clickConfirm()
+    SwalWithoutAnimation.fire({ title: 'toast', toast: true })
+
+    setTimeout(() => {
+      Swal.close()
+      SwalWithoutAnimation.fire({ input: 'text', toast: true })
+      setTimeout(() => {
+        Swal.getInput().focus()
+        Swal.clickConfirm()
+        SwalWithoutAnimation.fire('another modal')
+        Swal.clickConfirm()
+        setTimeout(() => {
+          expect(document.activeElement).to.equal(button)
+          button.remove()
+          done()
+        }, RESTORE_FOCUS_TIMEOUT)
+      }, RESTORE_FOCUS_TIMEOUT + TIMEOUT)
+    }, RESTORE_FOCUS_TIMEOUT)
+  })
+
+  it('should restore focus to the element focused right after the toast is opened', (done) => {
+    const button = document.createElement('button')
+    const input = document.createElement('input')
+    document.body.append(button, input)
+    button.focus()
+
+    SwalWithoutAnimation.fire('modal')
+    Swal.clickConfirm()
+    SwalWithoutAnimation.fire({ title: 'toast', confirmButtonText: 'Undo', toast: true })
+    input.focus()
+
+    setTimeout(() => {
+      Swal.getConfirmButton().focus()
+      Swal.clickConfirm()
+      SwalWithoutAnimation.fire('another modal')
+      Swal.clickConfirm()
+      setTimeout(() => {
+        expect(document.activeElement).to.equal(input)
+        button.remove()
+        input.remove()
+        done()
+      }, RESTORE_FOCUS_TIMEOUT)
+    }, RESTORE_FOCUS_TIMEOUT)
+  })
+
+  it('should restore focus to the element focused after the toast, not to the one focused before it', (done) => {
+    const button = document.createElement('button')
+    const anotherButton = document.createElement('button')
+    document.body.append(button, anotherButton)
+    button.focus()
+
+    SwalWithoutAnimation.fire('modal')
+    Swal.clickConfirm()
+    SwalWithoutAnimation.fire({ input: 'text', toast: true })
+
+    setTimeout(() => {
+      Swal.close()
+      anotherButton.focus()
+      SwalWithoutAnimation.fire('another modal')
+      Swal.clickConfirm()
+      setTimeout(() => {
+        expect(document.activeElement).to.equal(anotherButton)
+        button.remove()
+        anotherButton.remove()
+        done()
+      }, RESTORE_FOCUS_TIMEOUT)
+    }, RESTORE_FOCUS_TIMEOUT)
+  })
+
+  it('should not restore focus to the element focused before the toast long after the toast is closed', (done) => {
+    const button = document.createElement('button')
+    document.body.appendChild(button)
+    button.focus()
+
+    SwalWithoutAnimation.fire('modal')
+    Swal.clickConfirm()
+    SwalWithoutAnimation.fire({ title: 'toast', toast: true })
+
+    setTimeout(() => {
+      expect(document.activeElement).to.equal(button)
+      button.blur()
+      Swal.close()
+      setTimeout(() => {
+        SwalWithoutAnimation.fire('unrelated modal')
+        Swal.clickConfirm()
+        setTimeout(() => {
+          expect(document.activeElement).to.equal(document.body)
+          button.remove()
+          done()
+        }, RESTORE_FOCUS_TIMEOUT)
+      }, RESTORE_FOCUS_TIMEOUT)
+    }, RESTORE_FOCUS_TIMEOUT)
+  })
+
+  it('should restore focus after two modals when an element outside of the first one had the focus', (done) => {
+    const button = document.createElement('button')
+    const datepicker = document.createElement('button')
+    document.body.append(button, datepicker)
+    button.focus()
+
+    SwalWithoutAnimation.fire('modal')
+    datepicker.focus()
+    SwalWithoutAnimation.fire('another modal')
+    datepicker.remove()
+    Swal.clickConfirm()
+
+    setTimeout(() => {
+      expect(document.activeElement).to.equal(button)
+      button.remove()
+      done()
+    }, RESTORE_FOCUS_TIMEOUT)
+  })
+
   it('should not restore focus when returnFocus set to false', (done) => {
     const button = document.createElement('button')
     button.innerText = 'I am focused'

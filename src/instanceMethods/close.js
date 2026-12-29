@@ -1,4 +1,5 @@
 import globalState, { restoreActiveElement } from '../globalState.js'
+import { RESTORE_FOCUS_TIMEOUT } from '../constants.js'
 import { removeKeydownHandler } from '../keydown-handler.js'
 import privateMethods from '../privateMethods.js'
 import privateProps from '../privateProps.js'
@@ -17,6 +18,12 @@ import { isSafariOrIOS } from '../utils/iosFix.js'
  */
 function removePopupAndResetState(instance, container, returnFocus, didClose) {
   if (dom.isToast()) {
+    // only a popup opened right after the toast needs it
+    setTimeout(() => {
+      if (!dom.getPopup()) {
+        delete globalState.focusedBeforeToast
+      }
+    }, RESTORE_FOCUS_TIMEOUT)
     triggerDidCloseAndDispose(instance, didClose)
   } else {
     restoreActiveElement(returnFocus).then(() => triggerDidCloseAndDispose(instance, didClose))

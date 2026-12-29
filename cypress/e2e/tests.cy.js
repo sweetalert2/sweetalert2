@@ -4832,6 +4832,29 @@ describe('Styling', () => {
     style.remove()
   })
 
+  it('customClass styles override the styles of toasts, icons are animated only by customClass', (done) => {
+    const style = document.createElement('style')
+    style.textContent = `
+      .my-timer-progress-bar { height: 9px; }
+      .my-icon { animation: my-animation 1s; }
+    `
+    document.head.prepend(style)
+    Swal.fire({
+      toast: true,
+      icon: 'error',
+      timer: 1000,
+      timerProgressBar: true,
+      customClass: { icon: 'my-icon', timerProgressBar: 'my-timer-progress-bar' },
+      didOpen: () => {
+        expect(window.getComputedStyle(Swal.getTimerProgressBar()).height).to.equal('9px')
+        expect(window.getComputedStyle(Swal.getIcon()).animationName).to.equal('my-animation')
+        expect(window.getComputedStyle($('.swal2-x-mark')).animationName).to.equal('none')
+        style.remove()
+        done()
+      },
+    })
+  })
+
   it('overriding styles with customClass', (done) => {
     const style = document.createElement('style')
     style.textContent = `

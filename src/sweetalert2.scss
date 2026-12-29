@@ -107,12 +107,10 @@
   --swal2-cancel-button-color: #fff;
 
   // TOASTS
-  --swal2-toast-show-animation: swal2-toast-show 0.5s;
-  --swal2-toast-hide-animation: swal2-toast-hide 0.1s forwards;
-  --swal2-toast-border: none;
-  --swal2-toast-box-shadow:
-    0 0 1px hsl(0deg 0% 0% / 0.075), 0 1px 2px hsl(0deg 0% 0% / 0.075), 1px 2px 4px hsl(0deg 0% 0% / 0.075),
-    1px 3px 8px hsl(0deg 0% 0% / 0.075), 2px 4px 16px hsl(0deg 0% 0% / 0.075);
+  --swal2-toast-show-animation: swal2-toast-show 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  --swal2-toast-hide-animation: swal2-toast-hide 0.15s ease-in forwards;
+  --swal2-toast-border: 1px solid color-mix(in srgb, currentcolor 15%, transparent);
+  --swal2-toast-box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 10px -2px rgba(0, 0, 0, 0.12);
 }
 
 // DARK THEME
@@ -426,6 +424,19 @@ body {
       max-width: 100%;
       background-color: transparent;
       pointer-events: none;
+
+      // toasts move from the nearest screen edge
+      --swal2-toast-offset: -0.5rem;
+
+      &[class*='swal2-bottom'] {
+        --swal2-toast-offset: 0.5rem;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        &.swal2-container {
+          --swal2-toast-offset: 0rem;
+        }
+      }
 
       &.swal2-top {
         inset: 0 auto auto 50%;
@@ -1116,8 +1127,9 @@ div:where(.swal2-icon) {
       }
     }
 
+    // Icons in toasts aren't animated, they move together with the toast
     // Error icon animation
-    &.swal2-icon-show {
+    &.swal2-icon-show:where(:not(.swal2-toast *)) {
       animation: swal2-animate-error-icon 0.5s;
 
       .swal2-x-mark {
@@ -1131,7 +1143,7 @@ div:where(.swal2-icon) {
     color: $swal2-warning;
 
     // Warning icon animation
-    &.swal2-icon-show {
+    &.swal2-icon-show:where(:not(.swal2-toast *)) {
       animation: swal2-animate-error-icon 0.5s;
 
       .swal2-icon-content {
@@ -1145,7 +1157,7 @@ div:where(.swal2-icon) {
     color: $swal2-info;
 
     // Info icon animation
-    &.swal2-icon-show {
+    &.swal2-icon-show:where(:not(.swal2-toast *)) {
       animation: swal2-animate-error-icon 0.5s;
 
       .swal2-icon-content {
@@ -1159,7 +1171,7 @@ div:where(.swal2-icon) {
     color: $swal2-question;
 
     // Question icon animation
-    &.swal2-icon-show {
+    &.swal2-icon-show:where(:not(.swal2-toast *)) {
       animation: swal2-animate-error-icon 0.5s;
 
       .swal2-icon-content {
@@ -1244,7 +1256,7 @@ div:where(.swal2-icon) {
     }
 
     // Success icon animation
-    &.swal2-icon-show {
+    &.swal2-icon-show:where(:not(.swal2-toast *)) {
       .swal2-success-line-tip {
         animation: swal2-animate-success-line-tip 0.75s;
       }
@@ -1314,6 +1326,10 @@ div:where(.swal2-container) div:where(.swal2-toast) {
 
   > * {
     grid-column: 2;
+  }
+
+  div:where(.swal2-timer-progress-bar) {
+    height: calc($swal2-timer-progress-bar-height / 2);
   }
 
   h2:where(.swal2-title) {
@@ -1478,16 +1494,6 @@ div:where(.swal2-container) div:where(.swal2-toast) {
         top: 0.9375em;
         right: 0.1875em;
         width: 1.375em;
-      }
-    }
-
-    &.swal2-icon-show {
-      .swal2-success-line-tip {
-        animation: swal2-toast-animate-success-line-tip 0.75s;
-      }
-
-      .swal2-success-line-long {
-        animation: swal2-toast-animate-success-line-long 0.75s;
       }
     }
   }
@@ -1697,83 +1703,13 @@ div:where(.swal2-container) div:where(.swal2-toast) {
 // TOAST ANIMATIONS
 @keyframes swal2-toast-show {
   0% {
-    transform: translateY(-0.625em) rotateZ(2deg);
-  }
-
-  33% {
-    transform: translateY(0) rotateZ(-2deg);
-  }
-
-  66% {
-    transform: translateY(0.3125em) rotateZ(2deg);
-  }
-
-  100% {
-    transform: translateY(0) rotateZ(0deg);
+    transform: translateY(var(--swal2-toast-offset));
+    opacity: 0;
   }
 }
 
 @keyframes swal2-toast-hide {
   100% {
-    transform: rotateZ(1deg);
     opacity: 0;
-  }
-}
-
-@keyframes swal2-toast-animate-success-line-tip {
-  0% {
-    top: 0.5625em;
-    left: 0.0625em;
-    width: 0;
-  }
-
-  54% {
-    top: 0.125em;
-    left: 0.125em;
-    width: 0;
-  }
-
-  70% {
-    top: 0.625em;
-    left: -0.25em;
-    width: 1.625em;
-  }
-
-  84% {
-    top: 1.0625em;
-    left: 0.75em;
-    width: 0.5em;
-  }
-
-  100% {
-    top: 1.125em;
-    left: 0.1875em;
-    width: 0.75em;
-  }
-}
-
-@keyframes swal2-toast-animate-success-line-long {
-  0% {
-    top: 1.625em;
-    right: 1.375em;
-    width: 0;
-  }
-
-  65% {
-    top: 1.25em;
-    right: 0.9375em;
-    width: 0;
-  }
-
-  84% {
-    top: 0.9375em;
-    right: 0;
-    width: 1.125em;
-  }
-
-  100% {
-    top: 0.9375em;
-    right: 0.1875em;
-    width: 1.375em;
   }
 }

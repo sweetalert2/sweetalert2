@@ -1,3 +1,11 @@
+## [11.26.43](https://github.com/sweetalert2/sweetalert2/compare/v11.26.42...v11.26.43) (2026-12-29)
+
+
+### Bug Fixes
+
+* restore focus after a modal, a toast and another modal ([#2996](https://github.com/sweetalert2/sweetalert2/issues/2996)) ([1614375](https://github.com/sweetalert2/sweetalert2/commit/16143757c13fc0fd0e023625dd53c2b39a0317cc))
+* restore focus when a toast is opened right after the modal ([#2991](https://github.com/sweetalert2/sweetalert2/issues/2991)) ([e4fc679](https://github.com/sweetalert2/sweetalert2/commit/e4fc679608d79dd766f5a83cfe158c1db84b6a2d))
+
 ## [11.26.42](https://github.com/sweetalert2/sweetalert2/compare/v11.26.41...v11.26.42) (2026-12-28)
 
 

@@ -1434,6 +1434,91 @@ describe('preDeny', () => {
     }, TIMEOUT)
   })
 
+  it('should keep the popup open when calling showValidationMessage() inside preDeny', (done) => {
+    SwalWithoutAnimation.fire({
+      input: 'textarea',
+      showDenyButton: true,
+      showLoaderOnDeny: true,
+      returnInputValueOnDeny: true,
+      preDeny: (reason) => {
+        if (!reason) {
+          Swal.showValidationMessage('The reason is required')
+        }
+      },
+    }).then((result) => {
+      expect(result).to.eql({ isConfirmed: false, isDenied: true, isDismissed: false, value: 'Too expensive' })
+      done()
+    })
+    Swal.clickDeny()
+    setTimeout(() => {
+      expect(Swal.isVisible()).to.equal(true)
+      expect(Swal.isLoading()).to.equal(false)
+      expect(Swal.getDenyButton().disabled).to.equal(false)
+      expect(isVisible(Swal.getDenyButton())).to.equal(true)
+      expect(Swal.getValidationMessage().textContent).to.equal('The reason is required')
+
+      Swal.getInput().value = 'Too expensive'
+      Swal.clickDeny()
+    }, TIMEOUT)
+  })
+
+  it('should complete the promise when calling showValidationMessage() inside preDeny', (done) => {
+    SwalWithoutAnimation.fire({
+      showDenyButton: true,
+      showCancelButton: true,
+      preDeny: () => {
+        Swal.showValidationMessage('Now click the cancel button')
+      },
+    }).then((result) => {
+      expect(result.dismiss).to.equal(Swal.DismissReason.cancel)
+      done()
+    })
+    Swal.clickDeny()
+    setTimeout(() => {
+      Swal.clickCancel()
+    }, TIMEOUT)
+  })
+
+  it('preDeny should close the popup when the validation message is left from the confirm button', (done) => {
+    SwalWithoutAnimation.fire({
+      input: 'text',
+      showDenyButton: true,
+      inputValidator: (value) => !value && 'The value is required',
+      preDeny: () => {},
+    }).then((result) => {
+      expect(result.isDenied).to.equal(true)
+      done()
+    })
+    Swal.clickConfirm()
+    setTimeout(() => {
+      expect(isVisible(Swal.getValidationMessage())).to.equal(true)
+      Swal.clickDeny()
+    }, TIMEOUT)
+  })
+
+  it('should complete the promise when a popup opened inside preDeny is cancelled with a validation message', (done) => {
+    Swal.fire({
+      showDenyButton: true,
+      preDeny: () => {
+        const reasonPopup = Swal.fire({
+          input: 'text',
+          showCancelButton: true,
+          inputValidator: (value) => !value && 'The reason is required',
+        })
+        Swal.clickConfirm()
+        setTimeout(() => {
+          expect(isVisible(Swal.getValidationMessage())).to.equal(true)
+          Swal.clickCancel()
+        }, TIMEOUT * 2)
+        return reasonPopup.then(() => {})
+      },
+    }).then((result) => {
+      expect(result.isDenied).to.equal(true)
+      done()
+    })
+    Swal.clickDeny()
+  })
+
   it('preDeny custom value', (done) => {
     SwalWithoutAnimation.fire({
       showDenyButton: true,

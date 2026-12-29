@@ -47,6 +47,7 @@
  * @property {EventEmitter} [eventEmitter]
  * @property {ReturnType<typeof setTimeout>} [restoreFocusTimeout]
  * @property {boolean} [replacedByToast]
+ * @property {Element | null} [focusedBeforeToast]
  * @property {(this: HTMLElement, event: KeyboardEvent) => void} [keydownHandler]
  * @property {HTMLElement | (Window & typeof globalThis)} [keydownTarget]
  * @property {boolean} [keydownHandlerAdded]

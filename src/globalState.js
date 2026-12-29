@@ -1,4 +1,5 @@
 import { RESTORE_FOCUS_TIMEOUT } from './constants.js'
+import { getPopup } from './utils/dom/getters.js'
 
 /** @type {GlobalState} */
 const globalState = {}
@@ -35,6 +36,14 @@ export const restoreActiveElement = (returnFocus) => {
         // and don't call didClose of the modal, which is already destroyed
         if (document.activeElement === document.body) {
           focusPreviousActiveElement()
+        }
+        const popup = getPopup()
+        if (popup) {
+          // the toast can take the focus and be followed by another modal
+          const { activeElement } = document
+          globalState.focusedBeforeToast = popup.contains(activeElement)
+            ? globalState.previousActiveElement
+            : activeElement
         }
         globalState.previousActiveElement = null
         return

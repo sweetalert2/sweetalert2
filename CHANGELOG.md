@@ -1,3 +1,10 @@
+# [11.27.0](https://github.com/sweetalert2/sweetalert2/compare/v11.26.43...v11.27.0) (2026-12-29)
+
+
+### Features
+
+* redesign toasts and their animations ([#2997](https://github.com/sweetalert2/sweetalert2/issues/2997)) ([35d16e0](https://github.com/sweetalert2/sweetalert2/commit/35d16e002fe41b84fb74dd5e663ff0669e012d94))
+
 ## [11.26.43](https://github.com/sweetalert2/sweetalert2/compare/v11.26.42...v11.26.43) (2026-12-29)
 
 

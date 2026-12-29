@@ -89,6 +89,7 @@
   --swal2-cancel-button-box-shadow: none;
 
   /* TOASTS */
+  --swal2-toast-tint: 0%;
   --swal2-toast-border: none;
   --swal2-toast-box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
 }

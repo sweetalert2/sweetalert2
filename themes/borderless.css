@@ -27,6 +27,7 @@
   --swal2-close-button-color: white;
 
   /* TOASTS */
+  --swal2-toast-tint: 0%;
   --swal2-toast-border: none;
 }
 

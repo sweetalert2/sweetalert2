@@ -4832,6 +4832,42 @@ describe('Styling', () => {
     style.remove()
   })
 
+  it('toasts have the color of the icon, custom values override it', () => {
+    const getStyle = (element) => window.getComputedStyle(element)
+    const options = { toast: true, icon: 'success', timer: 1000, timerProgressBar: true }
+
+    SwalWithoutAnimation.fire(options)
+    expect(getStyle(Swal.getTimerProgressBar()).backgroundColor).to.equal('rgb(165, 220, 134)')
+    expect(getStyle(Swal.getPopup()).backgroundColor).to.not.equal('rgb(255, 255, 255)')
+
+    Swal.update({ icon: 'error' })
+    expect(getStyle(Swal.getTimerProgressBar()).backgroundColor).to.equal('rgb(242, 116, 116)')
+
+    // the same color as the icon has, even if iconColor isn't a color
+    SwalWithoutAnimation.fire({ ...options, iconColor: 'inherit' })
+    expect(getStyle(Swal.getTimerProgressBar()).backgroundColor).to.equal(getStyle(Swal.getPopup()).color)
+
+    SwalWithoutAnimation.fire({ ...options, iconColor: 'rgb(1, 2, 3)', background: 'rgb(4, 5, 6)' })
+    expect(getStyle(Swal.getTimerProgressBar()).backgroundColor).to.equal('rgb(1, 2, 3)')
+    expect(getStyle(Swal.getPopup()).backgroundColor).to.equal('rgb(4, 5, 6)')
+
+    const style = document.createElement('style')
+    style.textContent = `
+      div.swal2-container {
+        --swal2-timer-progress-bar-background: rgb(7, 8, 9);
+        --swal2-toast-border: 3px solid rgb(7, 8, 9);
+      }
+      .my-toast { background-color: rgb(10, 11, 12); }
+    `
+    document.head.append(style)
+    SwalWithoutAnimation.fire({ ...options, customClass: { popup: 'my-toast' } })
+    expect(getStyle(Swal.getPopup()).backgroundColor).to.equal('rgb(10, 11, 12)')
+    expect(getStyle(Swal.getTimerProgressBar()).backgroundColor).to.equal('rgb(7, 8, 9)')
+    expect(getStyle(Swal.getPopup()).borderTopColor).to.equal('rgb(7, 8, 9)')
+    expect(getStyle(Swal.getPopup()).borderTopWidth).to.equal('3px')
+    style.remove()
+  })
+
   it('customClass styles override the styles of toasts, icons are animated only by customClass', (done) => {
     const style = document.createElement('style')
     style.textContent = `

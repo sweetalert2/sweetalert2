@@ -25,6 +25,10 @@
   --swal2-close-button-inset: 0;
   --swal2-close-button-font-size: 3em;
   --swal2-close-button-color: white;
+
+  /* TOASTS */
+  --swal2-toast-tint: 0%;
+  --swal2-toast-border: none;
 }
 
 /* Appearance animation */

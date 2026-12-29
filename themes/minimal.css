@@ -32,6 +32,7 @@
   /* TOASTS */
   --swal2-toast-show-animation: none;
   --swal2-toast-hide-animation: none;
+  --swal2-toast-tint: 0%;
   --swal2-toast-border: 1px solid rgba(0, 0, 0, 0.3);
   --swal2-toast-box-shadow: none;
 }

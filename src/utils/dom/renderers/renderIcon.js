@@ -69,11 +69,16 @@ const applyStyles = (icon, params) => {
   // Icon color
   setColor(icon, params)
 
-  // Success icon background color
-  adjustSuccessIconBackgroundColor()
-
   // Custom class
   dom.applyCustomClass(icon, params, 'icon')
+
+  // The background, border and timer progress bar of toasts have the color of the icon
+  if (params.toast) {
+    dom.getPopup()?.style.setProperty('--swal2-toast-color', window.getComputedStyle(icon).color)
+  }
+
+  // Success icon background color
+  adjustSuccessIconBackgroundColor()
 }
 
 // Adjust success icon background color to match the popup background color

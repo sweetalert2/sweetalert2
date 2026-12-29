@@ -49,6 +49,10 @@
   --swal2-cancel-button-background-color: #fff;
   --swal2-cancel-button-color: #190005;
   --swal2-cancel-button-box-shadow: 0 0 0 1px #d7d9e1 inset;
+
+  /* TOASTS */
+  --swal2-toast-tint: 0%;
+  --swal2-toast-border: none;
 }
 
 @media (prefers-color-scheme: dark) {

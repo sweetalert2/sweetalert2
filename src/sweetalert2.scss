@@ -60,7 +60,7 @@
   --swal2-footer-color: inherit;
 
   // TIMER PROGRESS BAR
-  --swal2-timer-progress-bar-background: rgba(0, 0, 0, 0.3);
+  --swal2-timer-progress-bar-default-background: rgba(0, 0, 0, 0.3);
 
   // CLOSE BUTTON
   --swal2-close-button-position: initial;
@@ -107,12 +107,10 @@
   --swal2-cancel-button-color: #fff;
 
   // TOASTS
-  --swal2-toast-show-animation: swal2-toast-show 0.5s;
-  --swal2-toast-hide-animation: swal2-toast-hide 0.1s forwards;
-  --swal2-toast-border: none;
-  --swal2-toast-box-shadow:
-    0 0 1px hsl(0deg 0% 0% / 0.075), 0 1px 2px hsl(0deg 0% 0% / 0.075), 1px 2px 4px hsl(0deg 0% 0% / 0.075),
-    1px 3px 8px hsl(0deg 0% 0% / 0.075), 2px 4px 16px hsl(0deg 0% 0% / 0.075);
+  --swal2-toast-show-animation: swal2-toast-show 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  --swal2-toast-hide-animation: swal2-toast-hide 0.18s ease-in forwards;
+  --swal2-toast-tint: 14%; // how much of the icon color is in the background
+  --swal2-toast-box-shadow: 0 2px 6px -1px rgba(0, 0, 0, 0.12);
 }
 
 // DARK THEME
@@ -137,7 +135,7 @@
   --swal2-validation-message-color: var(--swal2-dark-theme-white);
 
   // TIMER PROGRESS BAR
-  --swal2-timer-progress-bar-background: rgba(255, 255, 255, 0.7);
+  --swal2-timer-progress-bar-default-background: rgba(255, 255, 255, 0.7);
 }
 
 [data-swal2-theme='dark'] {
@@ -282,7 +280,10 @@ $swal2-footer-text-align: center !default;
 
 // TIMER PROGRESS BAR
 $swal2-timer-progress-bar-height: 0.25em;
-$swal2-timer-progress-bar-background: var(--swal2-timer-progress-bar-background) !default;
+$swal2-timer-progress-bar-background: var(
+  --swal2-timer-progress-bar-background,
+  var(--swal2-timer-progress-bar-default-background)
+) !default;
 
 // CLOSE BUTTON
 $swal2-close-button-justify-self: end !default;
@@ -368,7 +369,10 @@ $swal2-loader-border-color: #2778c4 transparent #2778c4 transparent !default;
 // TOASTS
 $swal2-toast-show-animation: var(--swal2-toast-show-animation) !default;
 $swal2-toast-hide-animation: var(--swal2-toast-hide-animation) !default;
-$swal2-toast-border: var(--swal2-toast-border) !default;
+$swal2-toast-border: var(
+  --swal2-toast-border,
+  1px solid color-mix(in srgb, var(--swal2-toast-color) 55%, transparent)
+) !default;
 $swal2-toast-box-shadow: var(--swal2-toast-box-shadow) !default;
 $swal2-toast-background: $swal2-background !default;
 $swal2-toast-close-button-width: 0.8em !default;
@@ -426,6 +430,19 @@ body {
       max-width: 100%;
       background-color: transparent;
       pointer-events: none;
+
+      // toasts open outwards from the icon
+      --swal2-toast-clip: inset(0 calc(100% - 3.6em) 0 0 round #{$swal2-border-radius});
+
+      &.swal2-rtl {
+        --swal2-toast-clip: inset(0 0 0 calc(100% - 3.6em) round #{$swal2-border-radius});
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        &.swal2-container {
+          --swal2-toast-clip: inset(-1em);
+        }
+      }
 
       &.swal2-top {
         inset: 0 auto auto 50%;
@@ -1116,8 +1133,9 @@ div:where(.swal2-icon) {
       }
     }
 
+    // Icons in toasts aren't animated, they move together with the toast
     // Error icon animation
-    &.swal2-icon-show {
+    &.swal2-icon-show:where(:not(.swal2-toast *)) {
       animation: swal2-animate-error-icon 0.5s;
 
       .swal2-x-mark {
@@ -1131,7 +1149,7 @@ div:where(.swal2-icon) {
     color: $swal2-warning;
 
     // Warning icon animation
-    &.swal2-icon-show {
+    &.swal2-icon-show:where(:not(.swal2-toast *)) {
       animation: swal2-animate-error-icon 0.5s;
 
       .swal2-icon-content {
@@ -1145,7 +1163,7 @@ div:where(.swal2-icon) {
     color: $swal2-info;
 
     // Info icon animation
-    &.swal2-icon-show {
+    &.swal2-icon-show:where(:not(.swal2-toast *)) {
       animation: swal2-animate-error-icon 0.5s;
 
       .swal2-icon-content {
@@ -1159,7 +1177,7 @@ div:where(.swal2-icon) {
     color: $swal2-question;
 
     // Question icon animation
-    &.swal2-icon-show {
+    &.swal2-icon-show:where(:not(.swal2-toast *)) {
       animation: swal2-animate-error-icon 0.5s;
 
       .swal2-icon-content {
@@ -1244,7 +1262,7 @@ div:where(.swal2-icon) {
     }
 
     // Success icon animation
-    &.swal2-icon-show {
+    &.swal2-icon-show:where(:not(.swal2-toast *)) {
       .swal2-success-line-tip {
         animation: swal2-animate-success-line-tip 0.75s;
       }
@@ -1301,6 +1319,9 @@ div:where(.swal2-icon) {
 
 // TOAST
 div:where(.swal2-container) div:where(.swal2-toast) {
+  --swal2-toast-color: #8a8f98; // replaced with the color of the icon in renderIcon.js
+  --swal2-timer-progress-bar-default-background: var(--swal2-toast-color);
+
   box-sizing: border-box;
   grid-column: 1/4 !important;
   grid-row: 1/4 !important;
@@ -1312,8 +1333,17 @@ div:where(.swal2-container) div:where(.swal2-toast) {
   box-shadow: $swal2-toast-box-shadow;
   pointer-events: auto;
 
+  @supports (color: color-mix(in srgb, red, red)) {
+    // not the `background` shorthand, to keep custom gradients and images
+    background-color: color-mix(in srgb, var(--swal2-toast-color) var(--swal2-toast-tint), $swal2-toast-background);
+  }
+
   > * {
     grid-column: 2;
+  }
+
+  div:where(.swal2-timer-progress-bar) {
+    height: calc($swal2-timer-progress-bar-height / 2);
   }
 
   h2:where(.swal2-title) {
@@ -1428,41 +1458,17 @@ div:where(.swal2-container) div:where(.swal2-toast) {
   }
 
   .swal2-success {
-    border-color: $swal2-success;
+    border-color: transparent; // .swal2-success-ring is the visible one
 
-    [class^='swal2-success-circular-line'] {
-      // Emulate moving circular line
-      position: absolute;
-      width: 1.6em;
-      height: 3em;
-      border-radius: 50%;
-
-      &[class$='left'] {
-        top: -0.8em;
-        left: -0.5em;
-        transform: rotate(-45deg);
-        transform-origin: 2em 2em;
-        border-radius: 4em 0 0 4em;
-      }
-
-      &[class$='right'] {
-        top: -0.25em;
-        left: 0.9375em;
-        transform-origin: 0 1.5em;
-        border-radius: 0 4em 4em 0;
-      }
+    // needed only for the animation, and visible on the tinted background
+    [class^='swal2-success-circular-line'],
+    .swal2-success-fix {
+      display: none;
     }
 
     .swal2-success-ring {
       width: 2em;
       height: 2em;
-    }
-
-    .swal2-success-fix {
-      top: 0;
-      left: 0.4375em;
-      width: 0.4375em;
-      height: 2.6875em;
     }
 
     [class^='swal2-success-line'] {
@@ -1478,16 +1484,6 @@ div:where(.swal2-container) div:where(.swal2-toast) {
         top: 0.9375em;
         right: 0.1875em;
         width: 1.375em;
-      }
-    }
-
-    &.swal2-icon-show {
-      .swal2-success-line-tip {
-        animation: swal2-toast-animate-success-line-tip 0.75s;
-      }
-
-      .swal2-success-line-long {
-        animation: swal2-toast-animate-success-line-long 0.75s;
       }
     }
   }
@@ -1697,83 +1693,26 @@ div:where(.swal2-container) div:where(.swal2-toast) {
 // TOAST ANIMATIONS
 @keyframes swal2-toast-show {
   0% {
-    transform: translateY(-0.625em) rotateZ(2deg);
+    opacity: 0;
+    clip-path: var(--swal2-toast-clip);
   }
 
-  33% {
-    transform: translateY(0) rotateZ(-2deg);
-  }
-
-  66% {
-    transform: translateY(0.3125em) rotateZ(2deg);
+  30% {
+    opacity: 1;
   }
 
   100% {
-    transform: translateY(0) rotateZ(0deg);
+    clip-path: inset(-1em round #{$swal2-border-radius}); // -1em to not cut the shadow
   }
 }
 
 @keyframes swal2-toast-hide {
+  0% {
+    clip-path: inset(-1em round #{$swal2-border-radius});
+  }
+
   100% {
-    transform: rotateZ(1deg);
     opacity: 0;
-  }
-}
-
-@keyframes swal2-toast-animate-success-line-tip {
-  0% {
-    top: 0.5625em;
-    left: 0.0625em;
-    width: 0;
-  }
-
-  54% {
-    top: 0.125em;
-    left: 0.125em;
-    width: 0;
-  }
-
-  70% {
-    top: 0.625em;
-    left: -0.25em;
-    width: 1.625em;
-  }
-
-  84% {
-    top: 1.0625em;
-    left: 0.75em;
-    width: 0.5em;
-  }
-
-  100% {
-    top: 1.125em;
-    left: 0.1875em;
-    width: 0.75em;
-  }
-}
-
-@keyframes swal2-toast-animate-success-line-long {
-  0% {
-    top: 1.625em;
-    right: 1.375em;
-    width: 0;
-  }
-
-  65% {
-    top: 1.25em;
-    right: 0.9375em;
-    width: 0;
-  }
-
-  84% {
-    top: 0.9375em;
-    right: 0;
-    width: 1.125em;
-  }
-
-  100% {
-    top: 0.9375em;
-    right: 0.1875em;
-    width: 1.375em;
+    clip-path: var(--swal2-toast-clip);
   }
 }

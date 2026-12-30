@@ -109,13 +109,16 @@ const deny = (instance, value) => {
   }
 
   if (innerParams.preDeny) {
+    instance.resetValidationMessage()
     instance.isAwaitingPromise = true // Flagging the instance as awaiting a promise so it's own promise's reject/resolve methods doesn't get destroyed until the result from this preDeny's promise is received
     const preDenyPromise = Promise.resolve().then(() =>
       asPromise(innerParams.preDeny(value, innerParams.validationMessage))
     )
     preDenyPromise
       .then((preDenyValue) => {
-        if (preDenyValue === false) {
+        // not getValidationMessage(): it can belong to another popup, opened inside preDeny
+        const validationMessage = privateProps.domCache.get(instance)?.validationMessage
+        if (isVisible(validationMessage) || preDenyValue === false) {
           instance.hideLoading()
           handleAwaitingPromise(instance)
         } else {

@@ -4006,6 +4006,27 @@ describe('Inputs', () => {
     expect(output.textContent).to.equal('9')
   })
 
+  for (const [inputValue, expected] of [
+    ['', '6'],
+    [0, '2'],
+    [20, '10'],
+  ]) {
+    it(`shows the value a range input will submit on opening with ${JSON.stringify(inputValue)}`, () => {
+      const result = SwalWithoutAnimation.fire({
+        input: 'range',
+        inputAttributes: { min: 2, max: 10 },
+        inputValue,
+      })
+
+      expect(Swal.getInput().value).to.equal(expected)
+      expect($('.swal2-range output').textContent).to.equal(expected)
+      Swal.clickConfirm()
+      return result.then(({ value }) => {
+        expect(value).to.equal(expected)
+      })
+    })
+  }
+
   it('input type "select" should render inputPlaceholder and inputOptions as text (XSS)', () => {
     const payload = (name) => `<img src="data:," onerror="alert(1)">${name} &amp; co`
     SwalWithoutAnimation.fire({

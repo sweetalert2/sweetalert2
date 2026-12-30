@@ -92,8 +92,9 @@ const adjustSuccessIconBackgroundColor = () => {
   const { backgroundColor } = window.getComputedStyle(popup)
   let maskColor = 'transparent'
   if (dom.isOpaqueColor(backgroundColor)) {
-    const discColor = `color-mix(in srgb, ${window.getComputedStyle(icon).color} 14%, ${backgroundColor})`
-    maskColor = CSS.supports('color', discColor) ? discColor : backgroundColor
+    maskColor = CSS.supports('color', 'color-mix(in srgb, red, red)')
+      ? `color-mix(in srgb, ${window.getComputedStyle(icon).color} var(--swal2-icon-tint), ${backgroundColor})`
+      : backgroundColor
   }
   icon.style.setProperty('--swal2-success-mask', maskColor)
   /** @type {NodeListOf<HTMLElement>} */

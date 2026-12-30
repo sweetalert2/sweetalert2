@@ -4990,6 +4990,23 @@ describe('Styling', () => {
     expect(window.getComputedStyle(Swal.getIcon()).clipPath).to.equal('none')
   })
 
+  it('--swal2-icon-tint and --swal2-icon-ring replace the background of icons with an outline', () => {
+    const getStyle = (element, pseudo) => window.getComputedStyle(element, pseudo)
+    const style = document.createElement('style')
+    style.textContent = 'div.swal2-container { --swal2-icon-tint: 0%; --swal2-icon-ring: 5px }'
+    document.head.append(style)
+
+    SwalWithoutAnimation.fire({ icon: 'error' })
+    expect(getStyle(Swal.getIcon()).backgroundColor).to.match(/ 0\)$/)
+    expect(getStyle(Swal.getIcon()).boxShadow).to.contain(' 5px inset')
+
+    Swal.fire({ icon: 'success' })
+    // the parts hiding the border have the color of the popup
+    expect(getStyle(Swal.getIcon().querySelector('.swal2-success-fix')).backgroundColor).to.match(/1 1 1\)$/)
+    expect(getStyle(Swal.getIcon().querySelector('.swal2-success-ring'), '::before').boxShadow).to.contain(' 5px inset')
+    style.remove()
+  })
+
   it('toasts have the color of the icon, custom values override it', () => {
     const getStyle = (element) => window.getComputedStyle(element)
     const options = { toast: true, icon: 'success', timer: 1000, timerProgressBar: true }

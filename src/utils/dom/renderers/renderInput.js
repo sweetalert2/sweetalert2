@@ -241,8 +241,8 @@ renderInputType.range = (range, params) => {
     rangeInput.type = /** @type {string} */ (params.input)
     setInputLabel(rangeInput, /** @type {Input} */ (range), params)
   }
-  if (rangeOutput) {
-    checkAndSetInputValue(rangeOutput, params.inputValue)
+  if (rangeInput && rangeOutput) {
+    rangeOutput.value = rangeInput.value
   }
   return /** @type {Input} */ (range)
 }

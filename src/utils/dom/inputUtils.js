@@ -15,7 +15,7 @@ export const handleInputOptionsAndValue = (instance, params) => {
     ['text', 'email', 'number', 'tel', 'textarea'].some((i) => i === params.input) &&
     (hasToPromiseFn(params.inputValue) || isPromise(params.inputValue))
   ) {
-    showLoading(dom.getConfirmButton())
+    showLoading(params.showConfirmButton ? dom.getConfirmButton() : undefined)
     handleInputValue(instance, params)
   }
 }
@@ -81,7 +81,7 @@ const handleInputOptions = (instance, params) => {
     }
   }
   if (hasToPromiseFn(params.inputOptions) || isPromise(params.inputOptions)) {
-    showLoading(dom.getConfirmButton())
+    showLoading(params.showConfirmButton ? dom.getConfirmButton() : undefined)
     asPromise(params.inputOptions)
       .then((inputOptions) => {
         instance.hideLoading()

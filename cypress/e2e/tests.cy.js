@@ -4004,6 +4004,32 @@ describe('Inputs', () => {
     })
   })
 
+  it('keeps Confirm hidden when promised select options resolve', (done) => {
+    let resolveInputOptions
+    SwalWithoutAnimation.fire({
+      input: 'select',
+      showConfirmButton: false,
+      showCancelButton: true,
+      inputOptions: new Promise((resolve) => {
+        resolveInputOptions = resolve
+      }),
+      didOpen: () => {
+        expect(isVisible(Swal.getLoader())).to.equal(true)
+        resolveInputOptions({ one: 'One', two: 'Two' })
+        setTimeout(() => {
+          expect(isHidden(Swal.getConfirmButton())).to.equal(true)
+          expect(isHidden(Swal.getLoader())).to.equal(true)
+          expect(isVisible(Swal.getCancelButton())).to.equal(true)
+          expect(Array.from(Swal.getInput().options, (option) => [option.value, option.textContent])).to.deep.equal([
+            ['one', 'One'],
+            ['two', 'Two'],
+          ])
+          done()
+        }, TIMEOUT)
+      },
+    })
+  })
+
   it('input select with inputOptions as object containing toPromise', (done) => {
     Swal.fire({
       input: 'select',
@@ -4657,6 +4683,55 @@ describe('inputValue', () => {
     }
     showPopupWithInput()
     expect(spy.notCalled).to.equal(true)
+  })
+
+  it('keeps Confirm hidden when a promised inputValue resolves', (done) => {
+    let resolveInputValue
+    SwalWithoutAnimation.fire({
+      input: 'text',
+      showConfirmButton: false,
+      inputValue: new Promise((resolve) => {
+        resolveInputValue = resolve
+      }),
+      didOpen: () => {
+        expect(isVisible(Swal.getLoader())).to.equal(true)
+        resolveInputValue('test')
+        setTimeout(() => {
+          expect(isHidden(Swal.getConfirmButton())).to.equal(true)
+          expect(isHidden(Swal.getLoader())).to.equal(true)
+          expect(isHidden(Swal.getActions())).to.equal(true)
+          expect(Swal.getInput().value).to.equal('test')
+          done()
+        }, TIMEOUT)
+      },
+    })
+  })
+
+  it('keeps Confirm hidden when a promised inputValue rejects', (done) => {
+    const error = cy.stub(console, 'error')
+    let rejectInputValue
+    SwalWithoutAnimation.fire({
+      input: 'text',
+      showConfirmButton: false,
+      inputValue: new Promise((resolve, reject) => {
+        rejectInputValue = reject
+      }),
+      didOpen: () => {
+        expect(isVisible(Swal.getLoader())).to.equal(true)
+        rejectInputValue(new Error('input promise rejected'))
+        setTimeout(() => {
+          expect(error.calledWith('SweetAlert2: Error in inputValue promise: Error: input promise rejected')).to.equal(
+            true
+          )
+          expect(isHidden(Swal.getConfirmButton())).to.equal(true)
+          expect(isHidden(Swal.getLoader())).to.equal(true)
+          expect(isHidden(Swal.getActions())).to.equal(true)
+          expect(isVisible(Swal.getInput())).to.equal(true)
+          expect(Swal.getInput().value).to.equal('')
+          done()
+        }, TIMEOUT)
+      },
+    })
   })
 
   it('should throw console error when inputValue as a Promise rejects', (done) => {

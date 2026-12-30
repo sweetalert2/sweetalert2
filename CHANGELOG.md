@@ -1,3 +1,11 @@
+## [11.27.1](https://github.com/sweetalert2/sweetalert2/compare/v11.27.0...v11.27.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* keep the popup open when showValidationMessage() is called inside preDeny ([#2998](https://github.com/sweetalert2/sweetalert2/issues/2998)) ([c4caa8a](https://github.com/sweetalert2/sweetalert2/commit/c4caa8a85a25f36c39756307de91aae52a16f1d0))
+* show the actual range value when opening a popup ([#2999](https://github.com/sweetalert2/sweetalert2/issues/2999)) ([636f46e](https://github.com/sweetalert2/sweetalert2/commit/636f46e093efa4f803259804774f23d4c2f857ca))
+
 # [11.27.0](https://github.com/sweetalert2/sweetalert2/compare/v11.26.43...v11.27.0) (2026-12-29)
 
 

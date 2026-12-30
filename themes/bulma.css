@@ -5,6 +5,7 @@
   --swal2-backdrop: hsla(221deg, 14%, 4%, 0.86);
 
   /* POPUP */
+  --swal2-box-shadow: none;
   --swal2-border-radius: 0.75rem;
   --swal2-padding: 1.25rem 0 0;
 
@@ -20,6 +21,7 @@
   --swal2-input-focus-box-shadow: 0 0 0 1px #4259ff inset, 0 0 0 3px hsla(233deg, 100%, 58%, 0.25);
 
   /* CLOSE BUTTON */
+  --swal2-close-button-gap: 0;
   --swal2-close-button-position: fixed;
   --swal2-close-button-inset: 1em;
   --swal2-close-button-font-size: 1.6em;

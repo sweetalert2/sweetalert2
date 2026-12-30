@@ -13,46 +13,41 @@
   --swal2-backdrop-transition: background-color 0.15s;
 
   // POPUP
-  --swal2-width: 32em;
-  --swal2-padding: 0 0 1.25em;
+  --swal2-width: 28em;
+  --swal2-padding: 1em 0 1.5em;
   --swal2-border: none;
-  --swal2-border-radius: 0.3125rem;
+  --swal2-default-border-radius: 0.875rem;
+  --swal2-box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.35), 0 4px 12px rgba(0, 0, 0, 0.12);
   --swal2-background: white;
-  --swal2-color: #545454;
+  --swal2-color: #3a3d45;
 
   // ANIMATIONS
-  --swal2-show-animation: swal2-show 0.3s;
-  --swal2-hide-animation: swal2-hide 0.15s forwards;
-
-  // ICONS
-  --swal2-icon-zoom: 1;
+  --swal2-show-animation: swal2-show 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  --swal2-hide-animation: swal2-hide 0.14s ease-in forwards;
 
   // TITLE
-  --swal2-title-padding: 0.8em 1em 0;
+  --swal2-title-padding: 0.5em 1.25em 0;
 
   // HTML CONTAINER
-  --swal2-html-container-padding: 1em 1.6em 0.3em;
+  --swal2-html-container-padding: 0.5em 1.75em 0;
 
   // INPUT
-  --swal2-input-border: 1px solid #d9d9d9;
-  --swal2-input-border-radius: 0.1875em;
-  --swal2-input-box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.06), 0 0 0 3px transparent;
+  --swal2-input-border: 1px solid #8a8d93;
+  --swal2-input-border-radius: 0.5rem;
+  --swal2-input-box-shadow: 0 0 0 3px transparent;
   --swal2-input-background: transparent;
   --swal2-input-transition: border-color 0.2s, box-shadow 0.2s;
 
   // INPUT:HOVER
-  --swal2-input-hover-box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.06), 0 0 0 3px transparent;
+  --swal2-input-hover-box-shadow: 0 0 0 3px transparent;
 
   // INPUT:FOCUS
-  --swal2-input-focus-border: 1px solid #b4dbed;
-  --swal2-input-focus-box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.06), 0 0 0 3px rgba(100, 150, 200, 0.5);
-
-  // PROGRESS STEPS
-  --swal2-progress-step-background: #add8e6;
+  --swal2-input-focus-border: 1px solid #7066e0;
+  --swal2-input-focus-box-shadow: 0 0 0 3px rgba(112, 102, 224, 0.35);
 
   // VALIDATION MESSAGE
-  --swal2-validation-message-background: #f0f0f0;
-  --swal2-validation-message-color: #666;
+  --swal2-validation-message-background: transparent;
+  --swal2-validation-message-color: #c4212e;
 
   // FOOTER
   --swal2-footer-border-color: #eee;
@@ -65,8 +60,9 @@
   // CLOSE BUTTON
   --swal2-close-button-position: initial;
   --swal2-close-button-inset: auto;
-  --swal2-close-button-font-size: 2.5em;
-  --swal2-close-button-color: #ccc;
+  --swal2-close-button-font-size: 1.875em;
+  --swal2-close-button-color: #777a82;
+  --swal2-close-button-gap: 0.5333em; // the same as the top padding of the popup
   --swal2-close-button-transition: color 0.2s, box-shadow 0.2s;
   --swal2-close-button-outline: initial;
   --swal2-close-button-box-shadow: inset 0 0 0 3px transparent;
@@ -78,7 +74,7 @@
   // ACTIONS
   --swal2-actions-justify-content: center;
   --swal2-actions-width: auto;
-  --swal2-actions-margin: 1.25em auto 0;
+  --swal2-actions-margin: 1.5em auto 0;
   --swal2-actions-padding: 0;
   --swal2-actions-border-radius: 0;
   --swal2-actions-background: transparent;
@@ -87,24 +83,21 @@
   --swal2-action-button-transition: background-color 0.2s, box-shadow 0.2s;
   --swal2-action-button-hover: black 10%;
   --swal2-action-button-active: black 10%;
+  --swal2-action-button-tint: 14%; // how much of their color deny and cancel buttons have in the background
 
   // CONFIRM BUTTON
   --swal2-confirm-button-box-shadow: none;
-  --swal2-confirm-button-border-radius: 0.25em;
+  --swal2-confirm-button-border-radius: 0.5rem;
   --swal2-confirm-button-background-color: #7066e0;
   --swal2-confirm-button-color: #fff;
 
   // DENY BUTTON
   --swal2-deny-button-box-shadow: none;
-  --swal2-deny-button-border-radius: 0.25em;
-  --swal2-deny-button-background-color: #dc3741;
-  --swal2-deny-button-color: #fff;
+  --swal2-deny-button-border-radius: 0.5rem;
 
   // CANCEL BUTTON
   --swal2-cancel-button-box-shadow: none;
-  --swal2-cancel-button-border-radius: 0.25em;
-  --swal2-cancel-button-background-color: #6e7881;
-  --swal2-cancel-button-color: #fff;
+  --swal2-cancel-button-border-radius: 0.5rem;
 
   // TOASTS
   --swal2-toast-show-animation: swal2-toast-show 0.35s cubic-bezier(0.16, 1, 0.3, 1);
@@ -121,18 +114,17 @@
   // POPUP
   --swal2-background: var(--swal2-dark-theme-black);
   --swal2-color: var(--swal2-dark-theme-white);
+  --swal2-border: 1px solid rgba(255, 255, 255, 0.12);
   --swal2-footer-border-color: #555;
 
   // INPUT
   --swal2-input-background: color-mix(in srgb, var(--swal2-dark-theme-black), var(--swal2-dark-theme-white) 10%);
 
   // VALIDATION MESSAGE
-  --swal2-validation-message-background: color-mix(
-    in srgb,
-    var(--swal2-dark-theme-black),
-    var(--swal2-dark-theme-white) 10%
-  );
-  --swal2-validation-message-color: var(--swal2-dark-theme-white);
+  --swal2-validation-message-color: #ff9a9a;
+
+  // DENY AND CANCEL BUTTONS
+  --swal2-action-button-tint: 28%;
 
   // TIMER PROGRESS BAR
   --swal2-timer-progress-bar-default-background: rgba(255, 255, 255, 0.7);
@@ -162,7 +154,8 @@ $swal2-backdrop-transition: var(--swal2-backdrop-transition) !default;
 $swal2-width: var(--swal2-width) !default;
 $swal2-padding: var(--swal2-padding) !default;
 $swal2-border: var(--swal2-border) !default;
-$swal2-border-radius: var(--swal2-border-radius) !default;
+$swal2-border-radius: var(--swal2-border-radius, var(--swal2-default-border-radius)) !default;
+$swal2-box-shadow: var(--swal2-box-shadow) !default;
 $swal2-background: var(--swal2-background) !default;
 $swal2-color: var(--swal2-color) !default;
 
@@ -175,12 +168,12 @@ $swal2-font: inherit !default;
 $swal2-font-size: 1rem !default;
 
 // ICONS
-$swal2-icon-margin: 2.5em auto 0.6em !default;
+$swal2-icon-margin: 1.4em auto 0.6em !default;
 $swal2-icon-font-family: inherit !default;
 $swal2-icon-font-size: 3.75em !default;
 $swal2-icon-border-width: 0.25em !default;
 $swal2-icon-border-color: #000 !default;
-$swal2-icon-zoom: var(--swal2-icon-zoom) !default;
+$swal2-icon-zoom: var(--swal2-icon-zoom, 0.75) !default;
 $swal2-success: #a5dc86 !default;
 $swal2-success-border: rgba($swal2-success, 0.3) !default;
 $swal2-error: #f27474 !default;
@@ -188,8 +181,23 @@ $swal2-warning: #f8bb86 !default;
 $swal2-info: #3fc3ee !default;
 $swal2-question: #87adbd !default;
 
+// Modals have darker icons than toasts, unless the color was customized
+@function swal2-darker($color, $default, $darker) {
+  @if $color == $default {
+    @return $darker;
+  }
+
+  @return $color;
+}
+
+$swal2-modal-success: swal2-darker($swal2-success, #a5dc86, #1fa256) !default;
+$swal2-modal-error: swal2-darker($swal2-error, #f27474, #ee2f3e) !default;
+$swal2-modal-warning: swal2-darker($swal2-warning, #f8bb86, #d96800) !default;
+$swal2-modal-info: swal2-darker($swal2-info, #3fc3ee, #0580e6) !default;
+$swal2-modal-question: swal2-darker($swal2-question, #87adbd, #55809c) !default;
+
 // IMAGE
-$swal2-image-margin: 2em auto 1em !default;
+$swal2-image-margin: 1em auto !default;
 
 // TITLE
 $swal2-title-position: relative !default;
@@ -197,7 +205,8 @@ $swal2-title-max-width: 100% !default;
 $swal2-title-margin: 0 !default;
 $swal2-title-padding: var(--swal2-title-padding) !default;
 $swal2-title-color: inherit !default;
-$swal2-title-font-size: 1.875em !default;
+$swal2-title-font-size: 1.375em !default;
+$swal2-title-line-height: 1.3 !default;
 $swal2-title-font-weight: 600 !default;
 $swal2-title-text-align: center !default;
 
@@ -207,21 +216,21 @@ $swal2-html-container-margin: 0 !default;
 $swal2-html-container-padding: var(--swal2-html-container-padding) !default;
 $swal2-html-container-overflow: auto !default;
 $swal2-html-container-color: inherit !default;
-$swal2-html-container-font-size: 1.125em !default;
+$swal2-html-container-font-size: 1em !default;
 $swal2-html-container-font-weight: normal !default;
-$swal2-html-container-line-height: normal !default;
+$swal2-html-container-line-height: 1.5 !default;
 $swal2-html-container-text-align: center !default;
 $swal2-html-container-word-break: break-word !default;
 
 // INPUT
-$swal2-input-margin: 1em 2em 3px !default;
+$swal2-input-margin: 1em 1.75em 3px !default;
 $swal2-input-width: auto !default;
 $swal2-input-height: 2.625em !default;
 $swal2-input-padding: 0 0.75em !default;
 $swal2-input-border: var(--swal2-input-border) !default;
 $swal2-input-border-radius: var(--swal2-input-border-radius) !default;
 $swal2-input-box-shadow: var(--swal2-input-box-shadow) !default;
-$swal2-input-font-size: 1.125em !default;
+$swal2-input-font-size: 1em !default;
 $swal2-input-background: var(--swal2-input-background) !default;
 $swal2-input-color: inherit !default;
 $swal2-input-transition: var(--swal2-input-transition) !default;
@@ -236,19 +245,19 @@ $swal2-textarea-height: 6.75em !default;
 $swal2-textarea-padding: 0.75em !default;
 
 // INPUT LABEL
-$swal2-input-label-margin: 1em auto 0 !default;
-$swal2-input-label-justify-content: center !default;
+$swal2-input-label-margin: 1em 1.75em 0 !default;
+$swal2-input-label-justify-content: flex-start !default;
 
 // VALIDATION MESSAGE
 $swal2-validation-message-align-items: center !default;
-$swal2-validation-message-justify-content: center !default;
-$swal2-validation-message-margin: 1em 0 0 !default;
-$swal2-validation-message-padding: 0.625em !default;
+$swal2-validation-message-justify-content: flex-start !default;
+$swal2-validation-message-margin: 0.25em 1.75em 0 !default;
+$swal2-validation-message-padding: 0.4em 0.75em !default;
 $swal2-validation-message-background: var(--swal2-validation-message-background) !default;
 $swal2-validation-message-color: var(--swal2-validation-message-color) !default;
-$swal2-validation-message-font-size: 1em !default;
-$swal2-validation-message-font-weight: 300 !default;
-$swal2-validation-message-icon-background: $swal2-error !default;
+$swal2-validation-message-font-size: 0.9375em !default;
+$swal2-validation-message-font-weight: 400 !default;
+$swal2-validation-message-icon-background: swal2-darker($swal2-error, #f27474, #d92d3a) !default;
 $swal2-validation-message-icon-color: #fff !default;
 $swal2-validation-message-icon-zoom: null !default;
 
@@ -257,25 +266,29 @@ $swal2-progress-steps-flex-wrap: wrap !default;
 $swal2-progress-steps-align-items: center !default;
 $swal2-progress-steps-max-width: 100% !default;
 $swal2-progress-steps-background: transparent !default;
-$swal2-progress-steps-margin: 1.25em auto !default;
+$swal2-progress-steps-margin: 0.85em auto 0 !default;
+$swal2-progress-steps-font-size: 0.875em !default;
 $swal2-progress-steps-padding: 0 !default;
 $swal2-progress-steps-font-weight: 600 !default;
 $swal2-progress-steps-distance: 2.5em !default;
 $swal2-progress-step-width: 2em;
 $swal2-progress-step-height: 2em;
 $swal2-progress-step-border-radius: 2em;
-$swal2-progress-step-background: var(--swal2-progress-step-background) !default;
-$swal2-progress-step-color: #fff !default;
-$swal2-active-step-background: #2778c4 !default;
-$swal2-active-step-color: #fff !default;
+$swal2-progress-step-background: var(
+  --swal2-progress-step-background,
+  var(--swal2-progress-step-default-background)
+) !default;
+$swal2-progress-step-color: color-mix(in srgb, var(--swal2-confirm-button-background-color) 50%, currentcolor) !default;
+$swal2-active-step-background: var(--swal2-confirm-button-background-color) !default;
+$swal2-active-step-color: var(--swal2-confirm-button-color) !default;
 
 // FOOTER
-$swal2-footer-margin: 1em 0 0 !default;
+$swal2-footer-margin: 1.5em 0 0 !default;
 $swal2-footer-padding: 1em 1em 0 !default;
 $swal2-footer-border-color: var(--swal2-footer-border-color) !default;
 $swal2-footer-background: var(--swal2-footer-background) !default;
 $swal2-footer-color: var(--swal2-footer-color) !default;
-$swal2-footer-font-size: 1em !default;
+$swal2-footer-font-size: 0.9375em !default;
 $swal2-footer-text-align: center !default;
 
 // TIMER PROGRESS BAR
@@ -293,7 +306,7 @@ $swal2-close-button-width: 1.2em !default;
 $swal2-close-button-height: 1.2em !default;
 $swal2-close-button-position: var(--swal2-close-button-position) !default;
 $swal2-close-button-inset: var(--swal2-close-button-inset) !default;
-$swal2-close-button-gap: 0 !default;
+$swal2-close-button-gap: var(--swal2-close-button-gap) !default;
 $swal2-close-button-padding: 0 !default;
 $swal2-close-button-transition: var(--swal2-close-button-transition) !default;
 $swal2-close-button-border: none !default;
@@ -325,8 +338,9 @@ $swal2-actions-border-radius: var(--swal2-actions-border-radius) !default;
 $swal2-actions-background: var(--swal2-actions-background) !default;
 
 // COMMON VARIABLES FOR ALL ACTION BUTTONS
-$swal2-button-margin: 0.3125em !default;
-$swal2-button-padding: 0.625em 1.1em !default;
+$swal2-button-margin: 0.25em !default;
+$swal2-button-padding: 0.6875em 1.25em !default;
+$swal2-button-line-height: 1.25 !default;
 $swal2-button-transition: var(--swal2-action-button-transition) !default;
 $swal2-button-box-shadow: 0 0 0 3px transparent !default;
 $swal2-button-font-weight: 500 !default;
@@ -343,15 +357,27 @@ $swal2-confirm-button-font-size: 1em !default;
 $swal2-deny-button-order: null !default;
 $swal2-deny-button-border: var(--swal2-deny-button-border) !default;
 $swal2-deny-button-border-radius: var(--swal2-deny-button-border-radius) !default;
-$swal2-deny-button-background-color: var(--swal2-deny-button-background-color) !default;
-$swal2-deny-button-color: var(--swal2-deny-button-color) !default;
+$swal2-deny-button-background-color: var(
+  --swal2-deny-button-background-color,
+  var(--swal2-deny-button-default-background-color)
+) !default;
+$swal2-deny-button-color: var(
+  --swal2-deny-button-color,
+  var(--swal2-solid-button-color, color-mix(in srgb, #dc3741 60%, currentcolor))
+) !default;
 $swal2-deny-button-font-size: 1em !default;
 
 // CANCEL BUTTON
 $swal2-cancel-button-order: null !default;
 $swal2-cancel-button-border-radius: var(--swal2-cancel-button-border-radius) !default;
-$swal2-cancel-button-background-color: var(--swal2-cancel-button-background-color) !default;
-$swal2-cancel-button-color: var(--swal2-cancel-button-color) !default;
+$swal2-cancel-button-background-color: var(
+  --swal2-cancel-button-background-color,
+  var(--swal2-cancel-button-default-background-color)
+) !default;
+$swal2-cancel-button-color: var(
+  --swal2-cancel-button-color,
+  var(--swal2-solid-button-color, color-mix(in srgb, #6e7881 60%, currentcolor))
+) !default;
 $swal2-cancel-button-font-size: 1em !default;
 
 // LOADER
@@ -364,7 +390,7 @@ $swal2-loader-animation: swal2-rotate-loading 1.5s linear 0s infinite normal !de
 $swal2-loader-border-width: 0.25em !default;
 $swal2-loader-border-style: solid !default;
 $swal2-loader-border-radius: 100% !default;
-$swal2-loader-border-color: #2778c4 transparent #2778c4 transparent !default;
+$swal2-loader-border-color: var(--swal2-confirm-button-background-color) transparent !default;
 
 // TOASTS
 $swal2-toast-show-animation: var(--swal2-toast-show-animation) !default;
@@ -430,6 +456,8 @@ body {
       max-width: 100%;
       background-color: transparent;
       pointer-events: none;
+
+      --swal2-default-border-radius: 0.3125rem;
 
       // toasts open outwards from the icon
       --swal2-toast-clip: inset(0 calc(100% - 3.6em) 0 0 round #{$swal2-border-radius});
@@ -642,6 +670,7 @@ div:where(.swal2-container) {
     border: $swal2-border;
     border-radius: $swal2-border-radius;
     background: $swal2-background;
+    box-shadow: $swal2-box-shadow;
     color: $swal2-color;
     font-family: $swal2-font;
     font-size: $swal2-font-size;
@@ -679,8 +708,10 @@ div:where(.swal2-container) {
     color: $swal2-title-color;
     font-size: $swal2-title-font-size;
     font-weight: $swal2-title-font-weight;
+    line-height: $swal2-title-line-height;
     text-align: $swal2-title-text-align;
     text-transform: none;
+    text-wrap: balance;
     overflow-wrap: break-word;
     cursor: initial;
   }
@@ -720,6 +751,7 @@ div:where(.swal2-container) {
     border: none;
     box-shadow: $swal2-button-box-shadow;
     font-weight: $swal2-button-font-weight;
+    line-height: $swal2-button-line-height;
 
     &:not([disabled]) {
       cursor: pointer;
@@ -744,6 +776,16 @@ div:where(.swal2-container) {
     }
 
     &:where(.swal2-deny) {
+      --swal2-deny-button-default-background-color: #dc3741;
+
+      @supports (color: color-mix(in srgb, red, red)) {
+        --swal2-deny-button-default-background-color: color-mix(
+          in srgb,
+          #dc3741 var(--swal2-action-button-tint),
+          transparent
+        );
+      }
+
       order: $swal2-deny-button-order;
       border-radius: $swal2-deny-button-border-radius;
       background: initial;
@@ -762,6 +804,16 @@ div:where(.swal2-container) {
     }
 
     &:where(.swal2-cancel) {
+      --swal2-cancel-button-default-background-color: #6e7881;
+
+      @supports (color: color-mix(in srgb, red, red)) {
+        --swal2-cancel-button-default-background-color: color-mix(
+          in srgb,
+          #6e7881 var(--swal2-action-button-tint),
+          transparent
+        );
+      }
+
       order: $swal2-cancel-button-order;
       border-radius: $swal2-cancel-button-border-radius;
       background: initial;
@@ -806,6 +858,11 @@ div:where(.swal2-container) {
     cursor: initial;
   }
 
+  // zero specificity, any link color of the site wins
+  @at-root :where(.swal2-html-container, .swal2-footer) :where(a) {
+    color: color-mix(in srgb, var(--swal2-confirm-button-background-color) 70%, currentcolor);
+  }
+
   .swal2-timer-progress-bar-container {
     position: absolute;
     right: 0;
@@ -837,7 +894,7 @@ div:where(.swal2-container) {
     justify-content: $swal2-close-button-justify-content;
     width: $swal2-close-button-width;
     height: $swal2-close-button-height;
-    margin-top: $swal2-close-button-gap;
+    margin-top: 0;
     margin-right: $swal2-close-button-gap;
     margin-bottom: -$swal2-close-button-height;
     padding: $swal2-close-button-padding;
@@ -908,8 +965,8 @@ div:where(.swal2-container) {
     font-size: $swal2-input-font-size;
 
     &.swal2-inputerror {
-      border-color: $swal2-error !important;
-      box-shadow: 0 0 2px $swal2-error !important;
+      border-color: $swal2-validation-message-icon-background !important;
+      box-shadow: 0 0 0 1px $swal2-validation-message-icon-background !important;
     }
 
     &:hover {
@@ -923,7 +980,9 @@ div:where(.swal2-container) {
     }
 
     &::placeholder {
-      color: #ccc;
+      opacity: 1;
+      color: #74777f;
+      color: color-mix(in srgb, currentcolor 75%, transparent);
     }
   }
 
@@ -957,9 +1016,7 @@ div:where(.swal2-container) {
   }
 
   .swal2-file {
-    width: 75%;
-    margin-right: auto;
-    margin-left: auto;
+    width: auto;
     background: $swal2-input-background;
     font-size: $swal2-input-font-size;
   }
@@ -1000,6 +1057,12 @@ div:where(.swal2-container) {
     display: flex;
     justify-content: $swal2-input-label-justify-content;
     margin: $swal2-input-label-margin;
+    font-size: 0.9375em;
+    font-weight: 500;
+  }
+
+  label:where(.swal2-input-label) + * {
+    margin-top: 0.4em;
   }
 
   div:where(.swal2-validation-message) {
@@ -1008,6 +1071,7 @@ div:where(.swal2-container) {
     margin: $swal2-validation-message-margin;
     padding: $swal2-validation-message-padding;
     overflow: hidden;
+    border-radius: $swal2-input-border-radius;
     background: $swal2-validation-message-background;
     color: $swal2-validation-message-color;
     font-size: $swal2-validation-message-font-size;
@@ -1016,27 +1080,38 @@ div:where(.swal2-container) {
     &::before {
       content: '!';
       display: inline-block;
-      width: 1.5em;
-      min-width: 1.5em;
-      height: 1.5em;
-      margin: 0 0.625em;
+      width: 1.25em;
+      min-width: 1.25em;
+      height: 1.25em;
+      margin-inline-end: 0.5em;
       zoom: $swal2-validation-message-icon-zoom;
       border-radius: 50%;
       background-color: $swal2-validation-message-icon-background;
       color: $swal2-validation-message-icon-color;
       font-weight: 600;
-      line-height: 1.5em;
+      line-height: 1.25em;
       text-align: center;
     }
   }
 
   .swal2-progress-steps {
+    --swal2-progress-step-default-background: #add8e6;
+
+    @supports (color: color-mix(in srgb, red, red)) {
+      --swal2-progress-step-default-background: color-mix(
+        in srgb,
+        var(--swal2-confirm-button-background-color) 20%,
+        transparent
+      );
+    }
+
     flex-wrap: $swal2-progress-steps-flex-wrap;
     align-items: $swal2-progress-steps-align-items;
     max-width: $swal2-progress-steps-max-width;
     margin: $swal2-progress-steps-margin;
     padding: $swal2-progress-steps-padding;
     background: $swal2-progress-steps-background;
+    font-size: $swal2-progress-steps-font-size;
     font-weight: $swal2-progress-steps-font-weight;
 
     li {
@@ -1060,6 +1135,7 @@ div:where(.swal2-container) {
 
         ~ .swal2-progress-step {
           background: $swal2-progress-step-background;
+          color: #fff; // no color-mix()
           color: $swal2-progress-step-color;
         }
 
@@ -1073,7 +1149,8 @@ div:where(.swal2-container) {
       z-index: 10;
       flex-shrink: 0;
       width: $swal2-progress-steps-distance;
-      height: 0.4em;
+      align-self: center;
+      height: 2px;
       margin: 0 -1px;
       background: $swal2-active-step-background;
     }
@@ -1120,7 +1197,7 @@ div:where(.swal2-icon) {
       width: 2.9375em;
       height: 0.3125em;
       border-radius: 0.125em;
-      background-color: $swal2-error;
+      background-color: currentcolor;
 
       &[class$='left'] {
         left: 1.0625em;
@@ -1244,7 +1321,7 @@ div:where(.swal2-icon) {
       z-index: 2;
       height: 0.3125em;
       border-radius: 0.125em;
-      background-color: $swal2-success;
+      background-color: currentcolor;
 
       &[class$='tip'] {
         top: 2.875em;
@@ -1274,6 +1351,56 @@ div:where(.swal2-icon) {
       .swal2-success-circular-line-right {
         animation: swal2-rotate-success-circular-line 4.25s ease-in;
       }
+    }
+  }
+}
+
+// Icons in modals: a disc tinted with the color of the icon
+$modal-icons: (
+  'success': $swal2-modal-success,
+  'error': $swal2-modal-error,
+  'warning': $swal2-modal-warning,
+  'info': $swal2-modal-info,
+  'question': $swal2-modal-question,
+);
+
+@each $name, $color in $modal-icons {
+  div:where(.swal2-icon).swal2-#{$name}:where(:not(.swal2-toast *)) {
+    padding: $swal2-icon-border-width; // instead of the border, iconColor sets its color inline
+    border-width: 0;
+    background-color: color-mix(in srgb, currentcolor 14%, transparent); // the same 14% is in renderIcon.js
+    color: color-mix(in srgb, #{$color} 80%, currentcolor); // readable on light and dark popups
+  }
+}
+
+div:where(.swal2-icon).swal2-success:where(:not(.swal2-toast *)) {
+  padding: 0;
+  border-width: $swal2-icon-border-width;
+  border-color: transparent;
+
+  .swal2-success-ring {
+    padding: $swal2-icon-border-width;
+    border-width: 0;
+
+    // cover the border after the arc has passed, or its specks are visible between the half-circles
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: $swal2-icon-border-width solid var(--swal2-success-mask);
+      border-radius: 50%;
+    }
+  }
+
+  // The border is the arc running around the disc. The half-circles hide the rest of it,
+  // they have the color of the disc: --swal2-success-mask from renderIcon.js
+  // not for iconHtml
+  &.swal2-icon-show:where(:has(.swal2-success-ring)) {
+    clip-path: circle(calc(50% - 0.75px));
+    border-color: currentcolor;
+
+    .swal2-success-ring::after {
+      animation: swal2-success-cover 0.55s;
     }
   }
 }
@@ -1321,6 +1448,7 @@ div:where(.swal2-icon) {
 div:where(.swal2-container) div:where(.swal2-toast) {
   --swal2-toast-color: #8a8f98; // replaced with the color of the icon in renderIcon.js
   --swal2-timer-progress-bar-default-background: var(--swal2-toast-color);
+  --swal2-close-button-gap: 0;
 
   box-sizing: border-box;
   grid-column: 1/4 !important;
@@ -1350,6 +1478,8 @@ div:where(.swal2-container) div:where(.swal2-toast) {
     margin: $swal2-toast-title-margin;
     padding: $swal2-toast-title-padding;
     font-size: $swal2-toast-title-font-size;
+    line-height: normal;
+    text-wrap: initial;
     text-align: initial;
   }
 
@@ -1388,6 +1518,7 @@ div:where(.swal2-container) div:where(.swal2-toast) {
     padding: $swal2-toast-html-container-padding;
     overflow: initial;
     font-size: $swal2-toast-html-container-font-size;
+    line-height: normal;
     text-align: initial;
 
     &:empty {
@@ -1412,6 +1543,7 @@ div:where(.swal2-container) div:where(.swal2-toast) {
     min-width: 2em;
     height: 2em;
     margin: 0 0.5em 0 0;
+    zoom: var(--swal2-icon-zoom, 1);
 
     .swal2-icon-content {
       display: flex;
@@ -1502,25 +1634,44 @@ div:where(.swal2-container) div:where(.swal2-toast) {
 // Appearance animation
 @keyframes swal2-show {
   0% {
-    transform: translate3d(0, -50px, 0) scale(0.9);
+    transform: translate3d(0, 12px, 0) scale(0.97);
     opacity: 0;
-  }
-
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-    opacity: 1;
   }
 }
 
 // Disappearance animation
 @keyframes swal2-hide {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-    opacity: 1;
+  100% {
+    transform: scale(0.98);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @keyframes swal2-show {
+    0% {
+      opacity: 0;
+    }
   }
 
+  @keyframes swal2-hide {
+    100% {
+      opacity: 0;
+    }
+  }
+
+  .swal2-icon-show {
+    &,
+    *,
+    *::after {
+      animation: none !important;
+    }
+  }
+}
+
+@keyframes swal2-success-cover {
+  0%,
   100% {
-    transform: translate3d(0, -50px, 0) scale(0.9);
     opacity: 0;
   }
 }

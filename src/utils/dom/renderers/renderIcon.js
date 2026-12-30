@@ -81,17 +81,25 @@ const applyStyles = (icon, params) => {
   adjustSuccessIconBackgroundColor()
 }
 
-// Adjust success icon background color to match the popup background color
+// The success icon animation: the parts hiding its border must have the color of the disc,
+// which can't be done if there's something visible through the popup
 const adjustSuccessIconBackgroundColor = () => {
   const popup = dom.getPopup()
-  if (!popup) {
+  const icon = dom.getIcon()
+  if (!popup || !icon) {
     return
   }
-  const popupBackgroundColor = window.getComputedStyle(popup).getPropertyValue('background-color')
+  const { backgroundColor } = window.getComputedStyle(popup)
+  let maskColor = 'transparent'
+  if (dom.isOpaqueColor(backgroundColor)) {
+    const discColor = `color-mix(in srgb, ${window.getComputedStyle(icon).color} 14%, ${backgroundColor})`
+    maskColor = CSS.supports('color', discColor) ? discColor : backgroundColor
+  }
+  icon.style.setProperty('--swal2-success-mask', maskColor)
   /** @type {NodeListOf<HTMLElement>} */
   const successIconParts = popup.querySelectorAll('[class^=swal2-success-circular-line], .swal2-success-fix')
   successIconParts.forEach((part) => {
-    part.style.backgroundColor = popupBackgroundColor
+    part.style.backgroundColor = maskColor
   })
 }
 

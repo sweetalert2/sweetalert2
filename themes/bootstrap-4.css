@@ -6,6 +6,7 @@
   --swal2-backdrop-transition: opacity 0.15s linear;
 
   /* POPUP */
+  --swal2-box-shadow: none;
   --swal2-width: 32rem;
   --swal2-padding: 1.5rem;
   --swal2-border: 1px solid rgba(0, 0, 0, 0.2);
@@ -37,9 +38,6 @@
   --swal2-input-focus-border: 1px solid #80bdff;
   --swal2-input-focus-box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.075), 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
 
-  /* PROGRESS STEPS */
-  --swal2-progress-step-background: #007bff;
-
   /* VALIDATION MESSAGE */
   --swal2-validation-message-background: #f8d7da;
   --swal2-validation-message-color: #721c24;
@@ -50,6 +48,7 @@
   --swal2-footer-color: #6c757d;
 
   /* CLOSE BUTTON */
+  --swal2-close-button-gap: 0;
   --swal2-close-button-color: #6c757d;
   --swal2-close-button-transition: color 0.15s ease-in-out, opacity 0.15s ease-in-out;
 

@@ -1,3 +1,21 @@
+/**
+ * @param {string} string
+ * @returns {boolean}
+ */
+const isHttpUrl = (string) => {
+  // The URL constructor alone would accept `http:example.com`, and in Chromium also a space in the host.
+  // `<`, `>` and `"` can be rejected too, because browsers percent-encode them in links.
+  if (!/^https?:\/\/[^\s<>"]+$/i.test(string)) {
+    return false
+  }
+  try {
+    new URL(string)
+    return true
+  } catch {
+    return false
+  }
+}
+
 export default {
   /**
    * @param {string} string
@@ -15,9 +33,6 @@ export default {
    * @returns {Promise<string | void>}
    */
   url: (string, validationMessage) => {
-    // taken from https://stackoverflow.com/a/3809435 with a small change from #1306 and #2013
-    return /^https?:\/\/(www\.)?[-a-zA-Z0-9@:%._+~#=]{1,256}\.[a-z]{2,63}\b([-a-zA-Z0-9@:%_+.~#?&/=]*)$/i.test(string)
-      ? Promise.resolve()
-      : Promise.resolve(validationMessage || 'Invalid URL')
+    return isHttpUrl(string) ? Promise.resolve() : Promise.resolve(validationMessage || 'Invalid URL')
   },
 }

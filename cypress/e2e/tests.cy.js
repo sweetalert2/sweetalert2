@@ -4566,10 +4566,36 @@ describe('Validation', () => {
     })
   })
 
-  it('default URL validator: invalid url', (done) => {
-    defaultInputValidators.url('invalid url').then((data) => {
-      expect(data).to.equal('Invalid URL')
-      done()
+  ;[
+    'https://en.wikipedia.org/wiki/Mercury_(planet)',
+    'https://www.google.com/maps/@37.5665,126.978,15z',
+    'https://ko.wikipedia.org/wiki/대한민국',
+    'https://münchen.de/',
+    'http://localhost:3000/',
+    'http://192.168.0.1/',
+  ].forEach((url) => {
+    it(`default URL validator: ${url}`, (done) => {
+      defaultInputValidators.url(url).then((data) => {
+        expect(data).to.equal(undefined)
+        done()
+      })
+    })
+  })
+
+  ;[
+    'invalid url',
+    'https://',
+    'http:example.com',
+    'https://exa mple.com',
+    'https://example.com/<b>',
+    'https://example.com:99999',
+    'ftp://example.com',
+  ].forEach((url) => {
+    it(`default URL validator: invalid url ${url}`, (done) => {
+      defaultInputValidators.url(url).then((data) => {
+        expect(data).to.equal('Invalid URL')
+        done()
+      })
     })
   })
 })

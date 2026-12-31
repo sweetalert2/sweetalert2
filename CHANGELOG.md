@@ -1,3 +1,10 @@
+## [11.27.2](https://github.com/sweetalert2/sweetalert2/compare/v11.27.1...v11.27.2) (2026-12-31)
+
+
+### Bug Fixes
+
+* accept parentheses, non-ASCII letters and localhost in the URL validator ([#3002](https://github.com/sweetalert2/sweetalert2/issues/3002)) ([a4abcc5](https://github.com/sweetalert2/sweetalert2/commit/a4abcc5af640e934fda10e54e758a07f5651e9bf))
+
 ## [11.27.1](https://github.com/sweetalert2/sweetalert2/compare/v11.27.0...v11.27.1) (2026-12-30)
 
 

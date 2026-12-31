@@ -3878,6 +3878,24 @@ describe('Inputs', () => {
     })
   })
 
+  for (const input of ['text', 'select', 'radio']) {
+    it(`inputAutoFocus: false keeps focus on cancel when ${input} finishes loading`, (done) => {
+      SwalWithoutAnimation.fire({
+        input,
+        inputAutoFocus: false,
+        showCancelButton: true,
+        focusCancel: true,
+        inputValue: input === 'text' ? Promise.resolve('one') : 'one',
+        inputOptions: Promise.resolve({ one: 'One' }),
+        didOpen: () => {
+          expect(Swal.getInput().value).to.equal('one')
+          expect(document.activeElement).to.equal(Swal.getCancelButton())
+          done()
+        },
+      })
+    })
+  }
+
   it('browser validation + browser validation message', (done) => {
     SwalWithoutAnimation.fire({ input: 'text', inputAttributes: { pattern: '[0-9]+' } })
 

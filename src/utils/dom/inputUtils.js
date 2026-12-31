@@ -107,20 +107,23 @@ const handleInputValue = (instance, params) => {
   if (!input) {
     return
   }
+  const showInput = () => {
+    dom.show(input)
+    if (params.inputAutoFocus) {
+      input.focus()
+    }
+    instance.hideLoading()
+  }
   dom.hide(input)
   asPromise(params.inputValue)
     .then((inputValue) => {
       input.value = params.input === 'number' ? `${parseFloat(inputValue) || 0}` : `${inputValue}`
-      dom.show(input)
-      input.focus()
-      instance.hideLoading()
+      showInput()
     })
     .catch((err) => {
       error(`Error in inputValue promise: ${err}`)
       input.value = ''
-      dom.show(input)
-      input.focus()
-      instance.hideLoading()
+      showInput()
     })
 }
 
@@ -165,7 +168,9 @@ function populateSelectOptions(popup, inputOptions, params) {
       renderOption(select, optionLabel, optionValue)
     }
   })
-  select.focus()
+  if (params.inputAutoFocus) {
+    select.focus()
+  }
 }
 
 /**
@@ -197,7 +202,7 @@ function populateRadioOptions(popup, inputOptions, params) {
     radio.appendChild(radioLabelElement)
   })
   const radios = radio.querySelectorAll('input')
-  if (radios.length) {
+  if (params.inputAutoFocus && radios.length) {
     radios[0].focus()
   }
 }

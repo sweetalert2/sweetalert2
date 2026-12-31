@@ -4538,6 +4538,23 @@ describe('Validation', () => {
     })
   })
 
+  it('default email validator: dots and hyphens at label edges', async () => {
+    const invalidEmails = [
+      '.a@example.com',
+      'a.@example.com',
+      'a..b@example.com',
+      'a@example..com',
+      'a@-example.com',
+      'a@example-.com',
+      'a@example.com-',
+    ]
+    for (const email of invalidEmails) {
+      expect(await defaultInputValidators.email(email)).to.equal('Invalid email address')
+    }
+    expect(await defaultInputValidators.email('first.last+tag@sub.example-domain.com')).to.equal(undefined)
+    expect(await defaultInputValidators.email("o'brien@example.com")).to.equal(undefined)
+  })
+
   it('default URL validator: https://google.com', (done) => {
     defaultInputValidators.url('https://google.com').then((data) => {
       expect(data).to.equal(undefined)

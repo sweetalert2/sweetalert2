@@ -26,7 +26,7 @@
   --swal2-footer-border-color: rgba(255, 255, 255, 0.2);
 
   /* CLOSE BUTTON */
-  --swal2-close-button-gap: 0;
+  --swal2-close-button-gap: 0px;
   --swal2-close-button-position: fixed;
   --swal2-close-button-inset: 0;
   --swal2-close-button-font-size: 3em;

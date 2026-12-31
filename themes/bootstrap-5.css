@@ -48,7 +48,7 @@
   --swal2-footer-color: #6c757d;
 
   /* CLOSE BUTTON */
-  --swal2-close-button-gap: 0;
+  --swal2-close-button-gap: 0px;
   --swal2-close-button-color: #000;
   --swal2-close-button-transition: color 0.15s ease-in-out, opacity 0.15s ease-in-out;
 

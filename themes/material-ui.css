@@ -49,7 +49,7 @@
   --swal2-footer-color: rgba(0, 0, 0, 0.6);
 
   /* CLOSE BUTTON */
-  --swal2-close-button-gap: 0;
+  --swal2-close-button-gap: 0px;
   --swal2-close-button-color: rgba(0, 0, 0, 0.54);
   --swal2-close-button-transition:
     color 0.15s cubic-bezier(0.4, 0, 0.2, 1), transform 0.15s cubic-bezier(0.4, 0, 0.2, 1);

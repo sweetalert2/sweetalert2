@@ -5205,6 +5205,8 @@ describe('Styling', () => {
         expect(window.getComputedStyle(Swal.getPopup()).width).to.equal('448px')
         expect(window.getComputedStyle(Swal.getTitle()).fontSize).to.equal('22px')
         expect(window.getComputedStyle(Swal.getCloseButton()).fontSize).to.equal('30px')
+        expect(window.getComputedStyle(Swal.getCloseButton()).width).to.equal('48px')
+        expect(window.getComputedStyle(Swal.getCloseButton()).height).to.equal('48px')
         expect(window.getComputedStyle(Swal.getIcon()).width).to.equal('80px')
         expect(window.getComputedStyle(Swal.getImage()).maxWidth).to.equal('100%')
         expect(window.getComputedStyle(Swal.getInput()).fontSize).to.equal('16px')

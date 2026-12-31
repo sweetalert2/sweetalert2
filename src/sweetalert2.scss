@@ -306,11 +306,14 @@ $swal2-timer-progress-bar-background: var(
 $swal2-close-button-justify-self: end !default;
 $swal2-close-button-align-items: center !default;
 $swal2-close-button-justify-content: center !default;
-$swal2-close-button-width: 1.2em !default;
-$swal2-close-button-height: 1.2em !default;
+$swal2-close-button-width: max(1.2em, 3rem) !default; // at least 48px, easier to tap
+$swal2-close-button-height: max(1.2em, 3rem) !default;
 $swal2-close-button-position: var(--swal2-close-button-position) !default;
 $swal2-close-button-inset: var(--swal2-close-button-inset) !default;
 $swal2-close-button-gap: var(--swal2-close-button-gap) !default;
+// the area around the 1.2em box doesn't move the icon
+$swal2-close-button-margin-top: calc((1.2em - #{$swal2-close-button-height}) / 2);
+$swal2-close-button-margin-side: calc(#{$swal2-close-button-gap} + (1.2em - #{$swal2-close-button-width}) / 2);
 $swal2-close-button-padding: 0 !default;
 $swal2-close-button-transition: var(--swal2-close-button-transition) !default;
 $swal2-close-button-border: none !default;
@@ -898,9 +901,9 @@ div:where(.swal2-container) {
     justify-content: $swal2-close-button-justify-content;
     width: $swal2-close-button-width;
     height: $swal2-close-button-height;
-    margin-top: 0;
-    margin-right: $swal2-close-button-gap;
-    margin-bottom: -$swal2-close-button-height;
+    margin-top: $swal2-close-button-margin-top;
+    margin-right: $swal2-close-button-margin-side;
+    margin-bottom: calc(-1 * #{$swal2-close-button-height} - #{$swal2-close-button-margin-top});
     padding: $swal2-close-button-padding;
     overflow: hidden;
     transition: $swal2-close-button-transition;
@@ -1458,7 +1461,7 @@ div:where(.swal2-icon).swal2-success:where(:not(.swal2-toast *)) {
 .swal2-rtl {
   .swal2-close {
     margin-right: initial;
-    margin-left: $swal2-close-button-gap;
+    margin-left: $swal2-close-button-margin-side;
   }
 
   .swal2-timer-progress-bar {
@@ -1471,7 +1474,7 @@ div:where(.swal2-icon).swal2-success:where(:not(.swal2-toast *)) {
 div:where(.swal2-container) div:where(.swal2-toast) {
   --swal2-toast-color: #8a8f98; // replaced with the color of the icon in renderIcon.js
   --swal2-timer-progress-bar-default-background: var(--swal2-toast-color);
-  --swal2-close-button-gap: 0;
+  --swal2-close-button-gap: 0px; // calc() needs the unit
 
   box-sizing: border-box;
   grid-column: 1/4 !important;

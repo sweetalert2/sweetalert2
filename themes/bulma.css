@@ -21,7 +21,7 @@
   --swal2-input-focus-box-shadow: 0 0 0 1px #4259ff inset, 0 0 0 3px hsla(233deg, 100%, 58%, 0.25);
 
   /* CLOSE BUTTON */
-  --swal2-close-button-gap: 0;
+  --swal2-close-button-gap: 0px;
   --swal2-close-button-position: fixed;
   --swal2-close-button-inset: 1em;
   --swal2-close-button-font-size: 1.6em;

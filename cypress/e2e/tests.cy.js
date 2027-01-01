@@ -2876,6 +2876,22 @@ describe('update()', () => {
     expect(Swal.getFooter().classList.contains('footer-class-NEW')).to.equal(true)
   })
 
+  it('update customClass of inputLabel', () => {
+    SwalWithoutAnimation.fire({
+      input: 'text',
+      inputLabel: 'label',
+      customClass: { inputLabel: 'old-label' },
+    })
+    expect(Swal.getInputLabel().classList.contains('old-label')).to.equal(true)
+
+    Swal.update({ customClass: { inputLabel: 'new-label' } })
+    expect(Swal.getInputLabel().classList.contains('old-label')).to.equal(false)
+    expect(Swal.getInputLabel().classList.contains('new-label')).to.equal(true)
+
+    Swal.update({ customClass: {} })
+    expect(Swal.getInputLabel().classList.contains('new-label')).to.equal(false)
+  })
+
   it('isUpdatableParameter() method', () => {
     expect(Swal.isUpdatableParameter('title')).to.equal(true)
     expect(Swal.isUpdatableParameter('willOpen')).to.equal(false)

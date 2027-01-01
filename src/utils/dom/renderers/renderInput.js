@@ -127,6 +127,10 @@ const setCustomClass = (params) => {
   if (inputContainer) {
     dom.applyCustomClass(inputContainer, params, 'input')
   }
+  const inputLabel = dom.getInputLabel()
+  if (inputLabel) {
+    dom.applyCustomClass(inputLabel, params, 'inputLabel')
+  }
 }
 
 /**

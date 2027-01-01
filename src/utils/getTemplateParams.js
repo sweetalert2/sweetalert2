@@ -61,6 +61,8 @@ const getSwalParams = (templateContent) => {
       typeof defaultParams[/** @type {keyof typeof defaultParams} */ (paramName)] === 'object'
     ) {
       result[paramName] = JSON.parse(value)
+    } else if (paramName === 'currentProgressStep') {
+      result[paramName] = Number(value)
     } else {
       result[paramName] = value
     }

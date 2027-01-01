@@ -1784,6 +1784,20 @@ describe('template', () => {
     expect(document.body.classList.contains('swal2-no-backdrop')).to.equal(true)
   })
 
+  it('swal-param with currentProgressStep', () => {
+    const template = document.createElement('template')
+    template.innerHTML = `
+      <swal-param name="progressSteps" value='["1", "2", "3"]'></swal-param>
+      <swal-param name="currentProgressStep" value="1"></swal-param>
+    `
+    SwalWithoutAnimation.fire({ template })
+    const steps = Swal.getProgressSteps().querySelectorAll('.swal2-progress-step')
+    expect(steps.length).to.equal(3)
+    expect(steps[0].classList.contains('swal2-active-progress-step')).to.equal(false)
+    expect(steps[1].classList.contains('swal2-active-progress-step')).to.equal(true)
+    expect(steps[2].classList.contains('swal2-active-progress-step')).to.equal(false)
+  })
+
   it('swal-function-param', (done) => {
     const _consoleLog = console.log
     const spy = cy.spy(console, 'log')

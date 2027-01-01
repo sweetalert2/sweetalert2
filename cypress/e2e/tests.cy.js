@@ -3671,6 +3671,36 @@ describe('Miscellaneous tests', function () {
     )
   })
 
+  it('update button color updates its outline', () => {
+    SwalWithoutAnimation.fire({ confirmButtonColor: 'green' })
+    expect(Swal.getConfirmButton().style.getPropertyValue('--swal2-action-button-focus-box-shadow')).to.equal(
+      '0 0 0 3px rgba(0, 128, 0, 0.5)'
+    )
+
+    Swal.update({ confirmButtonColor: 'red' })
+    expect(window.getComputedStyle(Swal.getConfirmButton()).backgroundColor).to.equal('rgb(255, 0, 0)')
+    expect(Swal.getConfirmButton().style.getPropertyValue('--swal2-action-button-focus-box-shadow')).to.equal(
+      '0 0 0 3px rgba(255, 0, 0, 0.5)'
+    )
+  })
+
+  it('keeps a custom button outline from a theme on update', () => {
+    const style = document.createElement('style')
+    style.textContent = '.custom-confirm { --swal2-action-button-focus-box-shadow: 0 0 0 3px rgb(1, 2, 3); }'
+    document.head.appendChild(style)
+
+    SwalWithoutAnimation.fire({
+      confirmButtonColor: 'green',
+      customClass: { confirmButton: 'custom-confirm' },
+    })
+    Swal.update({ confirmButtonColor: 'red' })
+
+    expect(
+      window.getComputedStyle(Swal.getConfirmButton()).getPropertyValue('--swal2-action-button-focus-box-shadow')
+    ).to.equal('0 0 0 3px rgb(1, 2, 3)')
+    style.remove()
+  })
+
   it('null values', () => {
     const params = {}
     Object.keys(defaultParams).forEach((key) => {

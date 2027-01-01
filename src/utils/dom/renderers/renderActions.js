@@ -102,8 +102,9 @@ function handleButtonsStyling(confirmButton, denyButton, cancelButton, params) {
  */
 function applyOutlineColor(button, isSolid) {
   const buttonStyle = window.getComputedStyle(button)
-  if (buttonStyle.getPropertyValue('--swal2-action-button-focus-box-shadow')) {
-    // If the button already has a custom outline color, no need to change it
+  const inlineOutline = button.style.getPropertyValue('--swal2-action-button-focus-box-shadow')
+  if (!inlineOutline && buttonStyle.getPropertyValue('--swal2-action-button-focus-box-shadow')) {
+    // If a theme gives the button a custom outline color, no need to change it
     return
   }
   // the background of tinted buttons is too light for an outline

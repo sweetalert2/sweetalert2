@@ -59,6 +59,8 @@ function renderButtons(actions, loader, params) {
       actions.insertBefore(denyButton, loader)
       actions.insertBefore(confirmButton, loader)
     }
+  } else if (actions.lastElementChild !== cancelButton) {
+    actions.append(confirmButton, denyButton, cancelButton)
   }
 }
 

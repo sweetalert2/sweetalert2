@@ -3291,6 +3291,39 @@ describe('Miscellaneous tests', function () {
     expect(Swal.getCancelButton().previousSibling).to.equal(Swal.getDenyButton())
   })
 
+  it('update reverseButtons', () => {
+    SwalWithoutAnimation.fire({
+      showCancelButton: true,
+      showDenyButton: true,
+      reverseButtons: true,
+    })
+    expect(Swal.getConfirmButton().previousSibling).to.equal(Swal.getDenyButton())
+    expect(Swal.getDenyButton().previousSibling).to.equal(Swal.getCancelButton())
+
+    Swal.update({ reverseButtons: false })
+    expect(Swal.getDenyButton().previousSibling).to.equal(Swal.getConfirmButton())
+    expect(Swal.getCancelButton().previousSibling).to.equal(Swal.getDenyButton())
+
+    Swal.update({ reverseButtons: true })
+    expect(Swal.getConfirmButton().previousSibling).to.equal(Swal.getDenyButton())
+    expect(Swal.getDenyButton().previousSibling).to.equal(Swal.getCancelButton())
+  })
+
+  it('update reverseButtons in a toast', () => {
+    SwalWithoutAnimation.fire({
+      toast: true,
+      showCancelButton: true,
+      showDenyButton: true,
+      reverseButtons: true,
+    })
+    expect(Swal.getConfirmButton().previousSibling).to.equal(Swal.getDenyButton())
+    expect(Swal.getDenyButton().previousSibling).to.equal(Swal.getCancelButton())
+
+    Swal.update({ reverseButtons: false })
+    expect(Swal.getDenyButton().previousSibling).to.equal(Swal.getConfirmButton())
+    expect(Swal.getCancelButton().previousSibling).to.equal(Swal.getDenyButton())
+  })
+
   it('modal vertical offset', (done) => {
     // create a modal with dynamic-height content
     SwalWithoutAnimation.fire({

@@ -2876,6 +2876,22 @@ describe('update()', () => {
     expect(Swal.getFooter().classList.contains('footer-class-NEW')).to.equal(true)
   })
 
+  it('update customClass of timerProgressBar', () => {
+    SwalWithoutAnimation.fire({
+      timer: 10000,
+      timerProgressBar: true,
+      customClass: { timerProgressBar: 'old-progress-bar-class' },
+    })
+    expect(Swal.getTimerProgressBar().classList.contains('old-progress-bar-class')).to.equal(true)
+
+    Swal.update({ customClass: { timerProgressBar: 'new-progress-bar-class' } })
+    expect(Swal.getTimerProgressBar().classList.contains('old-progress-bar-class')).to.equal(false)
+    expect(Swal.getTimerProgressBar().classList.contains('new-progress-bar-class')).to.equal(true)
+
+    Swal.update({ customClass: {} })
+    expect(Swal.getTimerProgressBar().classList.contains('new-progress-bar-class')).to.equal(false)
+  })
+
   it('isUpdatableParameter() method', () => {
     expect(Swal.isUpdatableParameter('title')).to.equal(true)
     expect(Swal.isUpdatableParameter('willOpen')).to.equal(false)

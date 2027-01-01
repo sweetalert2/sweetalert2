@@ -1,5 +1,6 @@
 import globalState from '../../../globalState.js'
-import { getPopup } from '../getters.js'
+import { applyCustomClass } from '../domUtils.js'
+import { getPopup, getTimerProgressBar } from '../getters.js'
 import { renderActions } from './renderActions.js'
 import { renderCloseButton } from './renderCloseButton.js'
 import { renderContainer } from './renderContainer.js'
@@ -20,6 +21,12 @@ export const render = (instance, params) => {
   renderContainer(instance, params)
 
   renderProgressSteps(instance, params)
+
+  const timerProgressBar = getTimerProgressBar()
+  if (timerProgressBar) {
+    applyCustomClass(timerProgressBar, params, 'timerProgressBar')
+  }
+
   renderIcon(instance, params)
   renderImage(instance, params)
   renderTitle(instance, params)

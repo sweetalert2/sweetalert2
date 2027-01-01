@@ -186,7 +186,7 @@ const getSwalInput = (templateContent) => {
   /** @type {HTMLElement[]} */
   const inputOptions = Array.from(templateContent.querySelectorAll('swal-input-option'))
   if (inputOptions.length) {
-    result.inputOptions = {}
+    result.inputOptions = new Map()
     inputOptions.forEach((option) => {
       showWarningsForAttributes(option, ['value'])
       const optionValue = option.getAttribute('value')
@@ -194,7 +194,7 @@ const getSwalInput = (templateContent) => {
         return
       }
       const optionName = option.innerHTML
-      result.inputOptions[optionValue] = optionName
+      result.inputOptions.set(optionValue, optionName)
     })
   }
   return result

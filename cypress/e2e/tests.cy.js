@@ -1743,6 +1743,32 @@ describe('template', () => {
     expect(Swal.getFooter().innerHTML).to.equal('footerrr')
   })
 
+  it('keeps the order of numeric swal-input-option values', () => {
+    const template = document.createElement('template')
+    template.innerHTML = `
+      <swal-input type="select">
+        <swal-input-option value="2026">2026</swal-input-option>
+        <swal-input-option value="2025">2025</swal-input-option>
+        <swal-input-option value="2024">2024</swal-input-option>
+      </swal-input>
+    `
+    SwalWithoutAnimation.fire({ template })
+    const values = Array.from(Swal.getInput().querySelectorAll('option')).map((option) => option.value)
+    expect(values).to.deep.equal(['2026', '2025', '2024'])
+
+    const radioTemplate = document.createElement('template')
+    radioTemplate.innerHTML = `
+      <swal-input type="radio">
+        <swal-input-option value="2026">2026</swal-input-option>
+        <swal-input-option value="2025">2025</swal-input-option>
+        <swal-input-option value="2024">2024</swal-input-option>
+      </swal-input>
+    `
+    SwalWithoutAnimation.fire({ template: radioTemplate })
+    const radioValues = Array.from(Swal.getPopup().querySelectorAll('.swal2-radio input')).map((input) => input.value)
+    expect(radioValues).to.deep.equal(['2026', '2025', '2024'])
+  })
+
   it('template as string', () => {
     const template = document.createElement('template')
     template.id = 'my-template-string'

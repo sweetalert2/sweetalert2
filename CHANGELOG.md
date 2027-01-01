@@ -1,3 +1,15 @@
+# [11.28.0](https://github.com/sweetalert2/sweetalert2/compare/v11.27.2...v11.28.0) (2027-01-01)
+
+
+### Bug Fixes
+
+* keep the order of numeric swal-input-option values ([#3005](https://github.com/sweetalert2/sweetalert2/issues/3005)) ([0c6e406](https://github.com/sweetalert2/sweetalert2/commit/0c6e406f4c1b353e305f8f6e63ed049c732b3edf))
+
+
+### Features
+
+* redesign modals ([#3001](https://github.com/sweetalert2/sweetalert2/issues/3001)) ([5a13853](https://github.com/sweetalert2/sweetalert2/commit/5a13853bedfc77c6424e01b41e39b66188cf066f))
+
 ## [11.27.2](https://github.com/sweetalert2/sweetalert2/compare/v11.27.1...v11.27.2) (2026-12-31)
 
 

@@ -3,6 +3,7 @@
   --swal2-backdrop-transition: none;
 
   /* POPUP */
+  --swal2-box-shadow: none;
   --swal2-border-radius: 0;
 
   /* ANIMATIONS */
@@ -39,6 +40,7 @@
 
 /* ICON ANIMATIONS */
 [data-swal2-theme='minimal'] div:where(.swal2-icon).swal2-icon-show,
+[data-swal2-theme='minimal'] div:where(.swal2-icon).swal2-icon-show .swal2-success-ring::after,
 [data-swal2-theme='minimal'] div:where(.swal2-icon).swal2-icon-show .swal2-x-mark,
 [data-swal2-theme='minimal'] div:where(.swal2-icon).swal2-icon-show .swal2-icon-content,
 [data-swal2-theme='minimal'] div:where(.swal2-icon).swal2-icon-show .swal2-success-line-tip,

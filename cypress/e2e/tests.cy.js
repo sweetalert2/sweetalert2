@@ -4290,7 +4290,7 @@ describe('Inputs', () => {
     setTimeout(() => {
       Swal.getInput().style.width = '600px'
       setTimeout(() => {
-        expect(Swal.getPopup().style.width).to.equal('672px')
+        expect(Swal.getPopup().style.width).to.equal('656px')
         Swal.getInput().style.width = '100px'
         setTimeout(() => {
           expect(Swal.getPopup().style.width).to.equal('')
@@ -4990,6 +4990,75 @@ describe('Styling', () => {
     style.remove()
   })
 
+  it('deny and cancel buttons are tinted by default and solid with a custom color', () => {
+    const getStyle = (element) => window.getComputedStyle(element)
+    const options = { showDenyButton: true, showCancelButton: true }
+
+    SwalWithoutAnimation.fire(options)
+    for (const button of [Swal.getDenyButton(), Swal.getCancelButton()]) {
+      expect(getStyle(button).color).to.not.equal('rgb(255, 255, 255)')
+      expect(button.style.getPropertyValue('--swal2-action-button-focus-box-shadow')).to.contain('50%, transparent')
+    }
+
+    // not only with variables and params
+    const customStyle = document.createElement('style')
+    customStyle.textContent = '.my-cancel { background-color: rgb(1, 1, 1) }'
+    document.head.appendChild(customStyle)
+    SwalWithoutAnimation.fire({ ...options, customClass: { cancelButton: 'my-cancel' } })
+    expect(getStyle(Swal.getCancelButton()).color).to.equal('rgb(255, 255, 255)')
+    Swal.update({ customClass: {} })
+    expect(getStyle(Swal.getCancelButton()).color).to.not.equal('rgb(255, 255, 255)')
+    customStyle.remove()
+
+    SwalWithoutAnimation.fire({ ...options, cancelButtonColor: 'rgb(1, 2, 3)' })
+    expect(getStyle(Swal.getCancelButton()).backgroundColor).to.equal('rgb(1, 2, 3)')
+    expect(getStyle(Swal.getCancelButton()).color).to.equal('rgb(255, 255, 255)')
+    expect(getStyle(Swal.getDenyButton()).color).to.not.equal('rgb(255, 255, 255)')
+
+    const style = document.createElement('style')
+    style.textContent = `:root {
+      --swal2-cancel-button-background-color: rgb(4, 5, 6);
+      --swal2-deny-button-background-color: rgb(7, 8, 9);
+      --swal2-deny-button-color: rgb(10, 11, 12);
+    }`
+    document.head.appendChild(style)
+    SwalWithoutAnimation.fire(options)
+    expect(getStyle(Swal.getCancelButton()).backgroundColor).to.equal('rgb(4, 5, 6)')
+    expect(getStyle(Swal.getCancelButton()).color).to.equal('rgb(255, 255, 255)')
+    expect(getStyle(Swal.getDenyButton()).backgroundColor).to.equal('rgb(7, 8, 9)')
+    expect(getStyle(Swal.getDenyButton()).color).to.equal('rgb(10, 11, 12)')
+    style.remove()
+  })
+
+  it('success icon hides its border only on an opaque popup', () => {
+    Swal.fire({ icon: 'success' })
+    const getPart = () => Swal.getIcon().querySelector('.swal2-success-fix')
+    expect(getPart().style.backgroundColor).to.contain('color')
+
+    Swal.fire({ icon: 'success', background: 'rgba(1, 2, 3, 0.5)' })
+    expect(getPart().style.backgroundColor).to.equal('transparent')
+
+    Swal.fire({ icon: 'success', iconHtml: 'foo' })
+    expect(window.getComputedStyle(Swal.getIcon()).clipPath).to.equal('none')
+  })
+
+  it('--swal2-icon-tint and --swal2-icon-ring replace the background of icons with an outline', () => {
+    const getStyle = (element, pseudo) => window.getComputedStyle(element, pseudo)
+    const style = document.createElement('style')
+    style.textContent = 'div.swal2-container { --swal2-icon-tint: 0%; --swal2-icon-ring: 5px }'
+    document.head.append(style)
+
+    SwalWithoutAnimation.fire({ icon: 'error' })
+    expect(getStyle(Swal.getIcon()).backgroundColor).to.match(/ 0\)$/)
+    expect(getStyle(Swal.getIcon()).boxShadow).to.contain(' 5px inset')
+
+    Swal.fire({ icon: 'success' })
+    // the parts hiding the border have the color of the popup
+    expect(getStyle(Swal.getIcon().querySelector('.swal2-success-fix')).backgroundColor).to.match(/1 1 1\)$/)
+    expect(getStyle(Swal.getIcon().querySelector('.swal2-success-ring'), '::before').boxShadow).to.contain(' 5px inset')
+    style.remove()
+  })
+
   it('toasts have the color of the icon, custom values override it', () => {
     const getStyle = (element) => window.getComputedStyle(element)
     const options = { toast: true, icon: 'success', timer: 1000, timerProgressBar: true }
@@ -5185,22 +5254,24 @@ describe('Styling', () => {
       timerProgressBar: true,
       didOpen: () => {
         expect(window.getComputedStyle(Swal.getContainer()).zIndex).to.equal('1060')
-        expect(window.getComputedStyle(Swal.getPopup()).width).to.equal('512px')
-        expect(window.getComputedStyle(Swal.getTitle()).fontSize).to.equal('30px')
-        expect(window.getComputedStyle(Swal.getCloseButton()).fontSize).to.equal('40px')
+        expect(window.getComputedStyle(Swal.getPopup()).width).to.equal('448px')
+        expect(window.getComputedStyle(Swal.getTitle()).fontSize).to.equal('22px')
+        expect(window.getComputedStyle(Swal.getCloseButton()).fontSize).to.equal('30px')
+        expect(window.getComputedStyle(Swal.getCloseButton()).width).to.equal('48px')
+        expect(window.getComputedStyle(Swal.getCloseButton()).height).to.equal('48px')
         expect(window.getComputedStyle(Swal.getIcon()).width).to.equal('80px')
         expect(window.getComputedStyle(Swal.getImage()).maxWidth).to.equal('100%')
-        expect(window.getComputedStyle(Swal.getInput()).fontSize).to.equal('18px')
-        expect(window.getComputedStyle(Swal.getInputLabel()).marginTop).to.equal('16px')
+        expect(window.getComputedStyle(Swal.getInput()).fontSize).to.equal('16px')
+        expect(window.getComputedStyle(Swal.getInputLabel()).marginTop).to.equal('15px')
         Swal.showValidationMessage('validationMessage')
-        expect(window.getComputedStyle(Swal.getValidationMessage()).padding).to.equal('10px')
+        expect(window.getComputedStyle(Swal.getValidationMessage()).padding).to.equal('6px 11.25px')
         expect(window.getComputedStyle(Swal.getActions()).padding).to.equal('0px')
-        expect(window.getComputedStyle(Swal.getConfirmButton()).paddingTop).to.equal('10px')
-        expect(window.getComputedStyle(Swal.getDenyButton()).paddingLeft).to.equal('17.6px')
-        expect(window.getComputedStyle(Swal.getCancelButton()).paddingBottom).to.equal('10px')
+        expect(window.getComputedStyle(Swal.getConfirmButton()).paddingTop).to.equal('11px')
+        expect(window.getComputedStyle(Swal.getDenyButton()).paddingLeft).to.equal('20px')
+        expect(window.getComputedStyle(Swal.getCancelButton()).paddingBottom).to.equal('11px')
         Swal.showLoading()
         expect(window.getComputedStyle(Swal.getLoader()).borderWidth).to.equal('4px')
-        expect(window.getComputedStyle(Swal.getFooter()).paddingTop).to.equal('16px')
+        expect(window.getComputedStyle(Swal.getFooter()).paddingTop).to.equal('15px')
         expect(window.getComputedStyle(Swal.getTimerProgressBar()).height).to.equal('4px')
         done()
       },

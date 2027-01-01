@@ -87,20 +87,29 @@ function handleButtonsStyling(confirmButton, denyButton, cancelButton, params) {
     if (color) {
       button.style.setProperty(`--swal2-${type}-button-background-color`, color)
     }
-    applyOutlineColor(button)
+    // deny and cancel buttons are tinted by default, with a custom background they need a white text
+    button.style.transition = 'none' // or the computed color is the previous one in Swal.update()
+    const isSolid = dom.isOpaqueColor(window.getComputedStyle(button).backgroundColor)
+    button.style.setProperty('--swal2-solid-button-color', isSolid ? '#fff' : '')
+    applyOutlineColor(button, isSolid)
+    button.style.transition = ''
   })
 }
 
 /**
  * @param {HTMLElement} button
+ * @param {boolean} isSolid
  */
-function applyOutlineColor(button) {
+function applyOutlineColor(button, isSolid) {
   const buttonStyle = window.getComputedStyle(button)
   if (buttonStyle.getPropertyValue('--swal2-action-button-focus-box-shadow')) {
     // If the button already has a custom outline color, no need to change it
     return
   }
-  const outlineColor = buttonStyle.backgroundColor.replace(/rgba?\((\d+), (\d+), (\d+).*/, 'rgba($1, $2, $3, 0.5)')
+  // the background of tinted buttons is too light for an outline
+  const outlineColor = isSolid
+    ? buttonStyle.backgroundColor.replace(/rgba?\((\d+), (\d+), (\d+).*/, 'rgba($1, $2, $3, 0.5)')
+    : `color-mix(in srgb, ${buttonStyle.color} 50%, transparent)`
   button.style.setProperty(
     '--swal2-action-button-focus-box-shadow',
     buttonStyle.getPropertyValue('--swal2-outline').replace(/ rgba\(.*/, ` ${outlineColor}`)

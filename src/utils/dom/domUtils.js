@@ -306,6 +306,12 @@ export const selfOrParentIsScrollable = (element, stopElement) => {
 }
 
 /**
+ * @param {string} color computed color
+ * @returns {boolean}
+ */
+export const isOpaqueColor = (color) => !/^rgba|\//.test(color)
+
+/**
  * borrowed from https://stackoverflow.com/a/46352119
  *
  * @param {HTMLElement} elem

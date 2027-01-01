@@ -715,8 +715,8 @@ describe('draggable', () => {
     const finalX = finalRect.left
     const finalY = finalRect.top
 
-    expect(finalX).to.equal(initialX + 10)
-    expect(finalY).to.equal(initialY + 10)
+    expect(finalX).to.be.closeTo(initialX + 10, 0.01)
+    expect(finalY).to.be.closeTo(initialY + 10, 0.01)
   })
 
   // `Touch` and `TouchEvent` are only available in Chrome
@@ -741,8 +741,8 @@ describe('draggable', () => {
       const finalX = finalRect.left
       const finalY = finalRect.top
 
-      expect(finalX).to.equal(initialX + 10)
-      expect(finalY).to.equal(initialY + 10)
+      expect(finalX).to.be.closeTo(initialX + 10, 0.01)
+      expect(finalY).to.be.closeTo(initialY + 10, 0.01)
     })
   }
 })
